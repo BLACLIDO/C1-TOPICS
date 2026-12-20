@@ -1,0 +1,1615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Listening Workshop - Level C1 Advanced (Education &amp; Learning)</title>
+    <style>
+        :root {
+            --primary-navy: #0F172A;
+            --accent-blue: #2563EB;
+            --bg-light: #F8FAFC;
+            --card-border: #E2E8F0;
+            --text-dark: #1E293B;
+            --text-muted: #64748B;
+            --success-green: #16A34A;
+            --error-red: #DC2626;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            margin: 0;
+            padding: 24px 16px;
+            line-height: 1.5;
+        }
+
+        .main-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: #FFFFFF;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+            border: 1px solid var(--card-border);
+            overflow: hidden;
+        }
+
+        .header-banner {
+            background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+            color: #FFFFFF;
+            padding: 28px 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .header-title-area h1 {
+            margin: 6px 0 4px 0;
+            font-size: 1.75rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .header-actions-area {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .btn-pdf-download {
+            background: linear-gradient(135deg, #3B82F6 0%, #2563EB 100%);
+            color: #FFFFFF;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            padding: 12px 18px;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+            transition: all 0.2s ease;
+        }
+
+        .btn-pdf-download:hover {
+            background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 16px rgba(37, 99, 235, 0.45);
+        }
+
+        .btn-pdf-download svg {
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
+        }
+
+        .score-banner-card {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 12px;
+            padding: 14px 20px;
+            min-width: 280px;
+        }
+
+        .score-banner-title {
+            font-size: 0.85rem;
+            color: #CBD5E1;
+            font-weight: 600;
+            margin-bottom: 6px;
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .progress-bar-bg {
+            background: rgba(255, 255, 255, 0.2);
+            height: 8px;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            background: linear-gradient(90deg, #38BDF8 0%, #4ADE80 100%);
+            height: 100%;
+            width: 0%;
+            transition: width 0.4s ease;
+        }
+
+        .level-badge {
+            background: #2563EB;
+            color: #FFFFFF;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 20px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: inline-block;
+            margin-bottom: 8px;
+        }
+
+        .print-only-meta {
+            display: none;
+        }
+
+        .nav-tabs {
+            display: flex;
+            background: #F1F5F9;
+            padding: 8px 16px 0 16px;
+            border-bottom: 1px solid var(--card-border);
+            gap: 8px;
+            overflow-x: auto;
+        }
+
+        .nav-tab {
+            background: transparent;
+            border: none;
+            padding: 12px 18px;
+            font-size: 0.92rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            cursor: pointer;
+            border-radius: 8px 8px 0 0;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .nav-tab.active {
+            background: #FFFFFF;
+            color: var(--accent-blue);
+            border-top: 3px solid var(--accent-blue);
+        }
+
+        .content-body {
+            padding: 28px 32px;
+        }
+
+        .task-panel {
+            display: none;
+        }
+
+        .task-panel.active {
+            display: block;
+        }
+
+        .listening-pane {
+            margin-bottom: 24px;
+        }
+
+        .task-heading {
+            margin: 0 0 6px 0;
+            font-size: 1.35rem;
+            color: var(--primary-navy);
+        }
+
+        .task-subtitle {
+            margin: 0 0 14px 0;
+            color: var(--text-muted);
+            font-size: 0.92rem;
+        }
+
+        .instruction-box {
+            background: #EFF6FF;
+            border: 1px solid #BFDBFE;
+            border-left: 4px solid var(--accent-blue);
+            padding: 14px 18px;
+            border-radius: 8px;
+            color: #1E40AF;
+            font-size: 0.94rem;
+            margin-bottom: 16px;
+        }
+
+        .audio-player {
+            width: 100%;
+            margin-bottom: 18px;
+            border-radius: 8px;
+        }
+
+        .questions-container {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .question-card {
+            background: #FFFFFF;
+            border: 1px solid var(--card-border);
+            border-radius: 10px;
+            padding: 16px 20px;
+            transition: all 0.2s ease;
+        }
+
+        .question-card.correct-card {
+            border-color: var(--success-green);
+            background: #F0FDF4;
+        }
+
+        .question-card.incorrect-card {
+            border-color: var(--error-red);
+            background: #FEF2F2;
+        }
+
+        .question-prompt {
+            margin: 0 0 10px 0;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .option-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .option-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.94rem;
+            cursor: pointer;
+        }
+
+        .match-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .match-controls {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .match-field {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .match-select, .gap-input {
+            padding: 7px 10px;
+            border-radius: 6px;
+            border: 1px solid #CBD5E1;
+            font-size: 0.92rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            background: #FFFFFF;
+        }
+
+        .gap-input {
+            width: 240px;
+            max-width: 100%;
+        }
+
+        .headings-reference {
+            background: #F8FAFC;
+            border: 1px solid var(--card-border);
+            border-radius: 10px;
+            padding: 16px 20px;
+            margin-bottom: 14px;
+        }
+
+        .headings-reference h4 {
+            margin: 0 0 10px 0;
+            color: var(--primary-navy);
+            font-size: 0.95rem;
+        }
+
+        .headings-reference ul.headings-list {
+            list-style: none;
+            margin: 0;
+            padding-left: 4px;
+            font-size: 0.9rem;
+            line-height: 1.65;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 4px 18px;
+        }
+
+        .headings-reference ul.headings-list li {
+            margin-bottom: 2px;
+        }
+
+        .feedback-msg {
+            margin-top: 10px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            padding: 6px 10px;
+            border-radius: 6px;
+        }
+
+        .feedback-msg.correct {
+            color: #15803D;
+            background: #DCFCE7;
+        }
+
+        .feedback-msg.incorrect {
+            color: #B91C1C;
+            background: #FEE2E2;
+        }
+
+        .action-bar {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 11px 22px;
+            font-size: 0.92rem;
+            font-weight: 700;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-check {
+            background: var(--accent-blue);
+            color: #FFFFFF;
+        }
+
+        .btn-check:hover {
+            background: #1D4ED8;
+        }
+
+        .btn-reset {
+            background: #64748B;
+            color: #FFFFFF;
+        }
+
+        .btn-reset:hover {
+            background: #475569;
+        }
+
+        .task-score-label {
+            font-weight: 700;
+            font-size: 1rem;
+            color: var(--primary-navy);
+            margin-left: 6px;
+        }
+
+        /* Mandatory Post-Listening Card CSS */
+        .post-activity-card {
+            background-color: #FEFCE8;
+            border: 2px solid #FDE047;
+            border-radius: 12px;
+            padding: 20px 24px;
+            margin-top: 24px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .pill-badge {
+            display: inline-block;
+            background-color: #854D0E;
+            color: #FFFFFF;
+            font-size: 0.72rem;
+            font-weight: 800;
+            padding: 4px 10px;
+            border-radius: 999px;
+            letter-spacing: 0.4px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .post-title {
+            margin: 0 0 12px 0;
+            color: #78350F;
+            font-size: 1.15rem;
+            font-weight: 700;
+        }
+
+        .discussion-questions {
+            margin: 0 0 16px 0;
+            padding-left: 20px;
+            color: #78350F;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .discussion-questions li {
+            margin-bottom: 8px;
+        }
+
+        .vocab-section {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            padding-top: 12px;
+            border-top: 1px dashed #FDE047;
+        }
+
+        .vocab-badge {
+            background-color: #FEF08A;
+            color: #78350F;
+            font-size: 0.8rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+
+        .vocab-chips {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .chip {
+            background-color: #FFFFFF;
+            color: #78350F;
+            border: 1px solid #FDE047;
+            font-size: 0.82rem;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+
+        /* Results Panel */
+        .results-card {
+            background: #FFFFFF;
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            padding: 24px;
+        }
+
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+            margin-bottom: 22px;
+        }
+
+        .result-tile {
+            background: #F8FAFC;
+            border: 1px solid var(--card-border);
+            border-radius: 10px;
+            padding: 18px;
+            text-align: center;
+        }
+
+        .result-tile-title {
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+        }
+
+        .result-tile-score {
+            font-size: 1.55rem;
+            font-weight: 800;
+            color: var(--primary-navy);
+        }
+
+        .status-tag {
+            display: inline-block;
+            margin-top: 8px;
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        .status-tag.pending {
+            background: #E2E8F0;
+            color: #475569;
+        }
+
+        .status-tag.completed {
+            background: #DCFCE7;
+            color: #15803D;
+        }
+
+        .average-summary {
+            background: #F0F9FF;
+            border: 1px solid #BAE6FD;
+            border-radius: 12px;
+            padding: 20px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        .summary-metrics {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+
+        .verdict-badge {
+            padding: 8px 16px;
+            border-radius: 999px;
+            font-weight: 800;
+            font-size: 0.95rem;
+            color: #FFFFFF;
+        }
+
+        .verdict-badge.provisional { background: #D97706; }
+        .verdict-badge.passed { background: #16A34A; }
+        .verdict-badge.not-passed { background: #DC2626; }
+
+        /* Student Submission Receipt Card */
+        .student-receipt-box {
+            margin-top: 24px;
+            background: #F8FAFC;
+            border: 1.5px solid #CBD5E1;
+            border-radius: 12px;
+            padding: 20px 24px;
+        }
+
+        .student-receipt-box h4 {
+            margin: 0 0 14px 0;
+            color: var(--primary-navy);
+            font-size: 1.05rem;
+            font-weight: 800;
+        }
+
+        .student-fields-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 14px;
+            margin-bottom: 16px;
+        }
+
+        .student-field-group label {
+            display: block;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 6px;
+        }
+
+        .student-field-group input {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 9px 12px;
+            border: 1px solid #CBD5E1;
+            border-radius: 8px;
+            font-size: 0.92rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            background: #FFFFFF;
+        }
+
+        .receipt-summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 10px 18px;
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            border-radius: 10px;
+            padding: 14px 16px;
+            font-size: 0.88rem;
+        }
+
+        .receipt-item span {
+            color: var(--text-muted);
+            display: block;
+            font-size: 0.76rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .receipt-item strong {
+            color: var(--primary-navy);
+            font-size: 0.95rem;
+        }
+
+        /* Dedicated Print / PDF Export Stylesheet */
+        @media print {
+            @page {
+                size: A4 portrait;
+                margin: 14mm 14mm 16mm 14mm;
+            }
+
+            * {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+
+            body {
+                background: #FFFFFF !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                font-size: 10.2pt;
+                color: #1E293B;
+            }
+
+            .main-container {
+                max-width: 100% !important;
+                box-shadow: none !important;
+                border: none !important;
+                border-radius: 0 !important;
+                overflow: visible !important;
+            }
+
+            .header-banner {
+                border-radius: 12px !important;
+                padding: 20px 24px !important;
+                margin-bottom: 16px !important;
+                page-break-inside: avoid !important;
+                break-inside: avoid !important;
+            }
+
+            .btn-pdf-download,
+            .header-actions-area .btn-pdf-download,
+            .nav-tabs,
+            .action-bar,
+            .audio-player {
+                display: none !important;
+            }
+
+            .print-only-meta {
+                display: flex !important;
+                justify-content: space-between;
+                align-items: center;
+                background: #F1F5F9;
+                border: 1px solid #CBD5E1;
+                border-radius: 8px;
+                padding: 8px 14px;
+                margin-bottom: 18px;
+                font-size: 8.5pt;
+                color: #475569;
+                font-weight: 600;
+                page-break-inside: avoid !important;
+                break-inside: avoid !important;
+            }
+
+            .content-body {
+                padding: 0 !important;
+            }
+
+            .task-panel {
+                display: block !important;
+                margin-bottom: 22px !important;
+            }
+
+            #panel-l2,
+            #panel-l3,
+            #panel-results {
+                page-break-before: always !important;
+                break-before: page !important;
+            }
+
+            p, li, .question-card, .headings-reference {
+                orphans: 3;
+                widows: 3;
+            }
+
+            h1, h2, h3, h4,
+            .task-heading,
+            .vocab-section {
+                page-break-after: avoid !important;
+                break-after: avoid !important;
+                page-break-inside: avoid !important;
+                break-inside: avoid !important;
+            }
+
+            .task-heading + .task-subtitle,
+            .task-subtitle + .instruction-box {
+                page-break-after: avoid !important;
+                break-after: avoid !important;
+            }
+
+            .question-card,
+            .headings-reference,
+            .post-activity-card,
+            .results-card,
+            .result-tile,
+            .average-summary,
+            .student-receipt-box,
+            .receipt-summary-grid {
+                page-break-inside: avoid !important;
+                break-inside: avoid !important;
+            }
+
+            .question-card {
+                padding: 11px 14px !important;
+                border: 1px solid #CBD5E1 !important;
+            }
+
+            .gap-input {
+                border: none !important;
+                border-bottom: 1.5px solid #2563EB !important;
+                border-radius: 0 !important;
+                padding: 1px 4px !important;
+            }
+
+            .student-field-group input {
+                border: none !important;
+                border-bottom: 1.5px solid #2563EB !important;
+                border-radius: 0 !important;
+                padding: 2px 4px !important;
+            }
+
+            .results-grid {
+                grid-template-columns: repeat(3, 1fr) !important;
+                gap: 12px !important;
+            }
+        }
+    </style>
+</head>
+<body>
+<main class="main-container">
+    <div class="header-banner">
+        <div class="header-title-area">
+            <span class="level-badge">LEVEL C1 ADVANCED • EDUCATION &amp; LEARNING</span>
+            <h1>Listening Workshop</h1>
+            <div style="margin-top:4px; font-size:0.95rem; font-weight:700; color:#E2E8F0;">Blanca Climent Domínguez</div>
+        </div>
+        <div class="header-actions-area">
+            <button type="button" class="btn-pdf-download" onclick="exportWorkshopPDF()" title="Download complete workshop and results as a styled PDF">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="7 10 12 15 17 10"></polyline>
+                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                <span>Download PDF</span>
+            </button>
+            <div class="score-banner-card">
+                <div class="score-banner-title">
+                    <span>Listening Average:</span>
+                    <strong id="header-average-text">0.0 / 10 (Provisional)</strong>
+                </div>
+                <div class="progress-bar-bg">
+                    <div class="progress-bar-fill" id="header-progress-bar"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="print-only-meta">
+        <span>Complete C1 Advanced Listening Dossier • Tasks 1–3, Discussion Prompts &amp; Performance Report</span>
+        <span id="pdf-export-date"></span>
+    </div>
+
+    <div class="nav-tabs" role="tablist" aria-label="Listening Workshop Sections">
+        <button type="button" class="nav-tab active" onclick="showPanel('panel-l1', this)">Listening Task 1</button>
+        <button type="button" class="nav-tab" onclick="showPanel('panel-l2', this)">Listening Task 2</button>
+        <button type="button" class="nav-tab" onclick="showPanel('panel-l3', this)">Listening Task 3</button>
+        <button type="button" class="nav-tab" onclick="showPanel('panel-results', this)">📊 Results Panel</button>
+    </div>
+
+    <div class="content-body">
+        <!-- LISTENING TASK 1 -->
+        <section id="panel-l1" class="task-panel active">
+            <div class="listening-pane">
+                <h2 class="task-heading">Listening Task 1: Multiple Choice</h2>
+                <p class="task-subtitle">The End of University As We Know It? (Questions 1–8)</p>
+                <div class="instruction-box">
+                    Listen to the recording and choose the correct answer (A, B or C) for each question (1–8).
+                </div>
+                <audio controls class="audio-player" src="audio/listening1.mp3"></audio>
+
+                <div class="questions-container" id="l1-questions">
+                    <div class="question-card" id="l1-q1-card">
+                        <p class="question-prompt">1. She is concerned that in the future:</p>
+                        <div class="option-list">
+                            <label class="option-item"><input type="radio" name="l1-q1" value="A"> A. Lecture halls will be used for other purposes.</label>
+                            <label class="option-item"><input type="radio" name="l1-q1" value="B"> B. Students won’t get as much individualized attention.</label>
+                            <label class="option-item"><input type="radio" name="l1-q1" value="C"> C. University fees will have to go up.</label>
+                        </div>
+                        <div id="l1-q1-fb"></div>
+                    </div>
+
+                    <div class="question-card" id="l1-q2-card">
+                        <p class="question-prompt">2. Her students felt that online lectures:</p>
+                        <div class="option-list">
+                            <label class="option-item"><input type="radio" name="l1-q2" value="A"> A. Gave them more control of their time.</label>
+                            <label class="option-item"><input type="radio" name="l1-q2" value="B"> B. Made them more responsible.</label>
+                            <label class="option-item"><input type="radio" name="l1-q2" value="C"> C. Were better than stand-up lectures.</label>
+                        </div>
+                        <div id="l1-q2-fb"></div>
+                    </div>
+
+                    <div class="question-card" id="l1-q3-card">
+                        <p class="question-prompt">3. She compares her lectures to a TV box set series because:</p>
+                        <div class="option-list">
+                            <label class="option-item"><input type="radio" name="l1-q3" value="A"> A. Some students found them entertaining.</label>
+                            <label class="option-item"><input type="radio" name="l1-q3" value="B"> B. They could be watched all in one go.</label>
+                            <label class="option-item"><input type="radio" name="l1-q3" value="C"> C. They focused on a similar time in Rome.</label>
+                        </div>
+                        <div id="l1-q3-fb"></div>
+                    </div>
+
+                    <div class="question-card" id="l1-q4-card">
+                        <p class="question-prompt">4. One thing students didn’t like about virtual lectures was that:</p>
+                        <div class="option-list">
+                            <label class="option-item"><input type="radio" name="l1-q4" value="A"> A. They didn’t feel they belonged to a group.</label>
+                            <label class="option-item"><input type="radio" name="l1-q4" value="B"> B. They had to try and maintain eye contact all the time.</label>
+                            <label class="option-item"><input type="radio" name="l1-q4" value="C"> C. They were expected to post questions to get answers.</label>
+                        </div>
+                        <div id="l1-q4-fb"></div>
+                    </div>
+
+                    <div class="question-card" id="l1-q5-card">
+                        <p class="question-prompt">5. She points out that people pay to attend public lectures because:</p>
+                        <div class="option-list">
+                            <label class="option-item"><input type="radio" name="l1-q5" value="A"> A. They are a way to learn about something.</label>
+                            <label class="option-item"><input type="radio" name="l1-q5" value="B"> B. They are basically a sociable event.</label>
+                            <label class="option-item"><input type="radio" name="l1-q5" value="C"> C. They are for people who aren’t at university.</label>
+                        </div>
+                        <div id="l1-q5-fb"></div>
+                    </div>
+
+                    <div class="question-card" id="l1-q6-card">
+                        <p class="question-prompt">6. The speaker feels that a lecture:</p>
+                        <div class="option-list">
+                            <label class="option-item"><input type="radio" name="l1-q6" value="A"> A. Can be very effective in transmitting information about a subject.</label>
+                            <label class="option-item"><input type="radio" name="l1-q6" value="B"> B. Gives teachers a chance to find out how students think.</label>
+                            <label class="option-item"><input type="radio" name="l1-q6" value="C"> C. Is about teaching students how to think for themselves.</label>
+                        </div>
+                        <div id="l1-q6-fb"></div>
+                    </div>
+
+                    <div class="question-card" id="l1-q7-card">
+                        <p class="question-prompt">7. One student’s comments:</p>
+                        <div class="option-list">
+                            <label class="option-item"><input type="radio" name="l1-q7" value="A"> A. Made her realize she hadn’t provided enough instruction.</label>
+                            <label class="option-item"><input type="radio" name="l1-q7" value="B"> B. Made her rethink how she should maintain the audience’s attention.</label>
+                            <label class="option-item"><input type="radio" name="l1-q7" value="C"> C. Proved that she had achieved one of her teaching goals.</label>
+                        </div>
+                        <div id="l1-q7-fb"></div>
+                    </div>
+
+                    <div class="question-card" id="l1-q8-card">
+                        <p class="question-prompt">8. She concludes that she is:</p>
+                        <div class="option-list">
+                            <label class="option-item"><input type="radio" name="l1-q8" value="A"> A. Certain she will give up teaching altogether soon.</label>
+                            <label class="option-item"><input type="radio" name="l1-q8" value="B"> B. Hopeful that universities will be modernized.</label>
+                            <label class="option-item"><input type="radio" name="l1-q8" value="C"> C. Pessimistic about the future of stand-up lectures.</label>
+                        </div>
+                        <div id="l1-q8-fb"></div>
+                    </div>
+                </div>
+
+                <div class="action-bar">
+                    <button type="button" class="btn btn-check" onclick="checkListening1()">Check Answers</button>
+                    <button type="button" class="btn btn-reset" onclick="resetListening1()">Try Again</button>
+                    <span id="l1-score-label" class="task-score-label"></span>
+                </div>
+            </div>
+
+            <div class="post-activity-card">
+                <span class="pill-badge">PAIR WORK / DISCUSSION ROOM</span>
+                <h3 class="post-title">Topic Discussion</h3>
+                <ol class="discussion-questions">
+                    <li>Do you think online and recorded lectures make university education more accessible and flexible, or do they take away an essential part of the campus experience?</li>
+                    <li>In your experience, what makes a lecture or class genuinely engaging—is it the speaker’s delivery, interaction with the group, or the subject itself?</li>
+                </ol>
+                <div class="vocab-section">
+                    <span class="vocab-badge">Useful C1 Vocab:</span>
+                    <div class="vocab-chips">
+                        <span class="chip">lecturing online</span>
+                        <span class="chip">imaginary audience</span>
+                        <span class="chip">virtual lectures</span>
+                        <span class="chip">stand-up lectures</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- LISTENING TASK 2 -->
+        <section id="panel-l2" class="task-panel">
+            <div class="listening-pane">
+                <h2 class="task-heading">Listening Task 2: Multiple Matching</h2>
+                <p class="task-subtitle">Role Models (Speakers 1–5; Tasks One and Two)</p>
+                <div class="instruction-box">
+                    Listen to five university students talking about a role model and complete both tasks (Q1–5 and Q6–10).
+                </div>
+                <audio controls class="audio-player" src="audio/listening2.mp3"></audio>
+
+                <div class="headings-reference">
+                    <h4>Task One (Q1–5): What first impressed each speaker (A–H)</h4>
+                    <ul class="headings-list">
+                        <li><strong>A.</strong> his modesty</li>
+                        <li><strong>B.</strong> his generosity</li>
+                        <li><strong>C.</strong> his attention to detail</li>
+                        <li><strong>D.</strong> his determination</li>
+                        <li><strong>E.</strong> his patience with others</li>
+                        <li><strong>F.</strong> his willingness to admit mistakes</li>
+                        <li><strong>G.</strong> his loyalty to friends</li>
+                        <li><strong>H.</strong> his professional integrity</li>
+                    </ul>
+                </div>
+
+                <div class="headings-reference">
+                    <h4>Task Two (Q6–10): How each speaker feels now (A–H)</h4>
+                    <ul class="headings-list">
+                        <li><strong>A.</strong> surprised by his level of commitment</li>
+                        <li><strong>B.</strong> concerned for his welfare</li>
+                        <li><strong>C.</strong> proud of his achievements</li>
+                        <li><strong>D.</strong> forgiving of his weaknesses</li>
+                        <li><strong>E.</strong> excited by his latest projects</li>
+                        <li><strong>F.</strong> amused by his reputation</li>
+                        <li><strong>G.</strong> understanding of his difficulties</li>
+                        <li><strong>H.</strong> admiring of his courage</li>
+                    </ul>
+                </div>
+
+                <div class="questions-container" id="l2-questions">
+                    <div class="question-card" id="l2-sp1-card">
+                        <div class="match-row">
+                            <span class="question-prompt" style="margin:0;">Speaker 1</span>
+                            <div class="match-controls">
+                                <label class="match-field">Q1 (First impressed):
+                                    <select id="l2-q1-select" class="match-select">
+                                        <option value="">-- Choose --</option>
+                                        <option value="A">A. his modesty</option>
+                                        <option value="B">B. his generosity</option>
+                                        <option value="C">C. his attention to detail</option>
+                                        <option value="D">D. his determination</option>
+                                        <option value="E">E. his patience with others</option>
+                                        <option value="F">F. his willingness to admit mistakes</option>
+                                        <option value="G">G. his loyalty to friends</option>
+                                        <option value="H">H. his professional integrity</option>
+                                    </select>
+                                </label>
+                                <label class="match-field">Q6 (Feels now):
+                                    <select id="l2-q6-select" class="match-select">
+                                        <option value="">-- Choose --</option>
+                                        <option value="A">A. surprised by his level of commitment</option>
+                                        <option value="B">B. concerned for his welfare</option>
+                                        <option value="C">C. proud of his achievements</option>
+                                        <option value="D">D. forgiving of his weaknesses</option>
+                                        <option value="E">E. excited by his latest projects</option>
+                                        <option value="F">F. amused by his reputation</option>
+                                        <option value="G">G. understanding of his difficulties</option>
+                                        <option value="H">H. admiring of his courage</option>
+                                    </select>
+                                </label>
+                            </div>
+                        </div>
+                        <div id="l2-sp1-fb"></div>
+                    </div>
+
+                    <div class="question-card" id="l2-sp2-card">
+                        <div class="match-row">
+                            <span class="question-prompt" style="margin:0;">Speaker 2</span>
+                            <div class="match-controls">
+                                <label class="match-field">Q2 (First impressed):
+                                    <select id="l2-q2-select" class="match-select">
+                                        <option value="">-- Choose --</option>
+                                        <option value="A">A. his modesty</option>
+                                        <option value="B">B. his generosity</option>
+                                        <option value="C">C. his attention to detail</option>
+                                        <option value="D">D. his determination</option>
+                                        <option value="E">E. his patience with others</option>
+                                        <option value="F">F. his willingness to admit mistakes</option>
+                                        <option value="G">G. his loyalty to friends</option>
+                                        <option value="H">H. his professional integrity</option>
+                                    </select>
+                                </label>
+                                <label class="match-field">Q7 (Feels now):
+                                    <select id="l2-q7-select" class="match-select">
+                                        <option value="">-- Choose --</option>
+                                        <option value="A">A. surprised by his level of commitment</option>
+                                        <option value="B">B. concerned for his welfare</option>
+                                        <option value="C">C. proud of his achievements</option>
+                                        <option value="D">D. forgiving of his weaknesses</option>
+                                        <option value="E">E. excited by his latest projects</option>
+                                        <option value="F">F. amused by his reputation</option>
+                                        <option value="G">G. understanding of his difficulties</option>
+                                        <option value="H">H. admiring of his courage</option>
+                                    </select>
+                                </label>
+                            </div>
+                        </div>
+                        <div id="l2-sp2-fb"></div>
+                    </div>
+
+                    <div class="question-card" id="l2-sp3-card">
+                        <div class="match-row">
+                            <span class="question-prompt" style="margin:0;">Speaker 3</span>
+                            <div class="match-controls">
+                                <label class="match-field">Q3 (First impressed):
+                                    <select id="l2-q3-select" class="match-select">
+                                        <option value="">-- Choose --</option>
+                                        <option value="A">A. his modesty</option>
+                                        <option value="B">B. his generosity</option>
+                                        <option value="C">C. his attention to detail</option>
+                                        <option value="D">D. his determination</option>
+                                        <option value="E">E. his patience with others</option>
+                                        <option value="F">F. his willingness to admit mistakes</option>
+                                        <option value="G">G. his loyalty to friends</option>
+                                        <option value="H">H. his professional integrity</option>
+                                    </select>
+                                </label>
+                                <label class="match-field">Q8 (Feels now):
+                                    <select id="l2-q8-select" class="match-select">
+                                        <option value="">-- Choose --</option>
+                                        <option value="A">A. surprised by his level of commitment</option>
+                                        <option value="B">B. concerned for his welfare</option>
+                                        <option value="C">C. proud of his achievements</option>
+                                        <option value="D">D. forgiving of his weaknesses</option>
+                                        <option value="E">E. excited by his latest projects</option>
+                                        <option value="F">F. amused by his reputation</option>
+                                        <option value="G">G. understanding of his difficulties</option>
+                                        <option value="H">H. admiring of his courage</option>
+                                    </select>
+                                </label>
+                            </div>
+                        </div>
+                        <div id="l2-sp3-fb"></div>
+                    </div>
+
+                    <div class="question-card" id="l2-sp4-card">
+                        <div class="match-row">
+                            <span class="question-prompt" style="margin:0;">Speaker 4</span>
+                            <div class="match-controls">
+                                <label class="match-field">Q4 (First impressed):
+                                    <select id="l2-q4-select" class="match-select">
+                                        <option value="">-- Choose --</option>
+                                        <option value="A">A. his modesty</option>
+                                        <option value="B">B. his generosity</option>
+                                        <option value="C">C. his attention to detail</option>
+                                        <option value="D">D. his determination</option>
+                                        <option value="E">E. his patience with others</option>
+                                        <option value="F">F. his willingness to admit mistakes</option>
+                                        <option value="G">G. his loyalty to friends</option>
+                                        <option value="H">H. his professional integrity</option>
+                                    </select>
+                                </label>
+                                <label class="match-field">Q9 (Feels now):
+                                    <select id="l2-q9-select" class="match-select">
+                                        <option value="">-- Choose --</option>
+                                        <option value="A">A. surprised by his level of commitment</option>
+                                        <option value="B">B. concerned for his welfare</option>
+                                        <option value="C">C. proud of his achievements</option>
+                                        <option value="D">D. forgiving of his weaknesses</option>
+                                        <option value="E">E. excited by his latest projects</option>
+                                        <option value="F">F. amused by his reputation</option>
+                                        <option value="G">G. understanding of his difficulties</option>
+                                        <option value="H">H. admiring of his courage</option>
+                                    </select>
+                                </label>
+                            </div>
+                        </div>
+                        <div id="l2-sp4-fb"></div>
+                    </div>
+
+                    <div class="question-card" id="l2-sp5-card">
+                        <div class="match-row">
+                            <span class="question-prompt" style="margin:0;">Speaker 5</span>
+                            <div class="match-controls">
+                                <label class="match-field">Q5 (First impressed):
+                                    <select id="l2-q5-select" class="match-select">
+                                        <option value="">-- Choose --</option>
+                                        <option value="A">A. his modesty</option>
+                                        <option value="B">B. his generosity</option>
+                                        <option value="C">C. his attention to detail</option>
+                                        <option value="D">D. his determination</option>
+                                        <option value="E">E. his patience with others</option>
+                                        <option value="F">F. his willingness to admit mistakes</option>
+                                        <option value="G">G. his loyalty to friends</option>
+                                        <option value="H">H. his professional integrity</option>
+                                    </select>
+                                </label>
+                                <label class="match-field">Q10 (Feels now):
+                                    <select id="l2-q10-select" class="match-select">
+                                        <option value="">-- Choose --</option>
+                                        <option value="A">A. surprised by his level of commitment</option>
+                                        <option value="B">B. concerned for his welfare</option>
+                                        <option value="C">C. proud of his achievements</option>
+                                        <option value="D">D. forgiving of his weaknesses</option>
+                                        <option value="E">E. excited by his latest projects</option>
+                                        <option value="F">F. amused by his reputation</option>
+                                        <option value="G">G. understanding of his difficulties</option>
+                                        <option value="H">H. admiring of his courage</option>
+                                    </select>
+                                </label>
+                            </div>
+                        </div>
+                        <div id="l2-sp5-fb"></div>
+                    </div>
+                </div>
+
+                <div class="action-bar">
+                    <button type="button" class="btn btn-check" onclick="checkListening2()">Check Answers</button>
+                    <button type="button" class="btn btn-reset" onclick="resetListening2()">Try Again</button>
+                    <span id="l2-score-label" class="task-score-label"></span>
+                </div>
+            </div>
+
+            <div class="post-activity-card">
+                <span class="pill-badge">PAIR WORK / DISCUSSION ROOM</span>
+                <h3 class="post-title">Topic Discussion</h3>
+                <ol class="discussion-questions">
+                    <li>Who has been an inspiring role model or mentor in your studies, career, or personal life, and what qualities made them stand out?</li>
+                    <li>Do you think it is better to look up to people whose achievements seem extraordinary, or to everyday individuals who show quiet determination and integrity?</li>
+                </ol>
+                <div class="vocab-section">
+                    <span class="vocab-badge">Useful C1 Vocab:</span>
+                    <div class="vocab-chips">
+                        <span class="chip">modesty</span>
+                        <span class="chip">professional integrity</span>
+                        <span class="chip">level of commitment</span>
+                        <span class="chip">role model</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- LISTENING TASK 3 -->
+        <section id="panel-l3" class="task-panel">
+            <div class="listening-pane">
+                <h2 class="task-heading">Listening Task 3: Sentence Completion</h2>
+                <p class="task-subtitle">A Battery-Free Flashlight — Interview with Ann Makosinski (Gaps 1–8)</p>
+                <div class="instruction-box">
+                    Listen to the interview with Ann Makosinski and fill in gaps 1–8 using between one and five words.
+                </div>
+                <audio controls class="audio-player" src="audio/listening3.mp3"></audio>
+
+                <div class="questions-container" id="l3-questions">
+                    <div class="question-card" id="l3-q1-card">
+                        <p class="question-prompt">1. At 15, she invented a flashlight which runs on <input type="text" id="l3-q1" class="gap-input" placeholder="1–5 words">.</p>
+                        <div id="l3-q1-fb"></div>
+                    </div>
+
+                    <div class="question-card" id="l3-q2-card">
+                        <p class="question-prompt">2. Ann's father says that the reason why she didn't play with toys is maybe because <input type="text" id="l3-q2" class="gap-input" placeholder="1–5 words">.</p>
+                        <div id="l3-q2-fb"></div>
+                    </div>
+
+                    <div class="question-card" id="l3-q3-card">
+                        <p class="question-prompt">3. Ann's Philippine friend didn't have money to <input type="text" id="l3-q3" class="gap-input" placeholder="1–5 words">.</p>
+                        <div id="l3-q3-fb"></div>
+                    </div>
+
+                    <div class="question-card" id="l3-q4-card">
+                        <p class="question-prompt">4. 'Peltier tiles' are used to generate electricity by applying <input type="text" id="l3-q4" class="gap-input" placeholder="1–5 words">.</p>
+                        <div id="l3-q4-fb"></div>
+                    </div>
+
+                    <div class="question-card" id="l3-q5-card">
+                        <p class="question-prompt">5. When explaining how to assemble her invention, she puts the 'peltier tiles' on top of <input type="text" id="l3-q5" class="gap-input" placeholder="1–5 words">.</p>
+                        <div id="l3-q5-fb"></div>
+                    </div>
+
+                    <div class="question-card" id="l3-q6-card">
+                        <p class="question-prompt">6. The only part of her invention that she can't speak about is <input type="text" id="l3-q6" class="gap-input" placeholder="1–5 words">.</p>
+                        <div id="l3-q6-fb"></div>
+                    </div>
+
+                    <div class="question-card" id="l3-q7-card">
+                        <p class="question-prompt">7. In her first prototype, Ann added a phone covering for one's hand <input type="text" id="l3-q7" class="gap-input" placeholder="1–5 words">.</p>
+                        <div id="l3-q7-fb"></div>
+                    </div>
+
+                    <div class="question-card" id="l3-q8-card">
+                        <p class="question-prompt">8. Ann is not graduated from high-school yet, but she is working on <input type="text" id="l3-q8" class="gap-input" placeholder="1–5 words"> invention.</p>
+                        <div id="l3-q8-fb"></div>
+                    </div>
+                </div>
+
+                <div class="action-bar">
+                    <button type="button" class="btn btn-check" onclick="checkListening3()">Check Answers</button>
+                    <button type="button" class="btn btn-reset" onclick="resetListening3()">Try Again</button>
+                    <span id="l3-score-label" class="task-score-label"></span>
+                </div>
+            </div>
+
+            <div class="post-activity-card">
+                <span class="pill-badge">PAIR WORK / DISCUSSION ROOM</span>
+                <h3 class="post-title">Topic Discussion</h3>
+                <ol class="discussion-questions">
+                    <li>Do you think schools and universities encourage practical creativity and problem-solving enough, or do they still focus too heavily on theory and exams?</li>
+                    <li>Have you ever come across a simple everyday invention or sustainable gadget that genuinely impressed you with how clever and useful it was?</li>
+                </ol>
+                <div class="vocab-section">
+                    <span class="vocab-badge">Useful C1 Vocab:</span>
+                    <div class="vocab-chips">
+                        <span class="chip">electronic parts</span>
+                        <span class="chip">Peltier tiles</span>
+                        <span class="chip">prototype</span>
+                        <span class="chip">patent</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- RESULTS PANEL -->
+        <section id="panel-results" class="task-panel">
+            <div class="results-card">
+                <h2 class="task-heading">📊 Results Panel</h2>
+                <p class="task-subtitle">Scores out of 10 for each listening task, provisional/final average, and pass status (pass mark: 6.5).</p>
+
+                <div class="results-grid">
+                    <div class="result-tile">
+                        <div class="result-tile-title">Listening Task 1</div>
+                        <div class="result-tile-score" id="res-l1-score">-- / 10</div>
+                        <span class="status-tag pending" id="res-l1-status">Pending</span>
+                    </div>
+                    <div class="result-tile">
+                        <div class="result-tile-title">Listening Task 2</div>
+                        <div class="result-tile-score" id="res-l2-score">-- / 10</div>
+                        <span class="status-tag pending" id="res-l2-status">Pending</span>
+                    </div>
+                    <div class="result-tile">
+                        <div class="result-tile-title">Listening Task 3</div>
+                        <div class="result-tile-score" id="res-l3-score">-- / 10</div>
+                        <span class="status-tag pending" id="res-l3-status">Pending</span>
+                    </div>
+                </div>
+
+                <div class="average-summary">
+                    <div class="summary-metrics">
+                        <div>
+                            <div style="font-size:0.85rem; font-weight:700; color:#0369A1;">AVERAGE SCORE</div>
+                            <div style="font-size:1.75rem; font-weight:800; color:#0F172A;" id="res-average-score">0.0 / 10</div>
+                        </div>
+                        <div>
+                            <div style="font-size:0.85rem; font-weight:700; color:#0369A1;">COMPLETED</div>
+                            <div style="font-size:1.35rem; font-weight:800; color:#0F172A;" id="res-completed-count">0 / 3</div>
+                        </div>
+                        <div>
+                            <div style="font-size:0.85rem; font-weight:700; color:#0369A1;">PENDING</div>
+                            <div style="font-size:1.35rem; font-weight:800; color:#0F172A;" id="res-pending-count">3 / 3</div>
+                        </div>
+                    </div>
+                    <span class="verdict-badge provisional" id="res-verdict-badge">PROVISIONAL</span>
+                </div>
+
+                <div class="student-receipt-box" id="student-receipt-panel">
+                    <h4>📝 Student Submission Receipt</h4>
+                    <div class="student-fields-grid">
+                        <div class="student-field-group">
+                            <label for="student-name-input">Student Full Name</label>
+                            <input type="text" id="student-name-input" placeholder="e.g. Ana García López" oninput="updateResultsPanel()">
+                        </div>
+                        <div class="student-field-group">
+                            <label for="student-group-input">Group / Class (Optional)</label>
+                            <input type="text" id="student-group-input" placeholder="e.g. C1.2A - Evening" oninput="updateResultsPanel()">
+                        </div>
+                    </div>
+
+                    <div class="receipt-summary-grid">
+                        <div class="receipt-item">
+                            <span>Student</span>
+                            <strong id="rec-student-name">Not specified</strong>
+                        </div>
+                        <div class="receipt-item">
+                            <span>Group</span>
+                            <strong id="rec-student-group">—</strong>
+                        </div>
+                        <div class="receipt-item">
+                            <span>Task 1 / Task 2 / Task 3</span>
+                            <strong id="rec-tasks-breakdown">-- / -- / --</strong>
+                        </div>
+                        <div class="receipt-item">
+                            <span>Average &amp; Status</span>
+                            <strong id="rec-avg-status">0.0 / 10 (PROVISIONAL)</strong>
+                        </div>
+                        <div class="receipt-item">
+                            <span>Date &amp; Time</span>
+                            <strong id="rec-timestamp">—</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+</main>
+
+<script>
+    window.taskScores = { l1: null, l2: null, l3: null };
+
+    function syncPrintReceipt() {
+        const vals = [window.taskScores.l1, window.taskScores.l2, window.taskScores.l3];
+        const done = vals.filter(v => v !== null);
+        const completedCount = done.length;
+        const avgNum = completedCount > 0 ? (done.reduce((a, b) => a + b, 0) / completedCount) : 0;
+        const avgStr = avgNum.toFixed(1);
+
+        let statusLabel = 'PROVISIONAL';
+        if (completedCount === 3) {
+            statusLabel = parseFloat(avgStr) >= 6.5 ? 'PASSED (≥ 6.5)' : 'NOT PASSED (< 6.5)';
+        }
+
+        const nameInput = document.getElementById('student-name-input');
+        const groupInput = document.getElementById('student-group-input');
+        const studentName = nameInput ? nameInput.value.trim() : '';
+        const studentGroup = groupInput ? groupInput.value.trim() : '';
+
+        const fmtScore = s => (s !== null ? s.toFixed(1) : '--');
+        const breakdownStr = `${fmtScore(window.taskScores.l1)} / ${fmtScore(window.taskScores.l2)} / ${fmtScore(window.taskScores.l3)}`;
+
+        const recNameEl = document.getElementById('rec-student-name');
+        const recGroupEl = document.getElementById('rec-student-group');
+        const recTasksEl = document.getElementById('rec-tasks-breakdown');
+        const recAvgStatusEl = document.getElementById('rec-avg-status');
+        const recTimeEl = document.getElementById('rec-timestamp');
+
+        if (recNameEl) recNameEl.textContent = studentName || 'Not specified';
+        if (recGroupEl) recGroupEl.textContent = studentGroup || '—';
+        if (recTasksEl) recTasksEl.textContent = breakdownStr;
+        if (recAvgStatusEl) recAvgStatusEl.textContent = `${avgStr} / 10 (${statusLabel})`;
+
+        if (completedCount > 0 || studentName) {
+            const now = new Date();
+            if (recTimeEl) {
+                recTimeEl.textContent = now.toLocaleString('en-GB', {
+                    day: '2-digit',
+                    month: 'short',
+                    year: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                });
+            }
+        } else if (recTimeEl) {
+            recTimeEl.textContent = '—';
+        }
+    }
+
+    function exportWorkshopPDF() {
+        updateResultsPanel();
+
+        const dateEl = document.getElementById('pdf-export-date');
+        if (dateEl) {
+            const now = new Date();
+            dateEl.textContent = 'Exported: ' + now.toLocaleDateString('en-GB', {
+                day: '2-digit',
+                month: 'short',
+                year: 'numeric'
+            });
+        }
+
+        document.querySelectorAll('input[type="text"]').forEach(inp => {
+            inp.setAttribute('value', inp.value);
+        });
+
+        window.print();
+    }
+
+    function showPanel(panelId, tabEl) {
+        document.querySelectorAll('.task-panel').forEach(p => p.classList.remove('active'));
+        document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+        document.getElementById(panelId).classList.add('active');
+        if (tabEl) tabEl.classList.add('active');
+        updateResultsPanel();
+    }
+
+    function updateResultsPanel() {
+        const vals = [window.taskScores.l1, window.taskScores.l2, window.taskScores.l3];
+        const done = vals.filter(v => v !== null);
+        const completedCount = done.length;
+        const pendingCount = 3 - completedCount;
+        const avgNum = completedCount > 0 ? (done.reduce((a, b) => a + b, 0) / completedCount) : 0;
+        const avgStr = avgNum.toFixed(1);
+
+        const headerText = document.getElementById('header-average-text');
+        const headerBar = document.getElementById('header-progress-bar');
+        if (headerText) {
+            headerText.textContent = `${avgStr} / 10 ${completedCount === 3 ? '' : '(Provisional)'}`;
+        }
+        if (headerBar) {
+            headerBar.style.width = `${(avgNum / 10) * 100}%`;
+        }
+
+        ['l1', 'l2', 'l3'].forEach(key => {
+            const scoreEl = document.getElementById(`res-${key}-score`);
+            const statusEl = document.getElementById(`res-${key}-status`);
+            const s = window.taskScores[key];
+            if (s !== null) {
+                scoreEl.textContent = `${s.toFixed(1)} / 10`;
+                statusEl.textContent = 'Completed';
+                statusEl.className = 'status-tag completed';
+            } else {
+                scoreEl.textContent = '-- / 10';
+                statusEl.textContent = 'Pending';
+                statusEl.className = 'status-tag pending';
+            }
+        });
+
+        document.getElementById('res-average-score').textContent = `${avgStr} / 10`;
+        document.getElementById('res-completed-count').textContent = `${completedCount} / 3`;
+        document.getElementById('res-pending-count').textContent = `${pendingCount} / 3`;
+
+        const verdictEl = document.getElementById('res-verdict-badge');
+        if (completedCount < 3) {
+            verdictEl.textContent = 'PROVISIONAL';
+            verdictEl.className = 'verdict-badge provisional';
+        } else if (parseFloat(avgStr) >= 6.5) {
+            verdictEl.textContent = 'PASSED';
+            verdictEl.className = 'verdict-badge passed';
+        } else {
+            verdictEl.textContent = 'NOT PASSED';
+            verdictEl.className = 'verdict-badge not-passed';
+        }
+
+        syncPrintReceipt();
+    }
+
+    function checkListening1() {
+        const key = {
+            'l1-q1': 'A',
+            'l1-q2': 'A',
+            'l1-q3': 'B',
+            'l1-q4': 'A',
+            'l1-q5': 'B',
+            'l1-q6': 'C',
+            'l1-q7': 'C',
+            'l1-q8': 'C'
+        };
+        let correct = 0;
+        const total = 8;
+
+        Object.keys(key).forEach(q => {
+            const selected = document.querySelector(`input[name="${q}"]:checked`);
+            const card = document.getElementById(`${q}-card`);
+            const fb = document.getElementById(`${q}-fb`);
+            card.classList.remove('correct-card', 'incorrect-card');
+
+            if (selected && selected.value === key[q]) {
+                correct++;
+                card.classList.add('correct-card');
+                fb.className = 'feedback-msg correct';
+                fb.textContent = `✓ Correct! (${key[q]})`;
+            } else {
+                card.classList.add('incorrect-card');
+                fb.className = 'feedback-msg incorrect';
+                fb.textContent = `✗ Incorrect. Correct answer: ${key[q]}`;
+            }
+        });
+
+        const score10 = (correct / total) * 10;
+        window.taskScores.l1 = score10;
+        document.getElementById('l1-score-label').textContent = `Task Score: ${score10.toFixed(1)} / 10 (${correct}/${total})`;
+        updateResultsPanel();
+    }
+
+    function resetListening1() {
+        for (let i = 1; i <= 8; i++) {
+            document.querySelectorAll(`input[name="l1-q${i}"]`).forEach(r => { r.checked = false; });
+            const card = document.getElementById(`l1-q${i}-card`);
+            const fb = document.getElementById(`l1-q${i}-fb`);
+            card.classList.remove('correct-card', 'incorrect-card');
+            fb.className = '';
+            fb.textContent = '';
+        }
+        window.taskScores.l1 = null;
+        document.getElementById('l1-score-label').textContent = '';
+        updateResultsPanel();
+    }
+
+    function checkListening2() {
+        const key = {
+            '1': 'C',
+            '2': 'D',
+            '3': 'E',
+            '4': 'F',
+            '5': 'B',
+            '6': 'D',
+            '7': 'F',
+            '8': 'H',
+            '9': 'G',
+            '10': 'A'
+        };
+        let correct = 0;
+        const total = 10;
+
+        for (let sp = 1; sp <= 5; sp++) {
+            const qFirst = String(sp);
+            const qNow = String(sp + 5);
+            const v1 = document.getElementById(`l2-q${qFirst}-select`).value;
+            const v2 = document.getElementById(`l2-q${qNow}-select`).value;
+            const ok1 = v1 === key[qFirst];
+            const ok2 = v2 === key[qNow];
+            if (ok1) correct++;
+            if (ok2) correct++;
+
+            const card = document.getElementById(`l2-sp${sp}-card`);
+            const fb = document.getElementById(`l2-sp${sp}-fb`);
+            card.classList.remove('correct-card', 'incorrect-card');
+
+            if (ok1 && ok2) {
+                card.classList.add('correct-card');
+                fb.className = 'feedback-msg correct';
+                fb.textContent = `✓ Correct! (Q${qFirst}: ${key[qFirst]}, Q${qNow}: ${key[qNow]})`;
+            } else {
+                card.classList.add('incorrect-card');
+                fb.className = 'feedback-msg incorrect';
+                fb.textContent = `✗ Incorrect. Correct answers: Q${qFirst}: ${key[qFirst]}, Q${qNow}: ${key[qNow]}`;
+            }
+        }
+
+        const score10 = (correct / total) * 10;
+        window.taskScores.l2 = score10;
+        document.getElementById('l2-score-label').textContent = `Task Score: ${score10.toFixed(1)} / 10 (${correct}/${total})`;
+        updateResultsPanel();
+    }
+
+    function resetListening2() {
+        for (let q = 1; q <= 10; q++) {
+            document.getElementById(`l2-q${q}-select`).value = '';
+        }
+        for (let sp = 1; sp <= 5; sp++) {
+            const card = document.getElementById(`l2-sp${sp}-card`);
+            const fb = document.getElementById(`l2-sp${sp}-fb`);
+            card.classList.remove('correct-card', 'incorrect-card');
+            fb.className = '';
+            fb.textContent = '';
+        }
+        window.taskScores.l2 = null;
+        document.getElementById('l2-score-label').textContent = '';
+        updateResultsPanel();
+    }
+
+    function checkListening3() {
+        const key = {
+            'l3-q1': ['the heat of your hand', 'heat of your hand'],
+            'l3-q2': ["he didn't buy any", 'he did not buy any'],
+            'l3-q3': ['pay for electricity'],
+            'l3-q4': ['different temperatures'],
+            'l3-q5': ['a flat piece of aluminium', 'flat piece of aluminium', 'a flat piece of aluminum'],
+            'l3-q6': ['the circuit', 'circuit'],
+            'l3-q7': ['to be warmer'],
+            'l3-q8': ['getting a patent for her']
+        };
+        let correct = 0;
+        const total = 8;
+
+        Object.keys(key).forEach(q => {
+            const raw = document.getElementById(q).value.trim().toLowerCase().replace(/\s+/g, ' ');
+            const card = document.getElementById(`${q}-card`);
+            const fb = document.getElementById(`${q}-fb`);
+            card.classList.remove('correct-card', 'incorrect-card');
+
+            if (raw && key[q].includes(raw)) {
+                correct++;
+                card.classList.add('correct-card');
+                fb.className = 'feedback-msg correct';
+                fb.textContent = `✓ Correct! (${document.getElementById(q).value.trim()})`;
+            } else {
+                card.classList.add('incorrect-card');
+                fb.className = 'feedback-msg incorrect';
+                fb.textContent = `✗ Incorrect. Accepted answer: ${key[q][0]}`;
+            }
+        });
+
+        const score10 = (correct / total) * 10;
+        window.taskScores.l3 = score10;
+        document.getElementById('l3-score-label').textContent = `Task Score: ${score10.toFixed(1)} / 10 (${correct}/${total})`;
+        updateResultsPanel();
+    }
+
+    function resetListening3() {
+        for (let i = 1; i <= 8; i++) {
+            const input = document.getElementById(`l3-q${i}`);
+            const card = document.getElementById(`l3-q${i}-card`);
+            const fb = document.getElementById(`l3-q${i}-fb`);
+            input.value = '';
+            card.classList.remove('correct-card', 'incorrect-card');
+            fb.className = '';
+            fb.textContent = '';
+        }
+        window.taskScores.l3 = null;
+        document.getElementById('l3-score-label').textContent = '';
+        updateResultsPanel();
+    }
+</script>
+</body>
+</html>

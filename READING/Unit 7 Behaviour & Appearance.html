@@ -1,0 +1,1693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reading Workshop - Behaviour &amp; Appearance (Level C1 Advanced)</title>
+    <style>
+        :root {
+            --primary-navy: #0F172A;
+            --accent-blue: #2563EB;
+            --bg-light: #F8FAFC;
+            --card-border: #E2E8F0;
+            --text-dark: #1E293B;
+            --text-muted: #64748B;
+            --success-green: #16A34A;
+            --error-red: #DC2626;
+            --yellow-bg: #FEFCE8;
+            --yellow-border: #FDE047;
+            --brown-dark: #78350F;
+            --brown-muted: #854D0E;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            margin: 0;
+            padding: 24px 16px;
+            line-height: 1.5;
+        }
+
+        .workshop-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: #FFFFFF;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            border: 1px solid var(--card-border);
+            overflow: hidden;
+        }
+
+        .header-banner {
+            background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+            color: #FFFFFF;
+            padding: 28px 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .header-title-area h1 {
+            margin: 6px 0 4px 0;
+            font-size: 1.75rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .header-title-area p {
+            margin: 0;
+            color: #94A3B8;
+            font-size: 0.92rem;
+        }
+
+        .level-badge {
+            background: #2563EB;
+            color: #FFFFFF;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 20px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: inline-block;
+        }
+
+        .header-actions-area {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .btn-pdf-download {
+            background: linear-gradient(135deg, #3B82F6 0%, #2563EB 100%);
+            color: #FFFFFF;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            padding: 12px 18px;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+            transition: all 0.2s ease;
+        }
+
+        .btn-pdf-download:hover {
+            background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 16px rgba(37, 99, 235, 0.45);
+        }
+
+        .btn-pdf-download svg {
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
+        }
+
+        .score-banner-card {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 12px;
+            padding: 14px 20px;
+            min-width: 280px;
+        }
+
+        .score-banner-title {
+            font-size: 0.85rem;
+            color: #CBD5E1;
+            font-weight: 600;
+            margin-bottom: 6px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .progress-bar-bg {
+            background: rgba(255, 255, 255, 0.2);
+            height: 8px;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            background: linear-gradient(90deg, #38BDF8 0%, #4ADE80 100%);
+            height: 100%;
+            width: 0%;
+            transition: width 0.4s ease;
+        }
+
+        .print-only-meta {
+            display: none;
+        }
+
+        .nav-tabs {
+            display: flex;
+            background: #F1F5F9;
+            padding: 8px 16px 0 16px;
+            border-bottom: 1px solid var(--card-border);
+            gap: 8px;
+            overflow-x: auto;
+        }
+
+        .nav-tab {
+            background: transparent;
+            border: none;
+            padding: 12px 20px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            cursor: pointer;
+            border-radius: 8px 8px 0 0;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .nav-tab.active {
+            background: #FFFFFF;
+            color: var(--accent-blue);
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.03);
+            border-top: 3px solid var(--accent-blue);
+        }
+
+        .content-area {
+            padding: 32px;
+        }
+
+        .task-pane {
+            display: none;
+        }
+
+        .task-pane.active {
+            display: block;
+        }
+
+        .task-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #F1F5F9;
+            padding-bottom: 12px;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .task-header h2 {
+            margin: 0;
+            font-size: 1.4rem;
+            color: var(--text-dark);
+        }
+
+        .task-sub {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .instruction-box {
+            background: #EFF6FF;
+            border: 1px solid #BFDBFE;
+            border-left: 4px solid var(--accent-blue);
+            padding: 14px 18px;
+            border-radius: 8px;
+            color: #1E40AF;
+            font-size: 0.95rem;
+            margin-bottom: 24px;
+        }
+
+        .reading-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 28px;
+            margin-bottom: 28px;
+        }
+
+        @media (max-width: 868px) {
+            .reading-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .reading-text-pane {
+            background: #F8FAFC;
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            padding: 24px;
+            max-height: 680px;
+            overflow-y: auto;
+        }
+
+        .questions-pane {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            max-height: 680px;
+            overflow-y: auto;
+            padding-right: 4px;
+        }
+
+        .inline-gap-card {
+            background: #FFFFFF;
+            border: 1px dashed #93C5FD;
+            border-radius: 8px;
+            padding: 12px 14px;
+            margin: 14px 0;
+            transition: all 0.2s ease;
+        }
+
+        .inline-gap-card.correct-card {
+            border-style: solid;
+            border-color: var(--success-green);
+            background: #F0FDF4;
+        }
+
+        .inline-gap-card.incorrect-card {
+            border-style: solid;
+            border-color: var(--error-red);
+            background: #FEF2F2;
+        }
+
+        .inline-gap-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .inline-gap-label {
+            font-weight: 700;
+            color: var(--accent-blue);
+            white-space: nowrap;
+            font-size: 0.92rem;
+        }
+
+        .paragraph-option-card {
+            background: #FFFFFF;
+            border: 1px solid var(--card-border);
+            border-radius: 10px;
+            padding: 14px 16px;
+            font-size: 0.92rem;
+            color: var(--text-dark);
+            line-height: 1.5;
+        }
+
+        .paragraph-option-card strong {
+            color: var(--accent-blue);
+            margin-right: 4px;
+        }
+
+        .question-card {
+            background: #FFFFFF;
+            border: 1px solid var(--card-border);
+            border-radius: 10px;
+            padding: 18px 20px;
+            transition: all 0.2s ease;
+        }
+
+        .question-card.correct-card {
+            border-color: var(--success-green);
+            background: #F0FDF4;
+        }
+
+        .question-card.incorrect-card {
+            border-color: var(--error-red);
+            background: #FEF2F2;
+        }
+
+        .question-card p {
+            margin-top: 0;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .feedback-msg {
+            margin-top: 10px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            padding: 6px 10px;
+            border-radius: 6px;
+        }
+
+        .feedback-msg.correct {
+            color: #15803D;
+            background: #DCFCE7;
+        }
+
+        .feedback-msg.incorrect {
+            color: #B91C1C;
+            background: #FEE2E2;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 12px;
+            margin-top: 24px;
+            margin-bottom: 24px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-primary {
+            background: var(--accent-blue);
+            color: #FFFFFF;
+        }
+
+        .btn-primary:hover {
+            background: #1D4ED8;
+        }
+
+        .btn-secondary {
+            background: #64748B;
+            color: #FFFFFF;
+        }
+
+        .btn-secondary:hover {
+            background: #475569;
+        }
+
+        .score-display {
+            font-weight: 700;
+            font-size: 1.05rem;
+            color: var(--text-dark);
+            margin-left: 12px;
+        }
+
+        .post-activity-box {
+            width: 100%;
+            background-color: var(--yellow-bg);
+            border: 2px solid var(--yellow-border);
+            border-radius: 12px;
+            padding: 22px 26px;
+            margin-top: 28px;
+        }
+
+        .post-activity-top-line {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+        }
+
+        .post-badge {
+            background-color: var(--brown-muted);
+            color: #FFFFFF;
+            font-size: 0.72rem;
+            font-weight: 800;
+            padding: 4px 10px;
+            border-radius: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .post-activity-box h3 {
+            margin: 0;
+            color: var(--brown-dark);
+            font-size: 1.15rem;
+            font-weight: 700;
+        }
+
+        .post-questions-list {
+            margin: 0 0 18px 20px;
+            padding: 0;
+            color: var(--brown-dark);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .post-questions-list li {
+            margin-bottom: 8px;
+        }
+
+        .vocab-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 16px;
+            padding-top: 14px;
+            border-top: 1px dashed #FDE047;
+        }
+
+        .vocab-label-badge {
+            background-color: #FEF08A;
+            color: var(--brown-dark);
+            font-size: 0.8rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+
+        .vocab-chip {
+            background-color: #FFFFFF;
+            color: var(--brown-dark);
+            border: 1px solid #FDE047;
+            font-size: 0.83rem;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 6px;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+        }
+
+        .results-panel-card {
+            background: #FFFFFF;
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            padding: 24px;
+            margin-top: 10px;
+        }
+
+        .results-panel-card h3 {
+            margin-top: 0;
+            color: var(--primary-navy);
+            font-size: 1.3rem;
+        }
+
+        .scores-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 18px;
+            margin-bottom: 24px;
+        }
+
+        .score-tile {
+            background: #F8FAFC;
+            border: 1px solid var(--card-border);
+            padding: 18px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .score-tile-name {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .score-tile-val {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--text-dark);
+        }
+
+        .status-pill {
+            display: inline-block;
+            margin-top: 8px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 10px;
+        }
+
+        .status-pill.pending { background: #E2E8F0; color: #475569; }
+        .status-pill.completed { background: #DCFCE7; color: #15803D; }
+
+        .final-summary-box {
+            background: #F0F9FF;
+            border: 1px solid #BAE6FD;
+            padding: 20px 24px;
+            border-radius: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .final-status-badge {
+            font-size: 1rem;
+            font-weight: 800;
+            padding: 8px 18px;
+            border-radius: 20px;
+        }
+
+        .final-status-badge.passed { background: #16A34A; color: #FFFFFF; }
+        .final-status-badge.not-passed { background: #DC2626; color: #FFFFFF; }
+        .final-status-badge.provisional { background: #F59E0B; color: #FFFFFF; }
+
+        /* Student Submission Receipt Card */
+        .student-receipt-box {
+            margin-top: 24px;
+            background: #F8FAFC;
+            border: 1.5px solid #CBD5E1;
+            border-radius: 12px;
+            padding: 20px 24px;
+        }
+
+        .student-receipt-box h4 {
+            margin: 0 0 14px 0;
+            color: var(--primary-navy);
+            font-size: 1.05rem;
+            font-weight: 800;
+        }
+
+        .student-fields-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 14px;
+            margin-bottom: 16px;
+        }
+
+        .student-field-group label {
+            display: block;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 6px;
+        }
+
+        .student-field-group input {
+            width: 100%;
+            padding: 9px 12px;
+            border: 1px solid #CBD5E1;
+            border-radius: 8px;
+            font-size: 0.92rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            background: #FFFFFF;
+        }
+
+        .receipt-summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 10px 18px;
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            border-radius: 10px;
+            padding: 14px 16px;
+            font-size: 0.88rem;
+        }
+
+        .receipt-item span {
+            color: var(--text-muted);
+            display: block;
+            font-size: 0.76rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .receipt-item strong {
+            color: var(--primary-navy);
+            font-size: 0.95rem;
+        }
+
+        /* ==========================================================================
+           PRINT / PDF STYLES - ORIGINAL PROTOTYPE MARGINS & LAYOUT
+           ========================================================================== */
+        @media print {
+            @page {
+                size: A4 portrait;
+                margin: 14mm 14mm 16mm 14mm;
+            }
+
+            * {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+
+            body {
+                background: #FFFFFF !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                font-size: 10.2pt;
+                color: #1E293B;
+            }
+
+            .workshop-container {
+                max-width: 100% !important;
+                box-shadow: none !important;
+                border: none !important;
+                border-radius: 0 !important;
+                overflow: visible !important;
+            }
+
+            .header-banner {
+                border-radius: 12px !important;
+                padding: 20px 24px !important;
+                margin-bottom: 18px !important;
+                page-break-inside: avoid !important;
+                break-inside: avoid !important;
+            }
+
+            .btn-pdf-download,
+            .header-actions-area .btn-pdf-download,
+            .nav-tabs,
+            .btn-group {
+                display: none !important;
+            }
+
+            .print-only-meta {
+                display: flex !important;
+                justify-content: space-between;
+                align-items: center;
+                background: #F1F5F9;
+                border: 1px solid #CBD5E1;
+                border-radius: 8px;
+                padding: 8px 14px;
+                margin-bottom: 18px;
+                font-size: 8.5pt;
+                color: #475569;
+                font-weight: 600;
+                page-break-inside: avoid !important;
+                break-inside: avoid !important;
+            }
+
+            .content-area {
+                padding: 0 !important;
+            }
+
+            .task-pane {
+                display: block !important;
+                margin-bottom: 24px !important;
+            }
+
+            #reading-task2,
+            #reading-task3,
+            #reading-results {
+                page-break-before: always !important;
+                break-before: page !important;
+            }
+
+            p, li, .question-card, .paragraph-option-card {
+                orphans: 3;
+                widows: 3;
+            }
+
+            .task-header,
+            .post-activity-top-line {
+                display: block !important;
+            }
+
+            h1, h2, h3, h4,
+            .task-header,
+            .post-activity-top-line,
+            .vocab-label-badge,
+            .vocab-row {
+                page-break-after: avoid !important;
+                break-after: avoid !important;
+                page-break-inside: avoid !important;
+                break-inside: avoid !important;
+            }
+
+            .task-header {
+                margin-bottom: 12px !important;
+                padding: 0 0 8px 0 !important;
+                border-bottom: 2px solid #2563EB !important;
+            }
+
+            .task-header h2 {
+                font-size: 13.5pt !important;
+                color: #0F172A !important;
+            }
+
+            .instruction-box {
+                padding: 10px 14px !important;
+                margin-bottom: 14px !important;
+                font-size: 9.5pt !important;
+                border-radius: 8px !important;
+                page-break-inside: avoid !important;
+                break-inside: avoid !important;
+            }
+
+            .reading-grid {
+                display: block !important;
+                margin-bottom: 14px !important;
+            }
+
+            .reading-text-pane,
+            .questions-pane {
+                max-height: none !important;
+                overflow: visible !important;
+                margin-bottom: 16px !important;
+            }
+
+            .reading-text-pane {
+                padding: 16px 20px !important;
+                background: #F8FAFC !important;
+                border: 1px solid #CBD5E1 !important;
+                border-radius: 10px !important;
+            }
+
+            .reading-text-pane p {
+                margin-top: 0;
+                margin-bottom: 9px;
+                text-align: justify;
+            }
+
+            .questions-pane {
+                display: grid !important;
+                grid-template-columns: 1fr 1fr !important;
+                gap: 10px !important;
+                padding: 0 !important;
+            }
+
+            #reading-task1 .questions-pane {
+                display: block !important;
+            }
+
+            .question-card,
+            .paragraph-option-card,
+            .inline-gap-card,
+            .post-activity-box,
+            .results-panel-card,
+            .score-tile,
+            .final-summary-box,
+            .student-receipt-box,
+            .receipt-summary-grid {
+                page-break-inside: avoid !important;
+                break-inside: avoid !important;
+            }
+
+            .question-card {
+                padding: 11px 13px !important;
+                border: 1px solid #CBD5E1 !important;
+                border-radius: 10px !important;
+                margin-bottom: 0 !important;
+            }
+
+            .question-card p {
+                font-size: 9.5pt !important;
+                margin-bottom: 6px !important;
+            }
+
+            .paragraph-option-card {
+                padding: 9px 12px !important;
+                font-size: 9.2pt !important;
+                margin-bottom: 8px !important;
+                border-radius: 10px !important;
+            }
+
+            .inline-gap-card {
+                padding: 7px 10px !important;
+                margin: 9px 0 !important;
+            }
+
+            .inline-gap-card select {
+                border: 1px solid #94A3B8 !important;
+                padding: 4px 6px !important;
+                font-size: 9pt !important;
+                background: #FFFFFF !important;
+            }
+
+            #reading-task3 .question-card {
+                font-size: 9.8pt !important;
+                line-height: 1.85 !important;
+                padding: 16px 18px !important;
+            }
+
+            #reading-task3 input[type="text"] {
+                border: none !important;
+                border-bottom: 1.5px solid #2563EB !important;
+                border-radius: 0 !important;
+                padding: 1px 4px !important;
+                text-align: center;
+                font-size: 9.5pt !important;
+            }
+
+            .post-activity-box {
+                padding: 14px 18px !important;
+                margin-top: 14px !important;
+                border-radius: 12px !important;
+                border: 1.5px solid var(--yellow-border) !important;
+            }
+
+            .post-activity-box h3 {
+                font-size: 10.5pt !important;
+                margin-top: 6px !important;
+            }
+
+            .post-questions-list {
+                font-size: 9.2pt !important;
+                margin-bottom: 10px !important;
+            }
+
+            .vocab-row {
+                margin-top: 8px !important;
+                padding-top: 8px !important;
+            }
+
+            .results-panel-card {
+                border: 1px solid #CBD5E1 !important;
+                border-radius: 12px !important;
+                padding: 18px 20px !important;
+            }
+
+            .scores-grid {
+                grid-template-columns: repeat(3, 1fr) !important;
+                gap: 12px !important;
+            }
+
+            .student-field-group input {
+                border: none !important;
+                border-bottom: 1.5px solid #2563EB !important;
+                border-radius: 0 !important;
+                padding: 2px 4px !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="workshop-container">
+    <div class="header-banner">
+        <div class="header-title-area">
+            <span class="level-badge">LEVEL C1 ADVANCED • BEHAVIOUR &amp; APPEARANCE</span>
+            <h1>Reading Workshop</h1>
+            <div style="margin-top:4px; font-size:0.95rem; font-weight:700; color:#E2E8F0;">Blanca Climent Domínguez</div>
+        </div>
+        <div class="header-actions-area">
+            <button type="button" class="btn-pdf-download" onclick="exportWorkshopPDF()" title="Download complete workshop and results as a styled PDF">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="7 10 12 15 17 10"></polyline>
+                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                <span>Download PDF</span>
+            </button>
+            <div class="score-banner-card">
+                <div class="score-banner-title">
+                    <span>Reading Average:</span>
+                    <strong id="header-average-text">0.0 / 10 (Provisional)</strong>
+                </div>
+                <div class="progress-bar-bg">
+                    <div class="progress-bar-fill" id="header-progress-bar"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Print-only Document Metadata Strip -->
+    <div class="print-only-meta">
+        <span>Complete C1 Advanced Reading Dossier &bull; Tasks 1&ndash;3, Discussion Prompts &amp; Performance Report</span>
+        <span id="pdf-export-date"></span>
+    </div>
+
+    <div class="nav-tabs">
+        <button type="button" class="nav-tab active" onclick="switchTab('reading-task1', this)">Reading Task 1</button>
+        <button type="button" class="nav-tab" onclick="switchTab('reading-task2', this)">Reading Task 2</button>
+        <button type="button" class="nav-tab" onclick="switchTab('reading-task3', this)">Reading Task 3</button>
+        <button type="button" class="nav-tab" onclick="switchTab('reading-results', this)">📊 Results Panel</button>
+    </div>
+
+    <div class="content-area">
+        <!-- READING TASK 1: GAPPED TEXT (PAUL EKMAN) -->
+        <div id="reading-task1" class="task-pane active">
+            <div class="task-header">
+                <h2>Reading Task 1: Gapped Text</h2>
+                <span class="task-sub">Paul Ekman • Gaps (1–6) from Paragraphs (A–G)</span>
+            </div>
+
+            <div class="instruction-box">
+                <strong>TASK 1.</strong> Six paragraphs have been removed from the following article. Choose from the paragraphs A–G the one which fits each gap (1–6). There is one extra paragraph which you do not need to use.
+            </div>
+
+            <div class="reading-grid">
+                <div class="reading-text-pane">
+                    <h3 style="margin-top:0; color:#1E3A8A;">Do fleeting changes of facial expression show whether someone is telling lies?</h3>
+                    <p><strong>Psychologist Paul Ekman believes he has the answer, he tells Jon Henley</strong></p>
+                    <p>Forty years ago, research psychologist Dr Paul Ekman was addressing a group of young psychiatrists in training when he was asked a question whose answer has kept him busy pretty much ever since. Suppose you are working in a psychiatric hospital like this one and a patient who has previously been aggressive comes to you. 'I'm feeling much better now,' the patient says. 'Can I have a pass out for the weekend?'</p>
+
+                    <div class="inline-gap-card" id="r1-q1-card">
+                        <div class="inline-gap-row">
+                            <span class="inline-gap-label">[ Gap 1 ]</span>
+                            <select id="r1-q1-select" style="width:100%; padding:8px; border-radius:6px; border:1px solid #CBD5E1; font-weight:600;">
+                                <option value="">-- Choose paragraph (A–G) --</option>
+                                <option value="A">Paragraph A</option><option value="B">Paragraph B</option><option value="C">Paragraph C</option><option value="D">Paragraph D</option><option value="E">Paragraph E</option><option value="F">Paragraph F</option><option value="G">Paragraph G</option>
+                            </select>
+                        </div>
+                        <div id="r1-q1-fb"></div>
+                    </div>
+
+                    <p>It set Ekman thinking. As part of his research, he had already recorded a series of twelve-minute interviews with patients at the hospital. In a subsequent conversation, one of the patients told him that she had lied to him. So Ekman sat and looked at the film. Nothing. He slowed it down and looked again. Slowed it further. And suddenly, there, across just two frames, he saw it: a vivid, intense expression of extreme anguish.</p>
+
+                    <div class="inline-gap-card" id="r1-q2-card">
+                        <div class="inline-gap-row">
+                            <span class="inline-gap-label">[ Gap 2 ]</span>
+                            <select id="r1-q2-select" style="width:100%; padding:8px; border-radius:6px; border:1px solid #CBD5E1; font-weight:600;">
+                                <option value="">-- Choose paragraph (A–G) --</option>
+                                <option value="A">Paragraph A</option><option value="B">Paragraph B</option><option value="C">Paragraph C</option><option value="D">Paragraph D</option><option value="E">Paragraph E</option><option value="F">Paragraph F</option><option value="G">Paragraph G</option>
+                            </select>
+                        </div>
+                        <div id="r1-q2-fb"></div>
+                    </div>
+
+                    <p>Over the course of the next four decades, Ekman successfully demonstrated a proposition first suggested by Charles Darwin: that the ways in which we express anger, disgust, contempt, fear, surprise, happiness and sadness are both innate and universal.</p>
+
+                    <div class="inline-gap-card" id="r1-q3-card">
+                        <div class="inline-gap-row">
+                            <span class="inline-gap-label">[ Gap 3 ]</span>
+                            <select id="r1-q3-select" style="width:100%; padding:8px; border-radius:6px; border:1px solid #CBD5E1; font-weight:600;">
+                                <option value="">-- Choose paragraph (A–G) --</option>
+                                <option value="A">Paragraph A</option><option value="B">Paragraph B</option><option value="C">Paragraph C</option><option value="D">Paragraph D</option><option value="E">Paragraph E</option><option value="F">Paragraph F</option><option value="G">Paragraph G</option>
+                            </select>
+                        </div>
+                        <div id="r1-q3-fb"></div>
+                    </div>
+
+                    <p>However, particularly when we are lying, 'microexpressions' of powerfully-felt emotions will invariably flit across our faces before we get a chance to stop them. Fortunately for liars, as many as ninety-nine percent of people will fail to spot these fleeting signals of inner torment. But given a bit of training, Ekman says, almost anyone can develop the skill.</p>
+
+                    <div class="inline-gap-card" id="r1-q4-card">
+                        <div class="inline-gap-row">
+                            <span class="inline-gap-label">[ Gap 4 ]</span>
+                            <select id="r1-q4-select" style="width:100%; padding:8px; border-radius:6px; border:1px solid #CBD5E1; font-weight:600;">
+                                <option value="">-- Choose paragraph (A–G) --</option>
+                                <option value="A">Paragraph A</option><option value="B">Paragraph B</option><option value="C">Paragraph C</option><option value="D">Paragraph D</option><option value="E">Paragraph E</option><option value="F">Paragraph F</option><option value="G">Paragraph G</option>
+                            </select>
+                        </div>
+                        <div id="r1-q4-fb"></div>
+                    </div>
+
+                    <p>The psychologist's techniques, he concedes, can only be a starting point for criminal investigators applying them. 'All they show is that someone's lying,' he says. 'You have to question very carefully because what you really want to know is why they are lying. No expression of emotion, micro or macro, reveals exactly what is triggering it.' He gives an example.</p>
+
+                    <div class="inline-gap-card" id="r1-q5-card">
+                        <div class="inline-gap-row">
+                            <span class="inline-gap-label">[ Gap 5 ]</span>
+                            <select id="r1-q5-select" style="width:100%; padding:8px; border-radius:6px; border:1px solid #CBD5E1; font-weight:600;">
+                                <option value="">-- Choose paragraph (A–G) --</option>
+                                <option value="A">Paragraph A</option><option value="B">Paragraph B</option><option value="C">Paragraph C</option><option value="D">Paragraph D</option><option value="E">Paragraph E</option><option value="F">Paragraph F</option><option value="G">Paragraph G</option>
+                            </select>
+                        </div>
+                        <div id="r1-q5-fb"></div>
+                    </div>
+
+                    <p>Plus there are lies and lies. Ekman defines a lie as being a deliberate choice and intent to mislead, and with no notification that this is what is occurring. 'An actor or a poker player isn't a liar,' he says. 'They're supposed to be deceiving you – it's part of the game. I focus on serious lies: where the consequences for the liar are grave if they're found out.'</p>
+
+                    <div class="inline-gap-card" id="r1-q6-card">
+                        <div class="inline-gap-row">
+                            <span class="inline-gap-label">[ Gap 6 ]</span>
+                            <select id="r1-q6-select" style="width:100%; padding:8px; border-radius:6px; border:1px solid #CBD5E1; font-weight:600;">
+                                <option value="">-- Choose paragraph (A–G) --</option>
+                                <option value="A">Paragraph A</option><option value="B">Paragraph B</option><option value="C">Paragraph C</option><option value="D">Paragraph D</option><option value="E">Paragraph E</option><option value="F">Paragraph F</option><option value="G">Paragraph G</option>
+                            </select>
+                        </div>
+                        <div id="r1-q6-fb"></div>
+                    </div>
+
+                    <p>Just read microexpressions and subtle expressions correctly, however, and Ekman reckons your accuracy in detecting an attempt at deception will increase dramatically. However, when it comes to spotting really serious lies – those that could, for example, affect national security – he says simply that he 'does not believe we have solid evidence that anything else works better than chance.' Is he lying? I couldn't tell.</p>
+                </div>
+
+                <div class="questions-pane">
+                    <h4 style="margin:0 0 4px 0; color:#1E3A8A;">Removed Paragraphs (A–G)</h4>
+                    <div class="paragraph-option-card">
+                        <strong>A.</strong> But once he had spotted the first one, he soon found three more examples in that same interview. ‘And that,’ says Ekman, ‘was the discovery of microexpressions: very fast, intense expressions of concealed emotion.’
+                    </div>
+                    <div class="paragraph-option-card">
+                        <strong>B.</strong> Ekman, incidentally, professes to be ‘a terrible liar’ and observes that although some people are plainly more accomplished liars than others, he cannot teach anyone how to lie. ‘The ability to detect a lie and the ability to lie successfully are completely unrelated,’ he says. But how can what he has learned help crime-solving?
+                    </div>
+                    <div class="paragraph-option-card">
+                        <strong>C.</strong> But how reliable are Ekman’s methods? ‘Microexpressions,’ he says, ‘are only part of a whole set of possible deception indicators. There are also what we call subtle expressions. A very slight tightening of the lips, for example, is the most reliable sign of anger. You need to study a person’s whole demeanour: gesture, voice, posture, gaze and also, of course, the words themselves.’
+                    </div>
+                    <div class="paragraph-option-card">
+                        <strong>D.</strong> You also know, of course, that psychiatric patients routinely make such claims and that some, if they are granted temporary leave, will cause harm to themselves or others. But this particular patient swears they are telling the truth. They look, and sound, sincere. So here’s the question: is there any way you can be sure they are telling the truth?
+                    </div>
+                    <div class="paragraph-option-card">
+                        <strong>E.</strong> Generally, though, the lies that interest Ekman are those in which ‘the threat of loss or punishment to the liar is severe: loss of job, loss of reputation, loss of spouse, loss of freedom’. Also those where the target would feel properly aggrieved if they knew.
+                    </div>
+                    <div class="paragraph-option-card">
+                        <strong>F.</strong> ‘Suppose,’ Ekman posits, ‘my wife has been found murdered in our hotel. How would I react when the police questioned me? My demeanour might well be consistent with a concealed emotion. That could be because I was guilty or because I was extremely angry at being a suspect, yet frightened of showing anger because I knew it might make the police think I was guilty.’
+                    </div>
+                    <div class="paragraph-option-card">
+                        <strong>G.</strong> The facial muscles triggered by those seven basic emotions are, he has shown, essentially the same, regardless of language and culture, from the US to Japan, Brazil to Papua New Guinea. What is more, expressions of emotion are involuntary; they are almost impossible to suppress or conceal. We can try, of course.
+                    </div>
+                </div>
+            </div>
+
+            <div class="btn-group">
+                <button type="button" class="btn btn-primary" onclick="checkReading1()">Check Answers</button>
+                <button type="button" class="btn btn-secondary" onclick="resetReading1()">Try Again</button>
+                <div id="r1-score" class="score-display"></div>
+            </div>
+
+            <div class="post-activity-box">
+                <div class="post-activity-top-line" style="flex-direction: column; align-items: flex-start;">
+                    <span class="post-badge">PAIRWORK / DISCUSSION ROOM</span>
+                    <h3 style="margin-top: 16px;">Topic Discussion</h3>
+                </div>
+                
+                <ul class="post-questions-list">
+                    <li>Are you usually good at telling when someone is not being completely honest with you, or do you tend to take people at face value?</li>
+                    <li>Do you think "white lies" to spare someone's feelings or keep things polite are harmless in everyday life, or do they cause problems over time?</li>
+                </ul>
+                <div class="vocab-row">
+                    <span class="vocab-label-badge">Useful C1 Vocab:</span>
+                    <span class="vocab-chip">conceal</span>
+                    <span class="vocab-chip">demeanour</span>
+                    <span class="vocab-chip">fleeting</span>
+                    <span class="vocab-chip">mislead</span>
+                    <span class="vocab-chip">sincere</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- READING TASK 2: MATCHING HEADINGS TO PARAGRAPHS (BETTER PERSON & LEADER) -->
+        <div id="reading-task2" class="task-pane">
+            <div class="task-header">
+                <h2>Reading Task 2: Matching Headings</h2>
+                <span class="task-sub">How to Be a Better Person and a Better Leader • Paragraphs (1–8) with Headings (A–K)</span>
+            </div>
+
+            <div class="instruction-box">
+                <strong>TASK 2.</strong> Read the text and choose the correct heading (A–K) for each paragraph (1–8). There are TWO extra headings. Paragraph (0) is an example (K. Know yourself).
+            </div>
+
+            <div class="reading-grid">
+                <div class="reading-text-pane">
+                    <h3 style="margin-top:0; color:#1E3A8A;">How to Be a Better Person and a Better Leader</h3>
+                    <p>Leadership has little to do with dominance and a great deal to do with understanding the problems and motivations of other people. Here are some concepts to help you along the way to becoming the best possible version of yourself.</p>
+                    <p><strong>0.</strong> <em>(Example: K. Know yourself)</em> Your journey to becoming a better person starts with understanding who you are at your core. This is about becoming more in tune with your deeper self, so you recognize what riles you up, what makes you happy or sad. How do you deal with your emotions? How do you react when life goes astray?</p>
+                    <p><strong>1.</strong> When we forgive we let go of anger and hostility that eats away at our happiness and clouds our mind. Forgiving someone who has hurt you empowers you to let go of the pain from the past. It doesn’t mean you forget what happened; rather, it means you learn to release resentment and anger, which would otherwise be a burden on your mind and heart.</p>
+                    <p><strong>2.</strong> Stop blaming others when things don’t go right. A key element in growing as an individual and becoming a better person is learning to accept personal responsibility for your actions, including your behaviors, emotions and failures -- everything you have control over.</p>
+                    <p><strong>3.</strong> When we apologize we show empathy for the wronged person. We acknowledge our mistakes. When we truly try to make amends, we show humility and compassion for those we have hurt. This has the ability to disarm those we mistreated and to heal their emotional wounds, but it can also help us heal.</p>
+                    <p><strong>4.</strong> Listening to others, and really hearing them out with an open mind, is one of the best things you can do for another person and for yourself. It shows the speaker that you value their opinion. It allows you to develop closer connections to others and hear perspectives you might otherwise dismiss.</p>
+                    <p><strong>5.</strong> Being polite is a small act of kindness we can do for everyone we come across. It is not a trivial thing. There is power behind saying “thank you” and “please,” giving someone a warm greeting or taking time to make small talk. These little things instill positive feelings in those around you, especially when you first meet. Different situations will call for different levels of politeness and formality.</p>
+                    <p><strong>6.</strong> Goals give us focus and a way to measure our progress. Goals motivate us to stay on track. Start by writing your goals down. Those who write down their goals and dreams are more likely to actually achieve them.</p>
+                    <p><strong>7.</strong> Personal integrity is a cornerstone of who we are and what we stand for. Integrity is part of our moral foundation: the principles and ideas we value and hold dear. Integrity is your personal compass, and it will shape the kind of person you become over time.</p>
+                    <p><strong>8.</strong> Community can be a geographical location where people live, play and work, but it can also be a virtual space where people connect through shared ideas, values, beliefs and needs. However you define community, it’s important that you find ways to be part of a larger group, and you may even be part of many different communities depending on your interests and background.</p>
+                    <p>Remember, this is an ongoing journey. Our actions -- how we live, how we spend our time -- those things all add up. Recognize that not everything in life is linear. Sometimes we have to go backward to go forward. Along the way, we have to learn to appreciate what we have, to have gratitude for all life has given us.</p>
+                </div>
+
+                <div class="questions-pane">
+                    <div class="question-card" id="r2-q1-card">
+                        <p>1. Paragraph 1</p>
+                        <select id="r2-q1-select" style="width:100%; padding:8px; border-radius:6px; border:1px solid #CBD5E1; font-weight:600;">
+                            <option value="">-- Choose heading (A–K) --</option>
+                            <option value="A">A. A bit of social etiquette goes a long way</option>
+                            <option value="B">B. Be answerable for your acts</option>
+                            <option value="C">C. Be open to what others have to say</option>
+                            <option value="D">D. Be thankful for what life offers you</option>
+                            <option value="E">E. Be true to yourself</option>
+                            <option value="F">F. Don’t be afraid to show your emotions</option>
+                            <option value="G">G. Don’t bear a grudge</option>
+                            <option value="H">H. Expressing regret has its rewards</option>
+                            <option value="I">I. Foster a sense of belonging</option>
+                            <option value="J">J. Keep a record of your aims in life</option>
+                            <option value="K">K. Know yourself</option>
+                        </select>
+                        <div id="r2-q1-fb"></div>
+                    </div>
+
+                    <div class="question-card" id="r2-q2-card">
+                        <p>2. Paragraph 2</p>
+                        <select id="r2-q2-select" style="width:100%; padding:8px; border-radius:6px; border:1px solid #CBD5E1; font-weight:600;">
+                            <option value="">-- Choose heading (A–K) --</option>
+                            <option value="A">A. A bit of social etiquette goes a long way</option>
+                            <option value="B">B. Be answerable for your acts</option>
+                            <option value="C">C. Be open to what others have to say</option>
+                            <option value="D">D. Be thankful for what life offers you</option>
+                            <option value="E">E. Be true to yourself</option>
+                            <option value="F">F. Don’t be afraid to show your emotions</option>
+                            <option value="G">G. Don’t bear a grudge</option>
+                            <option value="H">H. Expressing regret has its rewards</option>
+                            <option value="I">I. Foster a sense of belonging</option>
+                            <option value="J">J. Keep a record of your aims in life</option>
+                            <option value="K">K. Know yourself</option>
+                        </select>
+                        <div id="r2-q2-fb"></div>
+                    </div>
+
+                    <div class="question-card" id="r2-q3-card">
+                        <p>3. Paragraph 3</p>
+                        <select id="r2-q3-select" style="width:100%; padding:8px; border-radius:6px; border:1px solid #CBD5E1; font-weight:600;">
+                            <option value="">-- Choose heading (A–K) --</option>
+                            <option value="A">A. A bit of social etiquette goes a long way</option>
+                            <option value="B">B. Be answerable for your acts</option>
+                            <option value="C">C. Be open to what others have to say</option>
+                            <option value="D">D. Be thankful for what life offers you</option>
+                            <option value="E">E. Be true to yourself</option>
+                            <option value="F">F. Don’t be afraid to show your emotions</option>
+                            <option value="G">G. Don’t bear a grudge</option>
+                            <option value="H">H. Expressing regret has its rewards</option>
+                            <option value="I">I. Foster a sense of belonging</option>
+                            <option value="J">J. Keep a record of your aims in life</option>
+                            <option value="K">K. Know yourself</option>
+                        </select>
+                        <div id="r2-q3-fb"></div>
+                    </div>
+
+                    <div class="question-card" id="r2-q4-card">
+                        <p>4. Paragraph 4</p>
+                        <select id="r2-q4-select" style="width:100%; padding:8px; border-radius:6px; border:1px solid #CBD5E1; font-weight:600;">
+                            <option value="">-- Choose heading (A–K) --</option>
+                            <option value="A">A. A bit of social etiquette goes a long way</option>
+                            <option value="B">B. Be answerable for your acts</option>
+                            <option value="C">C. Be open to what others have to say</option>
+                            <option value="D">D. Be thankful for what life offers you</option>
+                            <option value="E">E. Be true to yourself</option>
+                            <option value="F">F. Don’t be afraid to show your emotions</option>
+                            <option value="G">G. Don’t bear a grudge</option>
+                            <option value="H">H. Expressing regret has its rewards</option>
+                            <option value="I">I. Foster a sense of belonging</option>
+                            <option value="J">J. Keep a record of your aims in life</option>
+                            <option value="K">K. Know yourself</option>
+                        </select>
+                        <div id="r2-q4-fb"></div>
+                    </div>
+
+                    <div class="question-card" id="r2-q5-card">
+                        <p>5. Paragraph 5</p>
+                        <select id="r2-q5-select" style="width:100%; padding:8px; border-radius:6px; border:1px solid #CBD5E1; font-weight:600;">
+                            <option value="">-- Choose heading (A–K) --</option>
+                            <option value="A">A. A bit of social etiquette goes a long way</option>
+                            <option value="B">B. Be answerable for your acts</option>
+                            <option value="C">C. Be open to what others have to say</option>
+                            <option value="D">D. Be thankful for what life offers you</option>
+                            <option value="E">E. Be true to yourself</option>
+                            <option value="F">F. Don’t be afraid to show your emotions</option>
+                            <option value="G">G. Don’t bear a grudge</option>
+                            <option value="H">H. Expressing regret has its rewards</option>
+                            <option value="I">I. Foster a sense of belonging</option>
+                            <option value="J">J. Keep a record of your aims in life</option>
+                            <option value="K">K. Know yourself</option>
+                        </select>
+                        <div id="r2-q5-fb"></div>
+                    </div>
+
+                    <div class="question-card" id="r2-q6-card">
+                        <p>6. Paragraph 6</p>
+                        <select id="r2-q6-select" style="width:100%; padding:8px; border-radius:6px; border:1px solid #CBD5E1; font-weight:600;">
+                            <option value="">-- Choose heading (A–K) --</option>
+                            <option value="A">A. A bit of social etiquette goes a long way</option>
+                            <option value="B">B. Be answerable for your acts</option>
+                            <option value="C">C. Be open to what others have to say</option>
+                            <option value="D">D. Be thankful for what life offers you</option>
+                            <option value="E">E. Be true to yourself</option>
+                            <option value="F">F. Don’t be afraid to show your emotions</option>
+                            <option value="G">G. Don’t bear a grudge</option>
+                            <option value="H">H. Expressing regret has its rewards</option>
+                            <option value="I">I. Foster a sense of belonging</option>
+                            <option value="J">J. Keep a record of your aims in life</option>
+                            <option value="K">K. Know yourself</option>
+                        </select>
+                        <div id="r2-q6-fb"></div>
+                    </div>
+
+                    <div class="question-card" id="r2-q7-card">
+                        <p>7. Paragraph 7</p>
+                        <select id="r2-q7-select" style="width:100%; padding:8px; border-radius:6px; border:1px solid #CBD5E1; font-weight:600;">
+                            <option value="">-- Choose heading (A–K) --</option>
+                            <option value="A">A. A bit of social etiquette goes a long way</option>
+                            <option value="B">B. Be answerable for your acts</option>
+                            <option value="C">C. Be open to what others have to say</option>
+                            <option value="D">D. Be thankful for what life offers you</option>
+                            <option value="E">E. Be true to yourself</option>
+                            <option value="F">F. Don’t be afraid to show your emotions</option>
+                            <option value="G">G. Don’t bear a grudge</option>
+                            <option value="H">H. Expressing regret has its rewards</option>
+                            <option value="I">I. Foster a sense of belonging</option>
+                            <option value="J">J. Keep a record of your aims in life</option>
+                            <option value="K">K. Know yourself</option>
+                        </select>
+                        <div id="r2-q7-fb"></div>
+                    </div>
+
+                    <div class="question-card" id="r2-q8-card">
+                        <p>8. Paragraph 8</p>
+                        <select id="r2-q8-select" style="width:100%; padding:8px; border-radius:6px; border:1px solid #CBD5E1; font-weight:600;">
+                            <option value="">-- Choose heading (A–K) --</option>
+                            <option value="A">A. A bit of social etiquette goes a long way</option>
+                            <option value="B">B. Be answerable for your acts</option>
+                            <option value="C">C. Be open to what others have to say</option>
+                            <option value="D">D. Be thankful for what life offers you</option>
+                            <option value="E">E. Be true to yourself</option>
+                            <option value="F">F. Don’t be afraid to show your emotions</option>
+                            <option value="G">G. Don’t bear a grudge</option>
+                            <option value="H">H. Expressing regret has its rewards</option>
+                            <option value="I">I. Foster a sense of belonging</option>
+                            <option value="J">J. Keep a record of your aims in life</option>
+                            <option value="K">K. Know yourself</option>
+                        </select>
+                        <div id="r2-q8-fb"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="btn-group">
+                <button type="button" class="btn btn-primary" onclick="checkReading2()">Check Answers</button>
+                <button type="button" class="btn btn-secondary" onclick="resetReading2()">Try Again</button>
+                <div id="r2-score" class="score-display"></div>
+            </div>
+
+            <div class="post-activity-box">
+                <div class="post-activity-top-line" style="flex-direction: column; align-items: flex-start;">
+                    <span class="post-badge">PAIRWORK / DISCUSSION ROOM</span>
+                    <h3 style="margin-top: 16px;">Topic Discussion</h3>
+                </div>
+                
+                <ul class="post-questions-list">
+                    <li>What qualities do you think make a great manager or team leader in everyday life—listening well, admitting mistakes, or setting clear goals?</li>
+                    <li>Is it easy for you to let go of annoyance or apologise when you get something wrong? Why do some people find admitting a mistake so difficult?</li>
+                </ul>
+                <div class="vocab-row">
+                    <span class="vocab-label-badge">Useful C1 Vocab:</span>
+                    <span class="vocab-chip">make amends</span>
+                    <span class="vocab-chip">bear a grudge</span>
+                    <span class="vocab-chip">humility</span>
+                    <span class="vocab-chip">dismiss</span>
+                    <span class="vocab-chip">burden</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- READING TASK 3: OPEN CLOZE (NATURE OR NURTURE) -->
+        <div id="reading-task3" class="task-pane">
+            <div class="task-header">
+                <h2>Reading Task 3: Open Cloze</h2>
+                <span class="task-sub">Nature or Nurture • Fill in the Gaps (1–15)</span>
+            </div>
+
+            <div class="instruction-box">
+                <strong>TASK 3.</strong> For questions 1–15 in this text, think of the word that best fits each gap. Use only one word for each gap. Example (0) is provided.
+            </div>
+
+            <div class="question-card" style="line-height:2.1; font-size:1rem;">
+                <h3 style="margin-top:0; color:#1E3A8A;">Nature or Nurture</h3>
+                <p>
+                    You got your blue eyes from your mother, and your ears from your father. But (0) <strong>where</strong> did you get your adventurous personality or your talent (1) <input type="text" id="r3-q1" style="width:110px; padding:4px 8px; border-radius:4px; border:1px solid #CBD5E1; font-weight:600;"> singing? Did you learn these from (2) <input type="text" id="r3-q2" style="width:110px; padding:4px 8px; border-radius:4px; border:1px solid #CBD5E1; font-weight:600;"> parents or were they predetermined (3) <input type="text" id="r3-q3" style="width:110px; padding:4px 8px; border-radius:4px; border:1px solid #CBD5E1; font-weight:600;"> your genes? While it’s clear the physical characteristics are hereditary, things are a little (4) <input type="text" id="r3-q4" style="width:110px; padding:4px 8px; border-radius:4px; border:1px solid #CBD5E1; font-weight:600;"> clear when it comes to an individual's behaviour, intelligence (5) <input type="text" id="r3-q5" style="width:110px; padding:4px 8px; border-radius:4px; border:1px solid #CBD5E1; font-weight:600;"> personality. Ultimately, the old argument of nature vs nurture (6) <input type="text" id="r3-q6" style="width:110px; padding:4px 8px; border-radius:4px; border:1px solid #CBD5E1; font-weight:600;"> never really been won. We (7) <input type="text" id="r3-q7" style="width:110px; padding:4px 8px; border-radius:4px; border:1px solid #CBD5E1; font-weight:600;"> not yet know exactly how much (8) <input type="text" id="r3-q8" style="width:110px; padding:4px 8px; border-radius:4px; border:1px solid #CBD5E1; font-weight:600;"> what we are is determined by our DNA and how much by our life experience, But we do know that both (9) <input type="text" id="r3-q9" style="width:110px; padding:4px 8px; border-radius:4px; border:1px solid #CBD5E1; font-weight:600;"> a part.
+                </p>
+                <p>
+                    Some scientists think that people behave (10) <input type="text" id="r3-q10" style="width:110px; padding:4px 8px; border-radius:4px; border:1px solid #CBD5E1; font-weight:600;"> they do according to genetic predispositions or even "animal instincts". This (11) <input type="text" id="r3-q11" style="width:110px; padding:4px 8px; border-radius:4px; border:1px solid #CBD5E1; font-weight:600;"> known as the "nature" theory of human behaviour. (12) <input type="text" id="r3-q12" style="width:110px; padding:4px 8px; border-radius:4px; border:1px solid #CBD5E1; font-weight:600;"> scientists believe that people think and act in certain ways (13) <input type="text" id="r3-q13" style="width:110px; padding:4px 8px; border-radius:4px; border:1px solid #CBD5E1; font-weight:600;"> they are taught to do so. This is the ‘nurture’ theory. Our growing understanding (14) <input type="text" id="r3-q14" style="width:110px; padding:4px 8px; border-radius:4px; border:1px solid #CBD5E1; font-weight:600;"> the human genome has recently made it clear that both sides are partly right. Nature endows us (15) <input type="text" id="r3-q15" style="width:110px; padding:4px 8px; border-radius:4px; border:1px solid #CBD5E1; font-weight:600;"> inborn abilities and traits; nurture takes these natural tendencies and moulds them as we learn and mature.
+                </p>
+            </div>
+            <div id="r3-feedback-container"></div>
+
+            <div class="btn-group">
+                <button type="button" class="btn btn-primary" onclick="checkReading3()">Check Answers</button>
+                <button type="button" class="btn btn-secondary" onclick="resetReading3()">Try Again</button>
+                <div id="r3-score" class="score-display"></div>
+            </div>
+
+            <div class="post-activity-box">
+                <div class="post-activity-top-line" style="flex-direction: column; align-items: flex-start;">
+                    <span class="post-badge">PAIRWORK / DISCUSSION ROOM</span>
+                    <h3 style="margin-top: 16px;">Topic Discussion</h3>
+                </div>
+                
+                <ul class="post-questions-list">
+                    <li>Which of your personality traits do you think you got from your family or upbringing, and which ones feel completely your own?</li>
+                    <li>Do you believe people's core personalities really change as adults, or do life experiences just teach us how to manage them better?</li>
+                </ul>
+                <div class="vocab-row">
+                    <span class="vocab-label-badge">Useful C1 Vocab:</span>
+                    <span class="vocab-chip">inborn</span>
+                    <span class="vocab-chip">trait</span>
+                    <span class="vocab-chip">mould</span>
+                    <span class="vocab-chip">hereditary</span>
+                    <span class="vocab-chip">predetermined</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- RESULTS PANEL -->
+        <div id="reading-results" class="task-pane">
+            <div class="results-panel-card">
+                <h3>📊 Results Panel</h3>
+                <p style="color:#64748B; margin-bottom:20px;">Detailed breakdown of your performance across the three reading tasks.</p>
+
+                <div class="scores-grid">
+                    <div class="score-tile">
+                        <div class="score-tile-name">Reading Task 1 (Gapped Text)</div>
+                        <div class="score-tile-val" id="res-r1-val">-- / 10</div>
+                        <span class="status-pill pending" id="res-r1-pill">Pending</span>
+                    </div>
+                    <div class="score-tile">
+                        <div class="score-tile-name">Reading Task 2 (Matching Headings)</div>
+                        <div class="score-tile-val" id="res-r2-val">-- / 10</div>
+                        <span class="status-pill pending" id="res-r2-pill">Pending</span>
+                    </div>
+                    <div class="score-tile">
+                        <div class="score-tile-name">Reading Task 3 (Open Cloze)</div>
+                        <div class="score-tile-val" id="res-r3-val">-- / 10</div>
+                        <span class="status-pill pending" id="res-r3-pill">Pending</span>
+                    </div>
+                </div>
+
+                <div class="final-summary-box">
+                    <div>
+                        <div style="font-size:0.9rem; color:#0369A1; font-weight:700;">READING SECTION AVERAGE</div>
+                        <div style="font-size:1.8rem; font-weight:800; color:#0F172A;" id="res-average-val">0.0 / 10</div>
+                    </div>
+                    <div>
+                        <span class="final-status-badge provisional" id="res-status-badge">PROVISIONAL</span>
+                    </div>
+                </div>
+
+                <div class="student-receipt-box" id="student-receipt-panel">
+                    <h4>&#128221; Student Submission Receipt</h4>
+                    <div class="student-fields-grid">
+                        <div class="student-field-group">
+                            <label for="student-name-input">Student Full Name</label>
+                            <input type="text" id="student-name-input" placeholder="e.g. Blanca Climent Dom&iacute;nguez" oninput="updateGlobalScore()">
+                        </div>
+                        <div class="student-field-group">
+                            <label for="student-group-input">Group / Class (Optional)</label>
+                            <input type="text" id="student-group-input" placeholder="e.g. C1.2A - Evening" oninput="updateGlobalScore()">
+                        </div>
+                    </div>
+
+                    <div class="receipt-summary-grid">
+                        <div class="receipt-item">
+                            <span>Student</span>
+                            <strong id="rec-student-name">Not specified</strong>
+                        </div>
+                        <div class="receipt-item">
+                            <span>Group</span>
+                            <strong id="rec-student-group">&mdash;</strong>
+                        </div>
+                        <div class="receipt-item">
+                            <span>Task 1 / Task 2 / Task 3</span>
+                            <strong id="rec-tasks-breakdown">-- / -- / --</strong>
+                        </div>
+                        <div class="receipt-item">
+                            <span>Average &amp; Status</span>
+                            <strong id="rec-avg-status">0.0 / 10 (PROVISIONAL)</strong>
+                        </div>
+                        <div class="receipt-item">
+                            <span>Date &amp; Time</span>
+                            <strong id="rec-timestamp">&mdash;</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    window.taskScores = { r1: null, r2: null, r3: null };
+
+    function switchTab(tabId, btnEl) {
+        document.querySelectorAll('.task-pane').forEach(el => el.classList.remove('active'));
+        document.querySelectorAll('.nav-tab').forEach(el => el.classList.remove('active'));
+        document.getElementById(tabId).classList.add('active');
+        if (btnEl) btnEl.classList.add('active');
+    }
+
+    function exportWorkshopPDF() {
+        updateGlobalScore();
+
+        const dateEl = document.getElementById('pdf-export-date');
+        if (dateEl) {
+            const now = new Date();
+            dateEl.textContent = 'Exported: ' + now.toLocaleDateString('en-GB', {
+                day: '2-digit',
+                month: 'short',
+                year: 'numeric'
+            });
+        }
+
+        document.querySelectorAll('input[type="text"]').forEach(inp => {
+            inp.setAttribute('value', inp.value);
+        });
+
+        window.print();
+    }
+
+    function updateGlobalScore() {
+        const scores = [window.taskScores.r1, window.taskScores.r2, window.taskScores.r3];
+        const completed = scores.filter(s => s !== null);
+
+        let average = 0;
+        const isComplete = (completed.length === 3);
+
+        if (completed.length > 0) {
+            const sum = completed.reduce((a, b) => a + b, 0);
+            average = (sum / completed.length).toFixed(1);
+        }
+
+        const headerText = document.getElementById('header-average-text');
+        const headerBar = document.getElementById('header-progress-bar');
+
+        if (headerText) {
+            headerText.textContent = `${average} / 10 ${isComplete ? '' : '(Provisional)'}`;
+        }
+        if (headerBar) {
+            headerBar.style.width = `${(parseFloat(average) / 10) * 100}%`;
+        }
+
+        for (let i = 1; i <= 3; i++) {
+            const valEl = document.getElementById(`res-r${i}-val`);
+            const pillEl = document.getElementById(`res-r${i}-pill`);
+            const s = window.taskScores[`r${i}`];
+
+            if (s !== null) {
+                valEl.textContent = `${s.toFixed(1)} / 10`;
+                pillEl.textContent = 'Completed';
+                pillEl.className = 'status-pill completed';
+            } else {
+                valEl.textContent = '-- / 10';
+                pillEl.textContent = 'Pending';
+                pillEl.className = 'status-pill pending';
+            }
+        }
+
+        const resAvgEl = document.getElementById('res-average-val');
+        const resBadgeEl = document.getElementById('res-status-badge');
+
+        if (resAvgEl) resAvgEl.textContent = `${average} / 10`;
+
+        if (resBadgeEl) {
+            if (!isComplete) {
+                resBadgeEl.textContent = 'PROVISIONAL';
+                resBadgeEl.className = 'final-status-badge provisional';
+            } else if (parseFloat(average) >= 6.5) {
+                resBadgeEl.textContent = 'PASSED (≥ 6.5)';
+                resBadgeEl.className = 'final-status-badge passed';
+            } else {
+                resBadgeEl.textContent = 'NOT PASSED (< 6.5)';
+                resBadgeEl.className = 'final-status-badge not-passed';
+            }
+        }
+
+        const nameInput = document.getElementById('student-name-input');
+        const groupInput = document.getElementById('student-group-input');
+        const studentName = nameInput ? nameInput.value.trim() : '';
+        const studentGroup = groupInput ? groupInput.value.trim() : '';
+
+        const fmtScore = s => (s !== null ? s.toFixed(1) : '--');
+        const breakdownStr = `${fmtScore(window.taskScores.r1)} / ${fmtScore(window.taskScores.r2)} / ${fmtScore(window.taskScores.r3)}`;
+
+        let statusLabel = 'PROVISIONAL';
+        if (!isComplete) {
+            statusLabel = 'PROVISIONAL';
+        } else if (parseFloat(average) >= 6.5) {
+            statusLabel = 'PASSED (>= 6.5)';
+        } else {
+            statusLabel = 'NOT PASSED (< 6.5)';
+        }
+
+        const recNameEl = document.getElementById('rec-student-name');
+        const recGroupEl = document.getElementById('rec-student-group');
+        const recTasksEl = document.getElementById('rec-tasks-breakdown');
+        const recAvgStatusEl = document.getElementById('rec-avg-status');
+        const recTimeEl = document.getElementById('rec-timestamp');
+
+        if (recNameEl) recNameEl.textContent = studentName || 'Not specified';
+        if (recGroupEl) recGroupEl.textContent = studentGroup || '\u2014';
+        if (recTasksEl) recTasksEl.textContent = breakdownStr;
+        if (recAvgStatusEl) recAvgStatusEl.textContent = `${average} / 10 (${statusLabel})`;
+
+        if (completed.length > 0 || studentName) {
+            const now = new Date();
+            if (recTimeEl) {
+                recTimeEl.textContent = now.toLocaleString('en-GB', {
+                    day: '2-digit',
+                    month: 'short',
+                    year: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                });
+            }
+        } else {
+            if (recTimeEl) recTimeEl.textContent = '\u2014';
+        }
+    }
+
+    // Official Answer Key: TASK 1 -> 1D, 2A, 3G, 4B, 5F, 6C
+    function checkReading1() {
+        const key = { 'r1-q1': 'D', 'r1-q2': 'A', 'r1-q3': 'G', 'r1-q4': 'B', 'r1-q5': 'F', 'r1-q6': 'C' };
+        let count = 0;
+        const total = 6;
+
+        for (let q in key) {
+            const card = document.getElementById(q + '-card');
+            const fb = document.getElementById(q + '-fb');
+            const val = document.getElementById(q + '-select').value;
+
+            card.classList.remove('correct-card', 'incorrect-card');
+
+            if (val === key[q]) {
+                count++;
+                card.classList.add('correct-card');
+                fb.className = 'feedback-msg correct';
+                fb.innerHTML = '✓ Correct! Gap solved: Paragraph ' + key[q];
+            } else {
+                card.classList.add('incorrect-card');
+                fb.className = 'feedback-msg incorrect';
+                fb.innerHTML = '✗ Incorrect. Correct paragraph: ' + key[q];
+            }
+        }
+
+        const score10 = (count / total) * 10;
+        document.getElementById('r1-score').innerHTML = `Task Score: ${count}/${total} (${score10.toFixed(1)} / 10)`;
+        window.taskScores.r1 = score10;
+        updateGlobalScore();
+    }
+
+    function resetReading1() {
+        for (let i = 1; i <= 6; i++) {
+            const sel = document.getElementById(`r1-q${i}-select`);
+            const card = document.getElementById(`r1-q${i}-card`);
+            const fb = document.getElementById(`r1-q${i}-fb`);
+            if (sel) sel.value = '';
+            if (card) card.classList.remove('correct-card', 'incorrect-card');
+            if (fb) { fb.className = ''; fb.innerHTML = ''; }
+        }
+        document.getElementById('r1-score').innerHTML = '';
+        window.taskScores.r1 = null;
+        updateGlobalScore();
+    }
+
+    // Official Answer Key: TASK 2 -> 1G, 2B, 3H, 4C, 5A, 6J, 7E, 8I
+    function checkReading2() {
+        const key = {
+            'r2-q1': 'G',
+            'r2-q2': 'B',
+            'r2-q3': 'H',
+            'r2-q4': 'C',
+            'r2-q5': 'A',
+            'r2-q6': 'J',
+            'r2-q7': 'E',
+            'r2-q8': 'I'
+        };
+        let count = 0;
+        const total = 8;
+
+        for (let q in key) {
+            const card = document.getElementById(q + '-card');
+            const fb = document.getElementById(q + '-fb');
+            const val = document.getElementById(q + '-select').value;
+
+            card.classList.remove('correct-card', 'incorrect-card');
+
+            if (val === key[q]) {
+                count++;
+                card.classList.add('correct-card');
+                fb.className = 'feedback-msg correct';
+                fb.innerHTML = '✓ Correct! Heading ' + key[q];
+            } else {
+                card.classList.add('incorrect-card');
+                fb.className = 'feedback-msg incorrect';
+                fb.innerHTML = '✗ Incorrect. Correct heading: ' + key[q];
+            }
+        }
+
+        const score10 = (count / total) * 10;
+        document.getElementById('r2-score').innerHTML = `Task Score: ${count}/${total} (${score10.toFixed(1)} / 10)`;
+        window.taskScores.r2 = score10;
+        updateGlobalScore();
+    }
+
+    function resetReading2() {
+        for (let i = 1; i <= 8; i++) {
+            const sel = document.getElementById(`r2-q${i}-select`);
+            const card = document.getElementById(`r2-q${i}-card`);
+            const fb = document.getElementById(`r2-q${i}-fb`);
+            if (sel) sel.value = '';
+            if (card) card.classList.remove('correct-card', 'incorrect-card');
+            if (fb) { fb.className = ''; fb.innerHTML = ''; }
+        }
+        document.getElementById('r2-score').innerHTML = '';
+        window.taskScores.r2 = null;
+        updateGlobalScore();
+    }
+
+    // Official Answer Key: TASK 3 -> 1.for 2.your 3.by 4.less 5.and 6.has 7.do 8.of 9.play 10.as 11.is 12.Other 13.because 14.of 15.with
+    function checkReading3() {
+        const key = {
+            'r3-q1': ['for'],
+            'r3-q2': ['your'],
+            'r3-q3': ['by'],
+            'r3-q4': ['less'],
+            'r3-q5': ['and'],
+            'r3-q6': ['has'],
+            'r3-q7': ['do'],
+            'r3-q8': ['of'],
+            'r3-q9': ['play'],
+            'r3-q10': ['as'],
+            'r3-q11': ['is'],
+            'r3-q12': ['other'],
+            'r3-q13': ['because'],
+            'r3-q14': ['of'],
+            'r3-q15': ['with']
+        };
+
+        let count = 0;
+        const total = 15;
+        let fbHtml = '<div style="background:#F1F5F9; border:1px solid #CBD5E1; padding:14px; border-radius:8px; margin-top:12px;"><strong>Item Breakdown:</strong><ul style="margin:6px 0 0 20px; padding:0;">';
+
+        for (let i = 1; i <= total; i++) {
+            const inputEl = document.getElementById('r3-q' + i);
+            const val = inputEl.value.trim().toLowerCase();
+            const valid = key['r3-q' + i];
+
+            if (valid.includes(val)) {
+                count++;
+                inputEl.style.borderColor = '#16A34A';
+                inputEl.style.backgroundColor = '#F0FDF4';
+                fbHtml += `<li style="color:#15803D;">Gap ${i}: ✓ Correct ("${val}")</li>`;
+            } else {
+                inputEl.style.borderColor = '#DC2626';
+                inputEl.style.backgroundColor = '#FEF2F2';
+                fbHtml += `<li style="color:#B91C1C;">Gap ${i}: ✗ Incorrect (Your answer: "${val || 'empty'}" | Correct: <strong>${valid.join(' / ')}</strong>)</li>`;
+            }
+        }
+
+        fbHtml += '</ul></div>';
+        document.getElementById('r3-feedback-container').innerHTML = fbHtml;
+
+        const score10 = (count / total) * 10;
+        document.getElementById('r3-score').innerHTML = `Task Score: ${count}/${total} (${score10.toFixed(1)} / 10)`;
+        window.taskScores.r3 = score10;
+        updateGlobalScore();
+    }
+
+    function resetReading3() {
+        for (let i = 1; i <= 15; i++) {
+            const inputEl = document.getElementById('r3-q' + i);
+            if (inputEl) {
+                inputEl.value = '';
+                inputEl.style.borderColor = '#CBD5E1';
+                inputEl.style.backgroundColor = '#FFFFFF';
+            }
+        }
+        document.getElementById('r3-feedback-container').innerHTML = '';
+        document.getElementById('r3-score').innerHTML = '';
+        window.taskScores.r3 = null;
+        updateGlobalScore();
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        updateGlobalScore();
+    });
+</script>
+
+</body>
+</html>

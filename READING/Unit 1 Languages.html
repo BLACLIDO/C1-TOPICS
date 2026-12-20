@@ -1,0 +1,1660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reading Workshop - Level C1 Advanced</title>
+    <style>
+
+        :root {
+            --primary-navy: #0F172A;
+            --accent-blue: #2563EB;
+            --bg-light: #F8FAFC;
+            --card-border: #E2E8F0;
+            --text-dark: #1E293B;
+            --text-muted: #64748B;
+            --success-green: #16A34A;
+            --error-red: #DC2626;
+            --yellow-bg: #FEFCE8;
+            --yellow-border: #FDE047;
+            --brown-dark: #78350F;
+            --brown-muted: #854D0E;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            margin: 0;
+            padding: 24px 16px;
+            line-height: 1.5;
+        }
+
+        .workshop-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: #FFFFFF;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            border: 1px solid var(--card-border);
+            overflow: hidden;
+        }
+
+        /* Dark Header */
+        .header-banner {
+            background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+            color: #FFFFFF;
+            padding: 28px 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .header-title-area h1 {
+            margin: 6px 0 4px 0;
+            font-size: 1.75rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .header-title-area p {
+            margin: 0;
+            color: #94A3B8;
+            font-size: 0.92rem;
+        }
+
+        .level-badge {
+            background: #2563EB;
+            color: #FFFFFF;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 20px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: inline-block;
+        }
+
+        .header-actions-area {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .btn-pdf-download {
+            background: linear-gradient(135deg, #3B82F6 0%, #2563EB 100%);
+            color: #FFFFFF;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            padding: 12px 18px;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+            transition: all 0.2s ease;
+        }
+
+        .btn-pdf-download:hover {
+            background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 16px rgba(37, 99, 235, 0.45);
+        }
+
+        .btn-pdf-download svg {
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
+        }
+
+        /* Results / Score Banner Header */
+        .score-banner-card {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 12px;
+            padding: 14px 20px;
+            min-width: 260px;
+        }
+
+        .score-banner-title {
+            font-size: 0.85rem;
+            color: #CBD5E1;
+            font-weight: 600;
+            margin-bottom: 6px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .progress-bar-bg {
+            background: rgba(255, 255, 255, 0.2);
+            height: 8px;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            background: linear-gradient(90deg, #38BDF8 0%, #4ADE80 100%);
+            height: 100%;
+            width: 0%;
+            transition: width 0.4s ease;
+        }
+
+        /* Navigation Tabs */
+        .nav-tabs {
+            display: flex;
+            background: #F1F5F9;
+            padding: 8px 16px 0 16px;
+            border-bottom: 1px solid var(--card-border);
+            gap: 8px;
+            overflow-x: auto;
+        }
+
+        .nav-tab {
+            background: transparent;
+            border: none;
+            padding: 12px 20px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            cursor: pointer;
+            border-radius: 8px 8px 0 0;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .nav-tab.active {
+            background: #FFFFFF;
+            color: var(--accent-blue);
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.03);
+            border-top: 3px solid var(--accent-blue);
+        }
+
+        /* Main Content Container */
+        .content-area {
+            padding: 32px;
+        }
+
+        .task-pane {
+            display: none;
+        }
+
+        .task-pane.active {
+            display: block;
+        }
+
+        .task-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #F1F5F9;
+            padding-bottom: 12px;
+        }
+
+        .task-header h2 {
+            margin: 0;
+            font-size: 1.4rem;
+            color: var(--text-dark);
+        }
+
+        .task-sub {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .instruction-box {
+            background: #EFF6FF;
+            border: 1px solid #BFDBFE;
+            border-left: 4px solid var(--accent-blue);
+            padding: 14px 18px;
+            border-radius: 8px;
+            color: #1E40AF;
+            font-size: 0.95rem;
+            margin-bottom: 24px;
+        }
+
+        /* 2-Column Grid for Reading */
+        .reading-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 28px;
+            margin-bottom: 28px;
+        }
+
+        @media (max-width: 868px) {
+            .reading-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .reading-text-pane {
+            background: #F8FAFC;
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            padding: 24px;
+            max-height: 650px;
+            overflow-y: auto;
+        }
+
+        .questions-pane {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            max-height: 650px;
+            overflow-y: auto;
+            padding-right: 4px;
+        }
+
+        /* Inline Gap Card inside Reading Text (Task 2) */
+        .inline-gap-card {
+            background: #FFFFFF;
+            border: 1px dashed #93C5FD;
+            border-radius: 8px;
+            padding: 12px 14px;
+            margin: 16px 0;
+            transition: all 0.2s ease;
+        }
+
+        .inline-gap-card.correct-card {
+            border-style: solid;
+            border-color: var(--success-green);
+            background: #F0FDF4;
+        }
+
+        .inline-gap-card.incorrect-card {
+            border-style: solid;
+            border-color: var(--error-red);
+            background: #FEF2F2;
+        }
+
+        .inline-gap-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .inline-gap-label {
+            font-weight: 700;
+            color: var(--accent-blue);
+            white-space: nowrap;
+            font-size: 0.92rem;
+        }
+
+        /* Option Cards for Right Pane in Task 2 */
+        .paragraph-option-card {
+            background: #FFFFFF;
+            border: 1px solid var(--card-border);
+            border-radius: 10px;
+            padding: 14px 16px;
+            font-size: 0.92rem;
+            color: var(--text-dark);
+            line-height: 1.5;
+        }
+
+        .paragraph-option-card strong {
+            color: var(--accent-blue);
+            margin-right: 4px;
+        }
+
+        /* Question Cards */
+        .question-card {
+            background: #FFFFFF;
+            border: 1px solid var(--card-border);
+            border-radius: 10px;
+            padding: 18px 20px;
+            transition: all 0.2s ease;
+        }
+
+        .question-card.correct-card {
+            border-color: var(--success-green);
+            background: #F0FDF4;
+        }
+
+        .question-card.incorrect-card {
+            border-color: var(--error-red);
+            background: #FEF2F2;
+        }
+
+        .question-card p {
+            margin-top: 0;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .option-label {
+            display: block;
+            margin-bottom: 8px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            padding: 6px 10px;
+            border-radius: 6px;
+            transition: background 0.15s ease;
+        }
+
+        .option-label:hover {
+            background: #F1F5F9;
+        }
+
+        .option-label input {
+            margin-right: 8px;
+        }
+
+        .feedback-msg {
+            margin-top: 10px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            padding: 6px 10px;
+            border-radius: 6px;
+        }
+
+        .feedback-msg.correct {
+            color: #15803D;
+            background: #DCFCE7;
+        }
+
+        .feedback-msg.incorrect {
+            color: #B91C1C;
+            background: #FEE2E2;
+        }
+
+        /* Buttons & Controls */
+        .btn-group {
+            display: flex;
+            gap: 12px;
+            margin-top: 24px;
+            margin-bottom: 24px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-primary {
+            background: var(--accent-blue);
+            color: #FFFFFF;
+        }
+
+        .btn-primary:hover {
+            background: #1D4ED8;
+        }
+
+        .btn-secondary {
+            background: #64748B;
+            color: #FFFFFF;
+        }
+
+        .btn-secondary:hover {
+            background: #475569;
+        }
+
+        .score-display {
+            font-weight: 700;
+            font-size: 1.05rem;
+            color: var(--text-dark);
+            margin-left: 12px;
+        }
+
+        /* Audio Player Styling */
+        .audio-player-container {
+            background: #F1F5F9;
+            border: 1px solid #CBD5E1;
+            padding: 16px 20px;
+            border-radius: 10px;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .audio-player-container audio {
+            width: 100%;
+        }
+
+        /* ==========================================================================
+           POST-ACTIVITY BOX (Spans 100% width)
+           ========================================================================== */
+        .post-activity-box {
+            width: 100%;
+            background-color: var(--yellow-bg);
+            border: 2px solid var(--yellow-border);
+            border-radius: 12px;
+            padding: 22px 26px;
+            box-sizing: border-box;
+            margin-top: 28px;
+        }
+
+        .post-activity-top-line {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+        }
+
+        .post-badge {
+            background-color: var(--brown-muted);
+            color: #FFFFFF;
+            font-size: 0.72rem;
+            font-weight: 800;
+            padding: 4px 10px;
+            border-radius: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .post-activity-box h3 {
+            margin: 0;
+            color: var(--brown-dark);
+            font-size: 1.15rem;
+            font-weight: 700;
+        }
+
+        .post-topic {
+            margin: 0 0 10px 0;
+            color: var(--brown-dark);
+            font-size: 1rem;
+            font-weight: 700;
+        }
+
+        .post-intro {
+            margin: 0 0 12px 0;
+            color: var(--brown-muted);
+            font-size: 0.95rem;
+            font-style: italic;
+        }
+
+        .post-questions-list {
+            margin: 0 0 18px 20px;
+            padding: 0;
+            color: var(--brown-dark);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .post-questions-list li {
+            margin-bottom: 8px;
+        }
+
+        .vocab-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 16px;
+            padding-top: 14px;
+            border-top: 1px dashed #FDE047;
+        }
+
+        .vocab-label-badge {
+            background-color: #FEF08A;
+            color: var(--brown-dark);
+            font-size: 0.8rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+
+        .vocab-chip {
+            background-color: #FFFFFF;
+            color: var(--brown-dark);
+            border: 1px solid #FDE047;
+            font-size: 0.83rem;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 6px;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+        }
+
+        /* Results Panel Card */
+        .results-panel-card {
+            background: #FFFFFF;
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            padding: 24px;
+            margin-top: 10px;
+        }
+
+        .results-panel-card h3 {
+            margin-top: 0;
+            color: var(--primary-navy);
+            font-size: 1.3rem;
+        }
+
+        .scores-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 18px;
+            margin-bottom: 24px;
+        }
+
+        .score-tile {
+            background: #F8FAFC;
+            border: 1px solid var(--card-border);
+            padding: 18px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .score-tile-name {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .score-tile-val {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--text-dark);
+        }
+
+        .status-pill {
+            display: inline-block;
+            margin-top: 8px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 10px;
+        }
+
+        .status-pill.pending { background: #E2E8F0; color: #475569; }
+        .status-pill.completed { background: #DCFCE7; color: #15803D; }
+
+        .final-summary-box {
+            background: #F0F9FF;
+            border: 1px solid #BAE6FD;
+            padding: 20px 24px;
+            border-radius: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .final-status-badge {
+            font-size: 1rem;
+            font-weight: 800;
+            padding: 8px 18px;
+            border-radius: 20px;
+        }
+
+        .final-status-badge.passed { background: #16A34A; color: #FFFFFF; }
+        .final-status-badge.not-passed { background: #DC2626; color: #FFFFFF; }
+        .final-status-badge.provisional { background: #F59E0B; color: #FFFFFF; }
+
+
+        /* Student Submission Receipt Card */
+        .student-receipt-box {
+            margin-top: 24px;
+            background: #F8FAFC;
+            border: 1.5px solid #CBD5E1;
+            border-radius: 12px;
+            padding: 20px 24px;
+        }
+
+        .student-receipt-box h4 {
+            margin: 0 0 14px 0;
+            color: var(--primary-navy);
+            font-size: 1.05rem;
+            font-weight: 800;
+        }
+
+        .student-fields-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 14px;
+            margin-bottom: 16px;
+        }
+
+        .student-field-group label {
+            display: block;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 6px;
+        }
+
+        .student-field-group input {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 9px 12px;
+            border: 1px solid #CBD5E1;
+            border-radius: 8px;
+            font-size: 0.92rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            background: #FFFFFF;
+        }
+
+        .receipt-summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 10px 18px;
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            border-radius: 10px;
+            padding: 14px 16px;
+            font-size: 0.88rem;
+        }
+
+        .receipt-item span {
+            color: var(--text-muted);
+            display: block;
+            font-size: 0.76rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .receipt-item strong {
+            color: var(--primary-navy);
+            font-size: 0.95rem;
+        }
+
+        .print-only-meta {
+            display: none;
+        }
+
+        /* ==========================================================================
+           DEDICATED PRINT / PDF EXPORT STYLESHEET (ALL SKILL FEATURES INCLUDED)
+           ========================================================================== */
+        @media print {
+            @page {
+                size: A4 portrait;
+                margin: 14mm 14mm 16mm 14mm;
+            }
+
+            * {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+
+            body {
+                background: #FFFFFF !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                font-size: 10.2pt;
+                color: #1E293B;
+            }
+
+            .workshop-container {
+                max-width: 100% !important;
+                box-shadow: none !important;
+                border: none !important;
+                border-radius: 0 !important;
+                overflow: visible !important;
+            }
+
+            .header-banner {
+                border-radius: 12px !important;
+                padding: 20px 24px !important;
+                margin-bottom: 18px !important;
+                page-break-inside: avoid !important;
+                break-inside: avoid !important;
+            }
+
+            .btn-pdf-download,
+            .nav-tabs,
+            .btn-group {
+                display: none !important;
+            }
+
+            .print-only-meta {
+                display: flex !important;
+                justify-content: space-between;
+                align-items: center;
+                background: #F1F5F9;
+                border: 1px solid #CBD5E1;
+                border-radius: 8px;
+                padding: 8px 14px;
+                margin-bottom: 18px;
+                font-size: 8.5pt;
+                color: #475569;
+                font-weight: 600;
+                page-break-inside: avoid !important;
+                break-inside: avoid !important;
+            }
+
+            .content-area {
+                padding: 0 !important;
+            }
+
+            /* Expand all sections sequentially in the PDF */
+            .task-pane {
+                display: block !important;
+                margin-bottom: 24px !important;
+            }
+
+            #reading-task2,
+            #reading-task3,
+            #reading-results {
+                page-break-before: always !important;
+                break-before: page !important;
+            }
+
+            /* Prevent orphaned headings and single-line splits across pages */
+            p, li, .question-card, .paragraph-option-card {
+                orphans: 3;
+                widows: 3;
+            }
+
+            .task-header,
+            .post-activity-top-line {
+                display: block !important;
+            }
+
+            h1, h2, h3, h4,
+            .task-header,
+            .post-activity-top-line,
+            .vocab-label-badge,
+            .vocab-row {
+                page-break-after: avoid !important;
+                break-after: avoid !important;
+                page-break-inside: avoid !important;
+                break-inside: avoid !important;
+            }
+
+            .task-header + .instruction-box,
+            .post-activity-top-line + .post-questions-list {
+                page-break-before: avoid !important;
+                break-before: avoid !important;
+                page-break-after: avoid !important;
+                break-after: avoid !important;
+            }
+
+            .task-header {
+                margin-bottom: 12px !important;
+                padding-bottom: 8px !important;
+                border-bottom: 2px solid #2563EB !important;
+            }
+
+            .task-header h2 {
+                font-size: 13.5pt !important;
+                color: #0F172A !important;
+            }
+
+            .instruction-box {
+                padding: 10px 14px !important;
+                margin-bottom: 14px !important;
+                font-size: 9.5pt !important;
+                page-break-inside: avoid !important;
+                break-inside: avoid !important;
+                page-break-after: avoid !important;
+                break-after: avoid !important;
+            }
+
+            /* Remove scrollbars and expand full height for PDF */
+            .reading-grid {
+                display: block !important;
+                margin-bottom: 14px !important;
+            }
+
+            .reading-text-pane,
+            .questions-pane {
+                max-height: none !important;
+                overflow: visible !important;
+                margin-bottom: 16px !important;
+            }
+
+            .reading-text-pane {
+                padding: 16px 20px !important;
+                background: #F8FAFC !important;
+                border: 1px solid #CBD5E1 !important;
+                border-radius: 10px !important;
+            }
+
+            .reading-text-pane p {
+                margin-top: 0;
+                margin-bottom: 9px;
+                text-align: justify;
+            }
+
+            .questions-pane {
+                display: grid !important;
+                grid-template-columns: 1fr 1fr !important;
+                gap: 10px !important;
+            }
+
+            #reading-task2 .questions-pane {
+                display: block !important;
+            }
+
+            #reading-task2 .questions-pane h4 {
+                margin-top: 8px !important;
+                margin-bottom: 8px !important;
+                font-size: 11pt !important;
+                display: block !important;
+                page-break-after: avoid !important;
+                break-after: avoid !important;
+                page-break-inside: avoid !important;
+                break-inside: avoid !important;
+            }
+
+            #reading-task2 .questions-pane h4 + .paragraph-option-card {
+                page-break-before: avoid !important;
+                break-before: avoid !important;
+            }
+
+            #reading-task2 .paragraph-option-card {
+                margin-bottom: 8px !important;
+            }
+
+            .question-card,
+            .paragraph-option-card,
+            .inline-gap-card,
+            .post-activity-box,
+            .results-panel-card,
+            .score-tile,
+            .final-summary-box {
+                page-break-inside: avoid !important;
+                break-inside: avoid !important;
+            }
+
+            .question-card {
+                padding: 11px 13px !important;
+                border: 1px solid #CBD5E1 !important;
+            }
+
+            .question-card p {
+                font-size: 9.5pt !important;
+                margin-bottom: 6px !important;
+            }
+
+            .option-label {
+                font-size: 9pt !important;
+                padding: 2px 4px !important;
+                margin-bottom: 3px !important;
+            }
+
+            .paragraph-option-card {
+                padding: 9px 12px !important;
+                font-size: 9.2pt !important;
+            }
+
+            .inline-gap-card {
+                padding: 7px 10px !important;
+                margin: 9px 0 !important;
+            }
+
+            .inline-gap-card select {
+                border: 1px solid #94A3B8 !important;
+                padding: 4px 6px !important;
+                font-size: 9pt !important;
+                background: #FFFFFF !important;
+            }
+
+            #reading-task3 .question-card {
+                font-size: 9.8pt !important;
+                line-height: 1.85 !important;
+                padding: 16px 18px !important;
+            }
+
+            #reading-task3 input[type="text"] {
+                border: none !important;
+                border-bottom: 1.5px solid #2563EB !important;
+                border-radius: 0 !important;
+                padding: 1px 4px !important;
+                text-align: center;
+                font-size: 9.5pt !important;
+            }
+
+            .post-activity-box {
+                padding: 14px 18px !important;
+                margin-top: 14px !important;
+                border-width: 1.5px !important;
+            }
+
+            .post-activity-box h3 {
+                font-size: 10.5pt !important;
+                margin-top: 6px !important;
+            }
+
+            .post-questions-list {
+                font-size: 9.2pt !important;
+                margin-bottom: 10px !important;
+            }
+
+            .vocab-row {
+                margin-top: 8px !important;
+                padding-top: 8px !important;
+            }
+
+            .scores-grid {
+                grid-template-columns: repeat(3, 1fr) !important;
+                gap: 12px !important;
+            }
+            .student-receipt-box,
+            .receipt-summary-grid {
+                page-break-inside: avoid !important;
+                break-inside: avoid !important;
+            }
+
+            .student-field-group input {
+                border: none !important;
+                border-bottom: 1.5px solid #2563EB !important;
+                border-radius: 0 !important;
+                padding: 2px 4px !important;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="workshop-container">
+    <!-- Dark Header Banner -->
+    <div class="header-banner">
+        <div class="header-title-area">
+            <span class="level-badge">LEVEL C1 ADVANCED • LANGUAGES</span>
+            <h1>Reading Workshop</h1>
+            <div style="margin-top:4px; font-size:0.95rem; font-weight:700; color:#E2E8F0;">Blanca Climent Domínguez</div>
+        </div>
+        <div class="header-actions-area">
+            <button type="button" class="btn-pdf-download" onclick="exportWorkshopPDF()" title="Download complete workshop and results as a styled PDF">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="7 10 12 15 17 10"></polyline>
+                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                <span>Download PDF</span>
+            </button>
+            <div class="score-banner-card">
+                <div class="score-banner-title">
+                    <span>Reading Average:</span>
+                    <strong id="header-average-text">0.0 / 10 (Provisional)</strong>
+                </div>
+                <div class="progress-bar-bg">
+                    <div class="progress-bar-fill" id="header-progress-bar"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Print-only Document Metadata Strip -->
+    <div class="print-only-meta">
+        <span>Complete C1 Advanced Reading Dossier • Tasks 1–3, Discussion Prompts &amp; Performance Report</span>
+        <span id="pdf-export-date"></span>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <div class="nav-tabs">
+        <button class="nav-tab active" onclick="switchTab('reading-task1')">Reading Task 1</button>
+        <button class="nav-tab" onclick="switchTab('reading-task2')">Reading Task 2</button>
+        <button class="nav-tab" onclick="switchTab('reading-task3')">Reading Task 3</button>
+        <button class="nav-tab" onclick="switchTab('reading-results')">📊 Results Panel</button>
+    </div>
+
+    <div class="content-area">
+        <!-- READING TASK 1 -->
+        <div id="reading-task1" class="task-pane active">
+            <div class="task-header">
+                <h2>Reading Task 1: Multiple Choice</h2>
+                <span class="task-sub">Text &amp; Questions (1–6)</span>
+            </div>
+
+            <div class="instruction-box">
+                <strong>TASK 1.</strong> Read the text and choose the right answer (A, B, C or D) for the following questions (1-6).
+            </div>
+
+            <div class="reading-grid">
+                <div class="reading-text-pane">
+                    <h3 style="margin-top:0; color:#1E3A8A;">How to have a conversation</h3>
+                    <p><em>Is conversation a dying art, struck down by text, email and messaging? And do we really need to be taught how to talk to each other? I enrolled in a class at the School of Life, an academy of 'self-help', to find out. The topic was 'How to have a conversation'.</em></p>
+                    <p>The basics of this were first described by the Ancient Roman writer Cicero, which can be summarised as follows: speak clearly, do not interrupt, be courteous, never criticise people behind their backs, stick to subjects of general interest, do not talk about yourself and, above all, never lose your temper.</p>
+                    <p>I had arrived about twenty minutes early but the rest of the class was already there. One woman kindly invited me into her circle. She was finding it hard to have meaningful relationships. Technology was partly to blame: 'Sometimes you feel the smartphone is a third person,' she said. Another new acquaintance agreed and described how immediate access to Google had blocked off avenues of conversation with her boyfriend. 'Before we would argue about who wrote a song or directed a movie. Now we look it up and that’s the end of it.'</p>
+                    <p>Our teacher, Cathy Haynes, opened with a presentation: a brief history of conversation. We learnt about 18th-century coffee-house culture, where people gathered to discuss news and ideas, and how the rise of salons in Paris fostered intellectual dialogue. Then came the interactive phase. We were paired off and given prompt cards with questions like 'What is your greatest fear?' or 'What do you most regret?'</p>
+                    <p>Haynes explained that the goal was not to reach a conclusion, but to experience the flux of human thought. 'A good conversation is not a seminar or a debate,' she noted. 'It is an organic exchange where both participants are willing to be changed by what they hear.'</p>
+                    <p>Reflecting on the session, I realized that while the rules of conversation haven't fundamentally changed since Cicero's time, our willingness to practice them has dwindled under the constant pull of digital distractions. The course didn't offer revolutionary secrets, but it provided a much-needed reminder of the value of active presence.</p>
+                </div>
+                <div class="questions-pane">
+                    <div class="question-card" id="r1-q1-card">
+                        <p>1. The writer joined the course in order to</p>
+                        <label class="option-label"><input type="radio" name="r1-q1" value="A"> A) develop an ability to talk about anything.</label>
+                        <label class="option-label"><input type="radio" name="r1-q1" value="B"> B) learn about the history of the art of conversation.</label>
+                        <label class="option-label"><input type="radio" name="r1-q1" value="C"> C) study the skills required for conversation.</label>
+                        <label class="option-label"><input type="radio" name="r1-q1" value="D"> D) see if instruction is necessary at all for people to communicate.</label>
+                        <div id="r1-q1-fb"></div>
+                    </div>
+                    <div class="question-card" id="r1-q2-card">
+                        <p>2. The other course participants</p>
+                        <label class="option-label"><input type="radio" name="r1-q2" value="A"> A) were attending for a variety of reasons.</label>
+                        <label class="option-label"><input type="radio" name="r1-q2" value="B"> B) had similar reasons to the writer for attending.</label>
+                        <label class="option-label"><input type="radio" name="r1-q2" value="C"> C) felt that technology had ruined their lives.</label>
+                        <label class="option-label"><input type="radio" name="r1-q2" value="D"> D) needed to regain confidence when talking to other people.</label>
+                        <div id="r1-q2-fb"></div>
+                    </div>
+                    <div class="question-card" id="r1-q3-card">
+                        <p>3. How did the writer feel about the other participants?</p>
+                        <label class="option-label"><input type="radio" name="r1-q3" value="A"> A) He thought their ambitions were seriously flawed.</label>
+                        <label class="option-label"><input type="radio" name="r1-q3" value="B"> B) He thought their personal reasons were ridiculous.</label>
+                        <label class="option-label"><input type="radio" name="r1-q3" value="C"> C) He was disappointed by their lack of ambition.</label>
+                        <label class="option-label"><input type="radio" name="r1-q3" value="D"> D) He was uninterested in their personal relationships.</label>
+                        <div id="r1-q3-fb"></div>
+                    </div>
+                    <div class="question-card" id="r1-q4-card">
+                        <p>4. After the initial presentation by Cathy Haynes, the writer</p>
+                        <label class="option-label"><input type="radio" name="r1-q4" value="A"> A) enjoyed the pairwork with another participant.</label>
+                        <label class="option-label"><input type="radio" name="r1-q4" value="B"> B) told his partner that his conversations were somewhat sarcastic.</label>
+                        <label class="option-label"><input type="radio" name="r1-q4" value="C"> C) had further informative discussions with other participants.</label>
+                        <label class="option-label"><input type="radio" name="r1-q4" value="D"> D) was energised by the break from the presentation.</label>
+                        <div id="r1-q4-fb"></div>
+                    </div>
+                    <div class="question-card" id="r1-q5-card">
+                        <p>5. What does the writer suggest was the main limitation of the conversation class?</p>
+                        <label class="option-label"><input type="radio" name="r1-q5" value="A"> A) The students were unwilling to participate in role-play activities.</label>
+                        <label class="option-label"><input type="radio" name="r1-q5" value="B"> B) The session was overly theoretical and lacked enough practical application.</label>
+                        <label class="option-label"><input type="radio" name="r1-q5" value="C"> C) The class focused too much on unusual conversation openers instead of real topics.</label>
+                        <label class="option-label"><input type="radio" name="r1-q5" value="D"> D) The teacher did not provide clear instructions for the group tasks.</label>
+                        <div id="r1-q5-fb"></div>
+                    </div>
+                    <div class="question-card" id="r1-q6-card">
+                        <p>6. What was the writer's final verdict on the course?</p>
+                        <label class="option-label"><input type="radio" name="r1-q6" value="A"> A) It would have been more useful if there had been fewer interruptions.</label>
+                        <label class="option-label"><input type="radio" name="r1-q6" value="B"> B) It had not addressed fully enough most people's aims.</label>
+                        <label class="option-label"><input type="radio" name="r1-q6" value="C"> C) It should have focused more on human connections.</label>
+                        <label class="option-label"><input type="radio" name="r1-q6" value="D"> D) Its theoretical approach helped to clarify problems encountered by participants.</label>
+                        <div id="r1-q6-fb"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="btn-group">
+                <button class="btn btn-primary" onclick="checkReading1()">Check Answers</button>
+                <button class="btn btn-secondary" onclick="resetReading1()">Try Again</button>
+                <div id="r1-score" class="score-display"></div>
+            </div>
+
+            <!-- POST-ACTIVITY BOX -->
+            <div class="post-activity-box">
+                <div class="post-activity-top-line" style="flex-direction: column; align-items: flex-start;">
+                    <span class="post-badge">PAIRWORK / DISCUSSION ROOM</span>
+                    <h3 style="margin-top: 16px;">Topic Discussion</h3>
+                </div>
+                
+                <ul class="post-questions-list">
+                    <li>Do you feel that smartphones and messaging apps are making real, face-to-face conversations harder to have? Have you ever felt ignored because someone was constantly checking their phone?</li>
+                    <li>If you could take a short course to improve one aspect of your communication skills (e.g., public speaking, active listening, or making small talk), what would you choose and why?</li>
+                </ul>
+                <div class="vocab-row">
+                    <span class="vocab-label-badge">Useful C1 Vocab:</span>
+                    <span class="vocab-chip">dwindle</span>
+                    <span class="vocab-chip">creep into</span>
+                    <span class="vocab-chip">empathise</span>
+                    <span class="vocab-chip">strike up a conversation</span>
+                    <span class="vocab-chip">courteous</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- READING TASK 2 -->
+        <div id="reading-task2" class="task-pane">
+            <div class="task-header">
+                <h2>Reading Task 2: Gapped Text</h2>
+                <span class="task-sub">Text with 7 Removed Paragraphs</span>
+            </div>
+
+            <div class="instruction-box">
+                <strong>TASK 2.</strong> Read the text carefully. Seven paragraphs have been removed. Choose the correct paragraph (A–H) for each gap (1–7) and fill in the gaps with the corresponding letter. One paragraph will not be used.
+            </div>
+
+            <div class="reading-grid">
+                <div class="reading-text-pane">
+                    <h3 style="margin-top:0; color:#1E3A8A;">A product by any other name might not taste so sweet, creamy, rich or crunchy</h3>
+                    <p>William Shakespeare's Juliet was only partially correct when she observed 'a rose by any other name would smell as sweet'. Sounds don't generally tell you what a word means, but they do influence how people perceive things. Known as 'sound symbolism', this phenomenon has been most closely studied in relation to the difference between two kinds of vowels: front vowels and back vowels.</p>
+                    
+                    <div class="inline-gap-card" id="r2-q1-card">
+                        <div class="inline-gap-row">
+                            <span class="inline-gap-label">[ Gap 1 ]</span>
+                            <select id="r2-q1-select" style="width:100%; padding:8px; border-radius:6px; border:1px solid #CBD5E1; font-weight:600;">
+                                <option value="">-- Choose paragraph --</option>
+                                <option value="A">Option A</option><option value="B">Option B</option><option value="C">Option C</option><option value="D">Option D</option><option value="E">Option E</option><option value="F">Option F</option><option value="G">Option G</option><option value="H">Option H</option>
+                            </select>
+                        </div>
+                        <div id="r2-q1-fb"></div>
+                    </div>
+
+                    <p>Linguists have noted that these often occur in words that refer to big, fat, heavy things. They do not, on the other hand, appear in words that refer to small, thin, light things. This is true not only in English, but in many different languages.</p>
+
+                    <div class="inline-gap-card" id="r2-q2-card">
+                        <div class="inline-gap-row">
+                            <span class="inline-gap-label">[ Gap 2 ]</span>
+                            <select id="r2-q2-select" style="width:100%; padding:8px; border-radius:6px; border:1px solid #CBD5E1; font-weight:600;">
+                                <option value="">-- Choose paragraph --</option>
+                                <option value="A">Option A</option><option value="B">Option B</option><option value="C">Option C</option><option value="D">Option D</option><option value="E">Option E</option><option value="F">Option F</option><option value="G">Option G</option><option value="H">Option H</option>
+                            </select>
+                        </div>
+                        <div id="r2-q2-fb"></div>
+                    </div>
+
+                    <p>In fact, it turns out that people do prefer ice creams with names including back vowels. In another study, researchers had participants read a description of a new ice cream.</p>
+
+                    <div class="inline-gap-card" id="r2-q3-card">
+                        <div class="inline-gap-row">
+                            <span class="inline-gap-label">[ Gap 3 ]</span>
+                            <select id="r2-q3-select" style="width:100%; padding:8px; border-radius:6px; border:1px solid #CBD5E1; font-weight:600;">
+                                <option value="">-- Choose paragraph --</option>
+                                <option value="A">Option A</option><option value="B">Option B</option><option value="C">Option C</option><option value="D">Option D</option><option value="E">Option E</option><option value="F">Option F</option><option value="G">Option G</option><option value="H">Option H</option>
+                            </select>
+                        </div>
+                        <div id="r2-q3-fb"></div>
+                    </div>
+
+                    <p>Sensory marketing specialists now use these phonetic patterns to craft brand names that subtly prime consumer expectations before the product is even opened.</p>
+
+                    <div class="inline-gap-card" id="r2-q4-card">
+                        <div class="inline-gap-row">
+                            <span class="inline-gap-label">[ Gap 4 ]</span>
+                            <select id="r2-q4-select" style="width:100%; padding:8px; border-radius:6px; border:1px solid #CBD5E1; font-weight:600;">
+                                <option value="">-- Choose paragraph --</option>
+                                <option value="A">Option A</option><option value="B">Option B</option><option value="C">Option C</option><option value="D">Option D</option><option value="E">Option E</option><option value="F">Option F</option><option value="G">Option G</option><option value="H">Option H</option>
+                            </select>
+                        </div>
+                        <div id="r2-q4-fb"></div>
+                    </div>
+
+                    <p>They downloaded a list of eighty-one ice cream flavours and a list of 592 cracker brands from a dieting website. For each list, the total number of front vowels and back vowels was counted.</p>
+
+                    <div class="inline-gap-card" id="r2-q5-card">
+                        <div class="inline-gap-row">
+                            <span class="inline-gap-label">[ Gap 5 ]</span>
+                            <select id="r2-q5-select" style="width:100%; padding:8px; border-radius:6px; border:1px solid #CBD5E1; font-weight:600;">
+                                <option value="">-- Choose paragraph --</option>
+                                <option value="A">Option A</option><option value="B">Option B</option><option value="C">Option C</option><option value="D">Option D</option><option value="E">Option E</option><option value="F">Option F</option><option value="G">Option G</option><option value="H">Option H</option>
+                            </select>
+                        </div>
+                        <div id="r2-q5-fb"></div>
+                    </div>
+
+                    <p>Mammals and birds tend to use low-frequency sounds when they are aggressive, but high-frequency sounds when frightened, appeasing, or friendly.</p>
+
+                    <div class="inline-gap-card" id="r2-q6-card">
+                        <div class="inline-gap-row">
+                            <span class="inline-gap-label">[ Gap 6 ]</span>
+                            <select id="r2-q6-select" style="width:100%; padding:8px; border-radius:6px; border:1px solid #CBD5E1; font-weight:600;">
+                                <option value="">-- Choose paragraph --</option>
+                                <option value="A">Option A</option><option value="B">Option B</option><option value="C">Option C</option><option value="D">Option D</option><option value="E">Option E</option><option value="F">Option F</option><option value="G">Option G</option><option value="H">Option H</option>
+                            </select>
+                        </div>
+                        <div id="r2-q6-fb"></div>
+                    </div>
+
+                    <p>This explains why consumers often misjudge the calories in foods with light-sounding names.</p>
+
+                    <div class="inline-gap-card" id="r2-q7-card">
+                        <div class="inline-gap-row">
+                            <span class="inline-gap-label">[ Gap 7 ]</span>
+                            <select id="r2-q7-select" style="width:100%; padding:8px; border-radius:6px; border:1px solid #CBD5E1; font-weight:600;">
+                                <option value="">-- Choose paragraph --</option>
+                                <option value="A">Option A</option><option value="B">Option B</option><option value="C">Option C</option><option value="D">Option D</option><option value="E">Option E</option><option value="F">Option F</option><option value="G">Option G</option><option value="H">Option H</option>
+                            </select>
+                        </div>
+                        <div id="r2-q7-fb"></div>
+                    </div>
+                </div>
+
+                <div class="questions-pane">
+                    <h4 style="margin:0 0 4px 0; color:#1E3A8A;">Removed Paragraph Options (A–H)</h4>
+                    <div class="paragraph-option-card">
+                        <strong>A.</strong> In fact, it turns out that people do prefer ice creams with names including back vowels. In another study researchers had participants read a description of a new ice cream.
+                    </div>
+                    <div class="paragraph-option-card">
+                        <strong>B.</strong> They downloaded a list of eighty-one ice cream flavours and a list of 592 cracker brands from a dieting website. For each list, the total number of front vowels and the total number of back vowels was counted. The result was that the ice cream names indeed had more back vowels and the cracker names had more front vowels.
+                    </div>
+                    <div class="paragraph-option-card">
+                        <strong>C.</strong> Mammals and birds tend to use low-frequency sounds when they are aggressive or hostile but use higher-frequency sounds when frightened, appeasing or friendly.
+                    </div>
+                    <div class="paragraph-option-card">
+                        <strong>D.</strong> In one study, for example, they created pairs of made-up product names that were identical except for having front vowels or back vowels. People were then asked to say which of a number of hypothetical products seemed bigger or smaller, or heavier or lighter.
+                    </div>
+                    <div class="paragraph-option-card">
+                        <strong>E.</strong> Unbelievable as it may seem, the sounds that human beings make when they are happy or contented are very similar to the instinctive purring of a cat or the wagging of a dog's tail. Of course, the sounds and facial expressions which human beings produce are capable of expressing extremely subtle nuances of meaning, unlike sounds in the animal world.
+                    </div>
+                    <div class="paragraph-option-card">
+                        <strong>F.</strong> Of course, smiling in humans has evolved into a means of expressing many shades of enjoyment and other emotional meanings, just as back vowels have become part of a rich system for expressing complex meanings by combining sounds into words.
+                    </div>
+                    <div class="paragraph-option-card">
+                        <strong>G.</strong> This link of high pitch with deference or friendliness may also explain the origin of the smile. We make a smile by retracting the corners of the mouth and this shrinks the size of the front cavity in the mouth, just like the vowels in mint or bean.
+                    </div>
+                    <div class="paragraph-option-card">
+                        <strong>H.</strong> The vowels in words like cheese or bean, mint or slim are front vowels made by holding the tongue high up in the front part of the mouth. By contrast, the vowels in large, cold, poor and butter are back vowels.
+                    </div>
+                </div>
+            </div>
+
+            <div class="btn-group">
+                <button class="btn btn-primary" onclick="checkReading2()">Check Answers</button>
+                <button class="btn btn-secondary" onclick="resetReading2()">Try Again</button>
+                <div id="r2-score" class="score-display"></div>
+            </div>
+
+            <!-- POST-ACTIVITY BOX -->
+            <div class="post-activity-box">
+                <div class="post-activity-top-line" style="flex-direction: column; align-items: flex-start;">
+                    <span class="post-badge">PAIRWORK / DISCUSSION ROOM</span>
+                    <h3 style="margin-top: 16px;">Topic Discussion</h3>
+                </div>
+                
+                <ul class="post-questions-list">
+                    <li>How much do product names and packaging influence what you buy? Can you think of a brand name that sounds particularly appealing, rich, or trustworthy to you?</li>
+                    <li>The article suggests that smiling evolved as a way to show friendliness and appear less intimidating. Do you think a genuine smile is the most powerful tool in everyday communication? How does it affect your mood when people smile at you?</li>
+                </ul>
+                <div class="vocab-row">
+                    <span class="vocab-label-badge">Useful C1 Vocab:</span>
+                    <span class="vocab-chip">nuance</span>
+                    <span class="vocab-chip">convey</span>
+                    <span class="vocab-chip">hypothetical</span>
+                    <span class="vocab-chip">deference</span>
+                    <span class="vocab-chip">appealing</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- READING TASK 3 -->
+        <div id="reading-task3" class="task-pane">
+            <div class="task-header">
+                <h2>Reading Task 3: Open Cloze</h2>
+                <span class="task-sub">Fill in the Gaps (1–8)</span>
+            </div>
+
+            <div class="instruction-box">
+                <strong>TASK 3.</strong> Fill in the gaps in the text below with ONE word for each gap.
+            </div>
+
+            <div class="question-card" style="line-height:2; font-size:1rem;">
+                <h3 style="margin-top:0; color:#1E3A8A;">Language across borders</h3>
+                <p>Globalization has transformed English into a global lingua franca, serving as an essential bridge across diverse cultures. Sali Tagliamonte, a language researcher specialising (0) <strong>in</strong> young people's speech, had noticed that Canadian young people telling stories and reporting their (1) <input type="text" id="r3-q1" style="width:110px; padding:4px 8px; border-radius:4px; border:1px solid #CBD5E1; font-weight:600;"> and others' actual words had started to use <em>be like</em> instead of <em>said</em>. As this trend had begun in the US, Tagliamonte's assumption (2) <input type="text" id="r3-q2" style="width:110px; padding:4px 8px; border-radius:4px; border:1px solid #CBD5E1; font-weight:600;"> that the Canadians had picked it (3) <input type="text" id="r3-q3" style="width:110px; padding:4px 8px; border-radius:4px; border:1px solid #CBD5E1; font-weight:600;"> from Americans they had actually spoken to. Tagliamonte, (4) <input type="text" id="r3-q4" style="width:110px; padding:4px 8px; border-radius:4px; border:1px solid #CBD5E1; font-weight:600;"> with other linguists, believed that people only change their speech if they interact with others who have already adopted the change. But she wanted to test her hypothesis by recording some British students as (5) <input type="text" id="r3-q5" style="width:110px; padding:4px 8px; border-radius:4px; border:1px solid #CBD5E1; font-weight:600;">. She thought they would use <em>like</em> to quote far (6) <input type="text" id="r3-q6" style="width:110px; padding:4px 8px; border-radius:4px; border:1px solid #CBD5E1; font-weight:600;"> frequently than the Canadians since they had only limited contact with Americans. When she analysed the recordings, she found, (7) <input type="text" id="r3-q7" style="width:110px; padding:4px 8px; border-radius:4px; border:1px solid #CBD5E1; font-weight:600;"> her astonishment, that the British teens were using <em>like</em> to quote even more than their Canadian counterparts. Her results showed that for the first time a language change was spreading (8) <input type="text" id="r3-q8" style="width:110px; padding:4px 8px; border-radius:4px; border:1px solid #CBD5E1; font-weight:600;"> means of movies and TV rather than interaction.</p>
+            </div>
+            <div id="r3-feedback-container"></div>
+
+            <div class="btn-group">
+                <button class="btn btn-primary" onclick="checkReading3()">Check Answers</button>
+                <button class="btn btn-secondary" onclick="resetReading3()">Try Again</button>
+                <div id="r3-score" class="score-display"></div>
+            </div>
+
+            <!-- POST-ACTIVITY BOX -->
+            <div class="post-activity-box">
+                <div class="post-activity-top-line" style="flex-direction: column; align-items: flex-start;">
+                    <span class="post-badge">PAIRWORK / DISCUSSION ROOM</span>
+                    <h3 style="margin-top: 16px;">Topic Discussion</h3>
+                </div>
+                
+                <ul class="post-questions-list">
+                    <li>Have you ever picked up new words, expressions, or slang from watching English TV series, movies, or social media videos? Which ones do you use most often?</li>
+                    <li>Do you think older generations tend to complain too much about how young people speak? Is language naturally evolving, or are we losing formal communication skills?</li>
+                </ul>
+                <div class="vocab-row">
+                    <span class="vocab-label-badge">Useful C1 Vocab:</span>
+                    <span class="vocab-chip">hypothesis</span>
+                    <span class="vocab-chip">sporadic</span>
+                    <span class="vocab-chip">counterpart</span>
+                    <span class="vocab-chip">astonishment</span>
+                    <span class="vocab-chip">adopt</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- RESULTS PANEL -->
+        <div id="reading-results" class="task-pane">
+            <div class="results-panel-card">
+                <h3>📊 Results Panel</h3>
+                <p style="color:#64748B; margin-bottom:20px;">Detailed breakdown of your performance across the three reading tasks.</p>
+
+                <div class="scores-grid">
+                    <div class="score-tile">
+                        <div class="score-tile-name">Reading Task 1 (Multiple Choice)</div>
+                        <div class="score-tile-val" id="res-r1-val">-- / 10</div>
+                        <span class="status-pill pending" id="res-r1-pill">Pending</span>
+                    </div>
+                    <div class="score-tile">
+                        <div class="score-tile-name">Reading Task 2 (Gapped Text)</div>
+                        <div class="score-tile-val" id="res-r2-val">-- / 10</div>
+                        <span class="status-pill pending" id="res-r2-pill">Pending</span>
+                    </div>
+                    <div class="score-tile">
+                        <div class="score-tile-name">Reading Task 3 (Open Cloze)</div>
+                        <div class="score-tile-val" id="res-r3-val">-- / 10</div>
+                        <span class="status-pill pending" id="res-r3-pill">Pending</span>
+                    </div>
+                </div>
+
+                <div class="final-summary-box">
+                    <div>
+                        <div style="font-size:0.9rem; color:#0369A1; font-weight:700;">READING SECTION AVERAGE</div>
+                        <div style="font-size:1.8rem; font-weight:800; color:#0F172A;" id="res-average-val">0.0 / 10</div>
+                    </div>
+                    <div>
+                        <span class="final-status-badge provisional" id="res-status-badge">PROVISIONAL</span>
+                    </div>
+                </div>
+                <div class="student-receipt-box" id="student-receipt-panel">
+                    <h4>📝 Student Submission Receipt</h4>
+                    <div class="student-fields-grid">
+                        <div class="student-field-group">
+                            <label for="student-name-input">Student Full Name</label>
+                            <input type="text" id="student-name-input" placeholder="e.g. Ana García López" oninput="updateGlobalScore()">
+                        </div>
+                        <div class="student-field-group">
+                            <label for="student-group-input">Group / Class (Optional)</label>
+                            <input type="text" id="student-group-input" placeholder="e.g. C1.2A - Evening" oninput="updateGlobalScore()">
+                        </div>
+                    </div>
+
+                    <div class="receipt-summary-grid">
+                        <div class="receipt-item">
+                            <span>Student</span>
+                            <strong id="rec-student-name">Not specified</strong>
+                        </div>
+                        <div class="receipt-item">
+                            <span>Group</span>
+                            <strong id="rec-student-group">—</strong>
+                        </div>
+                        <div class="receipt-item">
+                            <span>Task 1 / Task 2 / Task 3</span>
+                            <strong id="rec-tasks-breakdown">-- / -- / --</strong>
+                        </div>
+                        <div class="receipt-item">
+                            <span>Average &amp; Status</span>
+                            <strong id="rec-avg-status">0.0 / 10 (PROVISIONAL)</strong>
+                        </div>
+                        <div class="receipt-item">
+                            <span>Date &amp; Time</span>
+                            <strong id="rec-timestamp">—</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    window.taskScores = { r1: null, r2: null, r3: null };
+
+    function exportWorkshopPDF() {
+        updateGlobalScore();
+
+        const dateEl = document.getElementById('pdf-export-date');
+        if (dateEl) {
+            const now = new Date();
+            dateEl.textContent = 'Exported: ' + now.toLocaleDateString('en-GB', {
+                day: '2-digit',
+                month: 'short',
+                year: 'numeric'
+            });
+        }
+
+        // Sync live text input values into value attributes so print snapshots preserve text cleanly
+        document.querySelectorAll('input[type="text"]').forEach(inp => {
+            inp.setAttribute('value', inp.value);
+        });
+
+        window.print();
+    }
+
+    function switchTab(tabId) {
+        document.querySelectorAll('.task-pane').forEach(el => el.classList.remove('active'));
+        document.querySelectorAll('.nav-tab').forEach(el => el.classList.remove('active'));
+        
+        document.getElementById(tabId).classList.add('active');
+        event.target.classList.add('active');
+    }
+
+    function updateGlobalScore() {
+        const scores = [window.taskScores.r1, window.taskScores.r2, window.taskScores.r3];
+        const completed = scores.filter(s => s !== null);
+
+        let average = 0;
+        let isComplete = (completed.length === 3);
+
+        if (completed.length > 0) {
+            const sum = completed.reduce((a, b) => a + b, 0);
+            average = (sum / completed.length).toFixed(1);
+        }
+
+        // Header Update
+        const headerText = document.getElementById('header-average-text');
+        const headerBar = document.getElementById('header-progress-bar');
+
+        if (headerText) {
+            headerText.textContent = `${average} / 10 ${isComplete ? '' : '(Provisional)'}`;
+        }
+        if (headerBar) {
+            headerBar.style.width = `${(average / 10) * 100}%`;
+        }
+
+        // Results Panel Update
+        for (let i = 1; i <= 3; i++) {
+            const valEl = document.getElementById(`res-r${i}-val`);
+            const pillEl = document.getElementById(`res-r${i}-pill`);
+            const s = window.taskScores[`r${i}`];
+
+            if (s !== null) {
+                valEl.textContent = `${s.toFixed(1)} / 10`;
+                pillEl.textContent = 'Completed';
+                pillEl.className = 'status-pill completed';
+            } else {
+                valEl.textContent = '-- / 10';
+                pillEl.textContent = 'Pending';
+                pillEl.className = 'status-pill pending';
+            }
+        }
+
+        const resAvgEl = document.getElementById('res-average-val');
+        const resBadgeEl = document.getElementById('res-status-badge');
+
+        if (resAvgEl) resAvgEl.textContent = `${average} / 10`;
+
+        let statusLabel = 'PROVISIONAL';
+        if (resBadgeEl) {
+            if (!isComplete) {
+                statusLabel = 'PROVISIONAL';
+                resBadgeEl.textContent = 'PROVISIONAL';
+                resBadgeEl.className = 'final-status-badge provisional';
+            } else if (parseFloat(average) >= 6.5) {
+                statusLabel = 'PASSED (>= 6.5)';
+                resBadgeEl.textContent = 'PASSED (≥ 6.5)';
+                resBadgeEl.className = 'final-status-badge passed';
+            } else {
+                statusLabel = 'NOT PASSED (< 6.5)';
+                resBadgeEl.textContent = 'NOT PASSED (< 6.5)';
+                resBadgeEl.className = 'final-status-badge not-passed';
+            }
+        }
+
+        // Update Student Submission Receipt
+        const nameInput = document.getElementById('student-name-input');
+        const groupInput = document.getElementById('student-group-input');
+        const studentName = nameInput ? nameInput.value.trim() : '';
+        const studentGroup = groupInput ? groupInput.value.trim() : '';
+
+        const fmtScore = s => (s !== null ? s.toFixed(1) : '--');
+        const breakdownStr = `${fmtScore(window.taskScores.r1)} / ${fmtScore(window.taskScores.r2)} / ${fmtScore(window.taskScores.r3)}`;
+
+        const recNameEl = document.getElementById('rec-student-name');
+        const recGroupEl = document.getElementById('rec-student-group');
+        const recTasksEl = document.getElementById('rec-tasks-breakdown');
+        const recAvgStatusEl = document.getElementById('rec-avg-status');
+        const recTimeEl = document.getElementById('rec-timestamp');
+
+        if (recNameEl) recNameEl.textContent = studentName || 'Not specified';
+        if (recGroupEl) recGroupEl.textContent = studentGroup || '—';
+        if (recTasksEl) recTasksEl.textContent = breakdownStr;
+        if (recAvgStatusEl) recAvgStatusEl.textContent = `${average} / 10 (${statusLabel})`;
+
+        if (completed.length > 0 || studentName) {
+            const now = new Date();
+            if (recTimeEl) {
+                recTimeEl.textContent = now.toLocaleString('en-GB', {
+                    day: '2-digit',
+                    month: 'short',
+                    year: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                });
+            }
+        } else {
+            if (recTimeEl) recTimeEl.textContent = '—';
+        }
+    }
+
+    function checkReading1() {
+        const key = { 'r1-q1': 'D', 'r1-q2': 'A', 'r1-q3': 'C', 'r1-q4': 'C', 'r1-q5': 'B', 'r1-q6': 'A' };
+        let count = 0;
+        const total = 6;
+
+        for (let q in key) {
+            const card = document.getElementById(q + '-card');
+            const fb = document.getElementById(q + '-fb');
+            const sel = document.querySelector(`input[name="${q}"]:checked`);
+
+            card.classList.remove('correct-card', 'incorrect-card');
+
+            if (sel && sel.value === key[q]) {
+                count++;
+                card.classList.add('correct-card');
+                fb.className = 'feedback-msg correct';
+                fb.innerHTML = '✓ Correct! (Key: ' + key[q] + ')';
+            } else {
+                card.classList.add('incorrect-card');
+                fb.className = 'feedback-msg incorrect';
+                fb.innerHTML = '✗ Incorrect. Correct answer: ' + key[q];
+            }
+        }
+
+        const score10 = (count / total) * 10;
+        document.getElementById('r1-score').innerHTML = `Task Score: ${count}/${total} (${score10.toFixed(1)} / 10)`;
+        window.taskScores.r1 = score10;
+        updateGlobalScore();
+    }
+
+    function resetReading1() {
+        document.querySelectorAll('input[name^="r1-q"]').forEach(el => el.checked = false);
+        for (let i = 1; i <= 6; i++) {
+            const card = document.getElementById(`r1-q${i}-card`);
+            const fb = document.getElementById(`r1-q${i}-fb`);
+            if (card) card.classList.remove('correct-card', 'incorrect-card');
+            if (fb) { fb.className = ''; fb.innerHTML = ''; }
+        }
+        document.getElementById('r1-score').innerHTML = '';
+        window.taskScores.r1 = null;
+        updateGlobalScore();
+    }
+
+    function checkReading2() {
+        const key = { 'r2-q1': 'H', 'r2-q2': 'D', 'r2-q3': 'A', 'r2-q4': 'B', 'r2-q5': 'C', 'r2-q6': 'G', 'r2-q7': 'F' };
+        let count = 0;
+        const total = 7;
+
+        for (let q in key) {
+            const card = document.getElementById(q + '-card');
+            const fb = document.getElementById(q + '-fb');
+            const val = document.getElementById(q + '-select').value;
+
+            card.classList.remove('correct-card', 'incorrect-card');
+
+            if (val === key[q]) {
+                count++;
+                card.classList.add('correct-card');
+                fb.className = 'feedback-msg correct';
+                fb.innerHTML = '✓ Correct! Gap solved: Paragraph ' + key[q];
+            } else {
+                card.classList.add('incorrect-card');
+                fb.className = 'feedback-msg incorrect';
+                fb.innerHTML = '✗ Incorrect. Correct paragraph: ' + key[q];
+            }
+        }
+
+        const score10 = (count / total) * 10;
+        document.getElementById('r2-score').innerHTML = `Task Score: ${count}/${total} (${score10.toFixed(1)} / 10)`;
+        window.taskScores.r2 = score10;
+        updateGlobalScore();
+    }
+
+    function resetReading2() {
+        for (let i = 1; i <= 7; i++) {
+            const sel = document.getElementById(`r2-q${i}-select`);
+            const card = document.getElementById(`r2-q${i}-card`);
+            const fb = document.getElementById(`r2-q${i}-fb`);
+            if (sel) sel.value = '';
+            if (card) card.classList.remove('correct-card', 'incorrect-card');
+            if (fb) { fb.className = ''; fb.innerHTML = ''; }
+        }
+        document.getElementById('r2-score').innerHTML = '';
+        window.taskScores.r2 = null;
+        updateGlobalScore();
+    }
+
+    function checkReading3() {
+        const key = {
+            'r3-q1': ['own'],
+            'r3-q2': ['was'],
+            'r3-q3': ['up'],
+            'r3-q4': ['along', 'together'],
+            'r3-q5': ['well'],
+            'r3-q6': ['less'],
+            'r3-q7': ['to'],
+            'r3-q8': ['by']
+        };
+
+        let count = 0;
+        const total = 8;
+        let fbHtml = '<div style="background:#F1F5F9; border:1px solid #CBD5E1; padding:14px; border-radius:8px; margin-top:12px;"><strong>Item Breakdown:</strong><ul style="margin:6px 0 0 20px; padding:0;">';
+
+        for (let i = 1; i <= total; i++) {
+            const inputEl = document.getElementById('r3-q' + i);
+            const val = inputEl.value.trim().toLowerCase();
+            const valid = key['r3-q' + i];
+
+            if (valid.includes(val)) {
+                count++;
+                inputEl.style.borderColor = '#16A34A';
+                inputEl.style.backgroundColor = '#F0FDF4';
+                fbHtml += `<li style="color:#15803D;">Gap ${i}: ✓ Correct ("${val}")</li>`;
+            } else {
+                inputEl.style.borderColor = '#DC2626';
+                inputEl.style.backgroundColor = '#FEF2F2';
+                fbHtml += `<li style="color:#B91C1C;">Gap ${i}: ✗ Incorrect (Your answer: "${val || 'empty'}" | Correct: <strong>${valid.join(' / ')}</strong>)</li>`;
+            }
+        }
+
+        fbHtml += '</ul></div>';
+        document.getElementById('r3-feedback-container').innerHTML = fbHtml;
+
+        const score10 = (count / total) * 10;
+        document.getElementById('r3-score').innerHTML = `Task Score: ${count}/${total} (${score10.toFixed(1)} / 10)`;
+        window.taskScores.r3 = score10;
+        updateGlobalScore();
+    }
+
+    function resetReading3() {
+        for (let i = 1; i <= 8; i++) {
+            const inputEl = document.getElementById('r3-q' + i);
+            if (inputEl) {
+                inputEl.value = '';
+                inputEl.style.borderColor = '#CBD5E1';
+                inputEl.style.backgroundColor = '#FFFFFF';
+            }
+        }
+        document.getElementById('r3-feedback-container').innerHTML = '';
+        document.getElementById('r3-score').innerHTML = '';
+        window.taskScores.r3 = null;
+        updateGlobalScore();
+    }
+</script>
+
+</body>
+</html>

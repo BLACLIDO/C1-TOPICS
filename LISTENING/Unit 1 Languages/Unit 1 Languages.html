@@ -1,0 +1,1661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Listening Workshop - Level C1 Advanced</title>
+    <style>
+        /* Design tokens & color palette */
+        :root {
+            --primary-navy: #0F172A;
+            --accent-blue: #2563EB;
+            --bg-light: #F8FAFC;
+            --card-border: #E2E8F0;
+            --text-dark: #1E293B;
+            --text-muted: #64748B;
+            --success-green: #16A34A;
+            --error-red: #DC2626;
+            --yellow-bg: #FEFCE8;
+            --yellow-border: #FDE047;
+            --brown-dark: #78350F;
+            --brown-muted: #854D0E;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            margin: 0;
+            padding: 24px 16px;
+            line-height: 1.5;
+        }
+
+        .workshop-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: #FFFFFF;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+            border: 1px solid var(--card-border);
+            overflow: hidden;
+        }
+
+        /* Dark Header Banner */
+        .header-banner {
+            background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+            color: #FFFFFF;
+            padding: 28px 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .header-title-area h1 {
+            margin: 6px 0 4px 0;
+            font-size: 1.75rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .header-title-area p {
+            margin: 0;
+            color: #94A3B8;
+            font-size: 0.92rem;
+        }
+
+        .level-badge {
+            background: #2563EB;
+            color: #FFFFFF;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 20px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: inline-block;
+        }
+
+        .header-actions-area {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .btn-pdf-download {
+            background: linear-gradient(135deg, #3B82F6 0%, #2563EB 100%);
+            color: #FFFFFF;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            padding: 12px 18px;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+            transition: all 0.2s ease;
+        }
+
+        .btn-pdf-download:hover {
+            background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 16px rgba(37, 99, 235, 0.45);
+        }
+
+        .btn-pdf-download svg {
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
+        }
+
+        /* Header Score & Progress Card */
+        .score-banner-card {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 12px;
+            padding: 14px 20px;
+            min-width: 260px;
+        }
+
+        .score-banner-title {
+            font-size: 0.85rem;
+            color: #CBD5E1;
+            font-weight: 600;
+            margin-bottom: 6px;
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .progress-bar-bg {
+            background: rgba(255, 255, 255, 0.2);
+            height: 8px;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            background: linear-gradient(90deg, #38BDF8 0%, #4ADE80 100%);
+            height: 100%;
+            width: 0%;
+            transition: width 0.4s ease;
+        }
+
+        /* Navigation Tabs */
+        .nav-tabs {
+            display: flex;
+            background: #F1F5F9;
+            padding: 8px 16px 0 16px;
+            border-bottom: 1px solid var(--card-border);
+            gap: 8px;
+            overflow-x: auto;
+        }
+
+        .nav-tab {
+            background: transparent;
+            border: none;
+            padding: 12px 20px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            cursor: pointer;
+            border-radius: 8px 8px 0 0;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .nav-tab.active {
+            background: #FFFFFF;
+            color: var(--accent-blue);
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.03);
+            border-top: 3px solid var(--accent-blue);
+        }
+
+        /* Main Content Area */
+        .content-area {
+            padding: 32px;
+        }
+
+        @media (max-width: 640px) {
+            .content-area {
+                padding: 20px 16px;
+            }
+            .header-banner {
+                padding: 22px 20px;
+            }
+        }
+
+        .task-pane {
+            display: none;
+        }
+
+        .task-pane.active {
+            display: block;
+        }
+
+        .task-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #F1F5F9;
+            padding-bottom: 12px;
+        }
+
+        .task-header h2 {
+            margin: 0;
+            font-size: 1.4rem;
+            color: var(--text-dark);
+        }
+
+        .task-sub {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .instruction-box {
+            background: #EFF6FF;
+            border: 1px solid #BFDBFE;
+            border-left: 4px solid var(--accent-blue);
+            padding: 14px 18px;
+            border-radius: 8px;
+            color: #1E40AF;
+            font-size: 0.95rem;
+            margin-bottom: 24px;
+        }
+
+        /* Two-Column Grid for Task 2 */
+        .reading-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 28px;
+            margin-bottom: 28px;
+        }
+
+        @media (max-width: 868px) {
+            .reading-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .reading-text-pane {
+            background: #F8FAFC;
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            padding: 24px;
+            max-height: 650px;
+            overflow-y: auto;
+        }
+
+        .questions-pane {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        /* Question & Matching Cards */
+        .question-card {
+            background: #FFFFFF;
+            border: 1px solid var(--card-border);
+            border-radius: 10px;
+            padding: 18px 20px;
+            transition: all 0.2s ease;
+        }
+
+        .question-card.correct-card {
+            border-color: var(--success-green);
+            background: #F0FDF4;
+        }
+
+        .question-card.incorrect-card {
+            border-color: var(--error-red);
+            background: #FEF2F2;
+        }
+
+        .question-card p {
+            margin-top: 0;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .option-label {
+            display: block;
+            margin-bottom: 8px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            padding: 6px 10px;
+            border-radius: 6px;
+            transition: background 0.15s ease;
+        }
+
+        .option-label:hover {
+            background: #F1F5F9;
+        }
+
+        .option-label input {
+            margin-right: 8px;
+        }
+
+        .feedback-msg {
+            margin-top: 10px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            padding: 6px 10px;
+            border-radius: 6px;
+        }
+
+        .feedback-msg.correct {
+            color: #15803D;
+            background: #DCFCE7;
+        }
+
+        .feedback-msg.incorrect {
+            color: #B91C1C;
+            background: #FEE2E2;
+        }
+
+        /* Action Buttons */
+        .btn-group {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 24px;
+            margin-bottom: 24px;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-primary {
+            background: var(--accent-blue);
+            color: #FFFFFF;
+        }
+
+        .btn-primary:hover {
+            background: #1D4ED8;
+        }
+
+        .btn-secondary {
+            background: #64748B;
+            color: #FFFFFF;
+        }
+
+        .btn-secondary:hover {
+            background: #475569;
+        }
+
+        .score-display {
+            font-weight: 700;
+            font-size: 1.05rem;
+            color: var(--text-dark);
+            margin-left: 8px;
+        }
+
+        /* Audio Player Styling */
+        .audio-player-container {
+            background: #F1F5F9;
+            border: 1px solid #CBD5E1;
+            padding: 16px 20px;
+            border-radius: 10px;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .audio-player-container audio {
+            flex: 1 1 240px;
+            width: 100%;
+        }
+
+        /* Task 3 Inline Completion Inputs */
+        .completion-line {
+            margin: 0 0 10px 0;
+            font-weight: 500;
+        }
+
+        .completion-input {
+            width: 190px;
+            max-width: 100%;
+            padding: 4px 8px;
+            border-radius: 4px;
+            border: 1px solid #CBD5E1;
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--text-dark);
+            background: #FFFFFF;
+            transition: border-color 0.2s ease, background-color 0.2s ease;
+        }
+
+        /* Post-Listening Activity Box */
+        .post-activity-box {
+            width: 100%;
+            background-color: var(--yellow-bg);
+            border: 2px solid var(--yellow-border);
+            border-radius: 12px;
+            padding: 22px 26px;
+            box-sizing: border-box;
+            margin-top: 28px;
+        }
+
+        .post-activity-top-line {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .post-badge {
+            background-color: var(--brown-muted);
+            color: #FFFFFF;
+            font-size: 0.72rem;
+            font-weight: 800;
+            padding: 4px 10px;
+            border-radius: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .post-activity-box h3 {
+            margin: 0;
+            color: var(--brown-dark);
+            font-size: 1.15rem;
+            font-weight: 700;
+        }
+
+        .post-topic {
+            margin: 0 0 10px 0;
+            color: var(--brown-dark);
+            font-size: 1rem;
+            font-weight: 700;
+        }
+
+        .post-intro {
+            margin: 0 0 12px 0;
+            color: var(--brown-muted);
+            font-size: 0.95rem;
+            font-style: italic;
+        }
+
+        .post-questions-list {
+            margin: 0 0 18px 20px;
+            padding: 0;
+            color: var(--brown-dark);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .post-questions-list li {
+            margin-bottom: 8px;
+        }
+
+        .vocab-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 16px;
+            padding-top: 14px;
+            border-top: 1px dashed #FDE047;
+        }
+
+        .vocab-label-badge {
+            background-color: #FEF08A;
+            color: var(--brown-dark);
+            font-size: 0.8rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+
+        .vocab-chip {
+            background-color: #FFFFFF;
+            color: var(--brown-dark);
+            border: 1px solid #FDE047;
+            font-size: 0.83rem;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 6px;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+        }
+
+        /* Results Panel */
+        .results-panel-card {
+            background: #FFFFFF;
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            padding: 24px;
+            margin-top: 10px;
+        }
+
+        .results-panel-card h3 {
+            margin-top: 0;
+            color: var(--primary-navy);
+            font-size: 1.3rem;
+        }
+
+        .scores-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 18px;
+            margin-bottom: 24px;
+        }
+
+        .score-tile {
+            background: #F8FAFC;
+            border: 1px solid var(--card-border);
+            padding: 18px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .score-tile-name {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .score-tile-val {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--text-dark);
+        }
+
+        .status-pill {
+            display: inline-block;
+            margin-top: 8px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 10px;
+        }
+
+        .status-pill.pending {
+            background: #E2E8F0;
+            color: #475569;
+        }
+
+        .status-pill.completed {
+            background: #DCFCE7;
+            color: #15803D;
+        }
+
+        .final-summary-box {
+            background: #F0F9FF;
+            border: 1px solid #BAE6FD;
+            padding: 20px 24px;
+            border-radius: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .final-status-badge {
+            font-size: 1rem;
+            font-weight: 800;
+            padding: 8px 18px;
+            border-radius: 20px;
+        }
+
+        .final-status-badge.passed {
+            background: #16A34A;
+            color: #FFFFFF;
+        }
+
+        .final-status-badge.not-passed {
+            background: #DC2626;
+            color: #FFFFFF;
+        }
+
+        .final-status-badge.provisional {
+            background: #F59E0B;
+            color: #FFFFFF;
+        }
+
+        /* Student Submission Receipt Card */
+        .student-receipt-box {
+            margin-top: 24px;
+            background: #F8FAFC;
+            border: 1.5px solid #CBD5E1;
+            border-radius: 12px;
+            padding: 20px 24px;
+        }
+
+        .student-receipt-box h4 {
+            margin: 0 0 14px 0;
+            color: var(--primary-navy);
+            font-size: 1.05rem;
+            font-weight: 800;
+        }
+
+        .student-fields-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 14px;
+            margin-bottom: 16px;
+        }
+
+        .student-field-group label {
+            display: block;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 6px;
+        }
+
+        .student-field-group input {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 9px 12px;
+            border: 1px solid #CBD5E1;
+            border-radius: 8px;
+            font-size: 0.92rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            background: #FFFFFF;
+        }
+
+        .receipt-summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 10px 18px;
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            border-radius: 10px;
+            padding: 14px 16px;
+            font-size: 0.88rem;
+        }
+
+        .receipt-item span {
+            color: var(--text-muted);
+            display: block;
+            font-size: 0.76rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .receipt-item strong {
+            color: var(--primary-navy);
+            font-size: 0.95rem;
+        }
+
+        .print-only-meta {
+            display: none;
+        }
+
+        /* ==========================================================================
+           DEDICATED PRINT / PDF EXPORT STYLESHEET
+           ========================================================================== */
+        @media print {
+            @page {
+                size: A4 portrait;
+                margin: 14mm 14mm 16mm 14mm;
+            }
+
+            * {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+
+            body {
+                background: #FFFFFF !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                font-size: 10.2pt;
+                color: #1E293B;
+            }
+
+            .workshop-container {
+                max-width: 100% !important;
+                box-shadow: none !important;
+                border: none !important;
+                border-radius: 0 !important;
+                overflow: visible !important;
+            }
+
+            .header-banner {
+                border-radius: 12px !important;
+                padding: 20px 24px !important;
+                margin-bottom: 18px !important;
+                page-break-inside: avoid !important;
+                break-inside: avoid !important;
+            }
+
+            .header-actions-area,
+            .btn-pdf-download,
+            .nav-tabs,
+            .btn-group {
+                display: none !important;
+            }
+
+            .print-only-meta {
+                display: flex !important;
+                justify-content: space-between;
+                align-items: center;
+                background: #F1F5F9;
+                border: 1px solid #CBD5E1;
+                border-radius: 8px;
+                padding: 8px 14px;
+                margin-bottom: 18px;
+                font-size: 8.5pt;
+                color: #475569;
+                font-weight: 600;
+                page-break-inside: avoid !important;
+                break-inside: avoid !important;
+            }
+
+            .content-area {
+                padding: 0 !important;
+            }
+
+            .task-pane {
+                display: block !important;
+                margin-bottom: 24px !important;
+            }
+
+            #listening-task2,
+            #listening-task3,
+            #listening-results {
+                page-break-before: always !important;
+                break-before: page !important;
+            }
+
+            p, li, .question-card {
+                orphans: 3;
+                widows: 3;
+            }
+
+            .task-header,
+            .post-activity-top-line {
+                display: block !important;
+            }
+
+            h1, h2, h3, h4,
+            .task-header,
+            .post-activity-top-line,
+            .vocab-label-badge,
+            .vocab-row {
+                page-break-after: avoid !important;
+                break-after: avoid !important;
+                page-break-inside: avoid !important;
+                break-inside: avoid !important;
+            }
+
+            .task-header + .instruction-box,
+            .post-activity-top-line + .post-questions-list {
+                page-break-before: avoid !important;
+                break-before: avoid !important;
+                page-break-after: avoid !important;
+                break-after: avoid !important;
+            }
+
+            .task-header {
+                margin-bottom: 12px !important;
+                padding-bottom: 8px !important;
+                border-bottom: 2px solid #2563EB !important;
+            }
+
+            .task-header h2 {
+                font-size: 13.5pt !important;
+                color: #0F172A !important;
+            }
+
+            .instruction-box {
+                padding: 10px 14px !important;
+                margin-bottom: 14px !important;
+                font-size: 9.5pt !important;
+                page-break-inside: avoid !important;
+                break-inside: avoid !important;
+                page-break-after: avoid !important;
+                break-after: avoid !important;
+            }
+
+            .audio-player-container {
+                padding: 10px 14px !important;
+                margin-bottom: 14px !important;
+                page-break-inside: avoid !important;
+                break-inside: avoid !important;
+            }
+
+            .reading-grid {
+                display: block !important;
+                margin-bottom: 14px !important;
+            }
+
+            .reading-text-pane,
+            .questions-pane {
+                max-height: none !important;
+                overflow: visible !important;
+                margin-bottom: 16px !important;
+            }
+
+            .reading-text-pane {
+                padding: 16px 20px !important;
+                background: #F8FAFC !important;
+                border: 1px solid #CBD5E1 !important;
+                border-radius: 10px !important;
+            }
+
+            .question-card,
+            .post-activity-box,
+            .results-panel-card,
+            .score-tile,
+            .final-summary-box,
+            .student-receipt-box,
+            .receipt-summary-grid {
+                page-break-inside: avoid !important;
+                break-inside: avoid !important;
+            }
+
+            .question-card {
+                padding: 11px 13px !important;
+                border: 1px solid #CBD5E1 !important;
+            }
+
+            .question-card p {
+                font-size: 9.5pt !important;
+                margin-bottom: 6px !important;
+            }
+
+            .option-label {
+                font-size: 9pt !important;
+                padding: 2px 4px !important;
+                margin-bottom: 3px !important;
+            }
+
+            #listening-task3 .question-card {
+                font-size: 9.8pt !important;
+                line-height: 1.85 !important;
+                padding: 16px 18px !important;
+            }
+
+            .completion-input,
+            .student-field-group input {
+                border: none !important;
+                border-bottom: 1.5px solid #2563EB !important;
+                border-radius: 0 !important;
+                padding: 1px 4px !important;
+                background: transparent !important;
+            }
+
+            .post-activity-box {
+                padding: 14px 18px !important;
+                margin-top: 14px !important;
+                border-width: 1.5px !important;
+            }
+
+            .post-activity-box h3 {
+                font-size: 10.5pt !important;
+                margin-top: 6px !important;
+            }
+
+            .post-questions-list {
+                font-size: 9.2pt !important;
+                margin-bottom: 10px !important;
+            }
+
+            .vocab-row {
+                margin-top: 8px !important;
+                padding-top: 8px !important;
+            }
+
+            .scores-grid {
+                grid-template-columns: repeat(3, 1fr) !important;
+                gap: 12px !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="workshop-container">
+    <!-- Header Banner with PDF Export, Live Average & Progress Bar -->
+    <div class="header-banner">
+        <div class="header-title-area">
+            <span class="level-badge">LEVEL C1 ADVANCED • LANGUAGES</span>
+            <h1>Listening Workshop</h1>
+            <div style="margin-top:4px; font-size:0.95rem; font-weight:700; color:#E2E8F0;">Blanca Climent Domínguez</div>
+        </div>
+        <div class="header-actions-area">
+            <button type="button" class="btn-pdf-download" onclick="exportWorkshopPDF()" title="Download complete workshop and results as a styled PDF">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="7 10 12 15 17 10"></polyline>
+                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                <span>Download PDF</span>
+            </button>
+            <div class="score-banner-card">
+                <div class="score-banner-title">
+                    <span>Listening Average:</span>
+                    <strong id="header-average-text">0.0 / 10 (Provisional)</strong>
+                </div>
+                <div class="progress-bar-bg">
+                    <div class="progress-bar-fill" id="header-progress-bar"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Print-only Document Metadata Strip -->
+    <div class="print-only-meta">
+        <span>Complete C1 Advanced Listening Dossier • Tasks 1–3, Discussion Prompts &amp; Performance Report</span>
+        <span id="pdf-export-date"></span>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <div class="nav-tabs" role="tablist">
+        <button type="button" class="nav-tab active" data-tab="listening-task1" onclick="switchTab('listening-task1', this)">Listening Task 1</button>
+        <button type="button" class="nav-tab" data-tab="listening-task2" onclick="switchTab('listening-task2', this)">Listening Task 2</button>
+        <button type="button" class="nav-tab" data-tab="listening-task3" onclick="switchTab('listening-task3', this)">Listening Task 3</button>
+        <button type="button" class="nav-tab" data-tab="listening-results" onclick="switchTab('listening-results', this)">📊 Results Panel</button>
+    </div>
+
+    <div class="content-area">
+        <!-- LISTENING TASK 1 -->
+        <div id="listening-task1" class="task-pane active">
+            <div class="task-header">
+                <h2>Listening Task 1: Multiple Choice Extracts</h2>
+                <span class="task-sub">Audio Extract &amp; Questions (1–6)</span>
+            </div>
+
+            <div class="instruction-box">
+                <strong>TASK 1.</strong> You will hear three different extracts. For questions 1-6, choose the answer (A, B or C) which fits best according to what you hear. There are two questions for each extract.
+            </div>
+
+            <div class="audio-player-container">
+                <strong style="color:#1E293B; white-space:nowrap;">🎧 Listening Task 1 Audio:</strong>
+                <audio controls src="audio/listening1.mp3"></audio>
+            </div>
+
+            <!-- Extract 1 -->
+            <h4 style="color:#1E3A8A; margin-top:20px;">Extract 1</h4>
+            <div class="question-card" id="l1-q1-card">
+                <p>1. You hear part of a discussion between two people who attended a marketing conference. What is the man doing?</p>
+                <label class="option-label"><input type="radio" name="l1-q1" value="A"> A) Giving his opinion of the conference</label>
+                <label class="option-label"><input type="radio" name="l1-q1" value="B"> B) Explaining why he attended the conference</label>
+                <label class="option-label"><input type="radio" name="l1-q1" value="C"> C) Describing his reaction to speakers at the conference</label>
+                <div id="l1-q1-fb"></div>
+            </div>
+            <div class="question-card" id="l1-q2-card" style="margin-top:12px;">
+                <p>2. What do the speakers agree about?</p>
+                <label class="option-label"><input type="radio" name="l1-q2" value="A"> A) It was a waste of time.</label>
+                <label class="option-label"><input type="radio" name="l1-q2" value="B"> B) It was better than expected.</label>
+                <label class="option-label"><input type="radio" name="l1-q2" value="C"> C) It exhibited some interesting new products.</label>
+                <div id="l1-q2-fb"></div>
+            </div>
+
+            <!-- Extract 2 -->
+            <h4 style="color:#1E3A8A; margin-top:24px;">Extract 2</h4>
+            <div class="question-card" id="l1-q3-card">
+                <p>3. You hear part of a radio discussion about the art of conversation. How does the man feel about conversation?</p>
+                <label class="option-label"><input type="radio" name="l1-q3" value="A"> A) Embarrassed about talking to strangers</label>
+                <label class="option-label"><input type="radio" name="l1-q3" value="B"> B) Confused about the use of technology</label>
+                <label class="option-label"><input type="radio" name="l1-q3" value="C"> C) Concerned about people not talking to each other</label>
+                <div id="l1-q3-fb"></div>
+            </div>
+            <div class="question-card" id="l1-q4-card" style="margin-top:12px;">
+                <p>4. What do the speakers agree about?</p>
+                <label class="option-label"><input type="radio" name="l1-q4" value="A"> A) It is important to talk face to face.</label>
+                <label class="option-label"><input type="radio" name="l1-q4" value="B"> B) Twitter can be a useful means of communication.</label>
+                <label class="option-label"><input type="radio" name="l1-q4" value="C"> C) People need to be taught how to conduct conversations.</label>
+                <div id="l1-q4-fb"></div>
+            </div>
+
+            <!-- Extract 3 -->
+            <h4 style="color:#1E3A8A; margin-top:24px;">Extract 3</h4>
+            <div class="question-card" id="l1-q5-card">
+                <p>5. You hear part of a radio discussion between two speech therapists. How does the woman feel about speech therapy?</p>
+                <label class="option-label"><input type="radio" name="l1-q5" value="A"> A) Stressed by what she has to do</label>
+                <label class="option-label"><input type="radio" name="l1-q5" value="B"> B) Worried about the amount of work involved</label>
+                <label class="option-label"><input type="radio" name="l1-q5" value="C"> C) Concerned that people don't understand her job</label>
+                <div id="l1-q5-fb"></div>
+            </div>
+            <div class="question-card" id="l1-q6-card" style="margin-top:12px;">
+                <p>6. What do both speakers think is important in their job?</p>
+                <label class="option-label"><input type="radio" name="l1-q6" value="A"> A) Being able to speak clearly</label>
+                <label class="option-label"><input type="radio" name="l1-q6" value="B"> B) Working as part of a team</label>
+                <label class="option-label"><input type="radio" name="l1-q6" value="C"> C) Having had good training</label>
+                <div id="l1-q6-fb"></div>
+            </div>
+
+            <div class="btn-group">
+                <button type="button" class="btn btn-primary" onclick="checkListening1()">Check Answers</button>
+                <button type="button" class="btn btn-secondary" onclick="resetListening1()">Try Again</button>
+                <div id="l1-score" class="score-display"></div>
+            </div>
+
+            <!-- Post-Listening Activity 1 -->
+            <div class="post-activity-box">
+                <div class="post-activity-top-line">
+                    <span class="post-badge">PAIR WORK / DISCUSSION ROOM</span>
+                    <h3>Topic Discussion</h3>
+                </div>
+                <ul class="post-questions-list">
+                    <li>Is texting or sending voice notes ever better than talking in person or over a phone call? In what situations do you prefer face-to-face interaction?</li>
+                    <li>Have you ever attended a talk, workshop, or conference that completely changed your perspective on a topic? What made the speaker so engaging?</li>
+                </ul>
+                <div class="vocab-row">
+                    <span class="vocab-label-badge">Useful C1 Vocab:</span>
+                    <span class="vocab-chip">intimacy</span>
+                    <span class="vocab-chip">succinctly</span>
+                    <span class="vocab-chip">rely on</span>
+                    <span class="vocab-chip">conduct</span>
+                    <span class="vocab-chip">perspective</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- LISTENING TASK 2 -->
+        <div id="listening-task2" class="task-pane">
+            <div class="task-header">
+                <h2>Listening Task 2: Matching Headings</h2>
+                <span class="task-sub">How to Enjoy Better Conversations</span>
+            </div>
+
+            <div class="instruction-box">
+                <strong>TASK 2.</strong> Listen to the recording and match each extract (1–8) with the correct heading. There are more headings than extracts, so you will not use all of them.
+            </div>
+
+            <div class="audio-player-container">
+                <strong style="color:#1E293B; white-space:nowrap;">🎧 Listening Task 2 Audio:</strong>
+                <audio controls src="audio/listening2.mp3"></audio>
+            </div>
+
+            <div class="reading-grid">
+                <div class="questions-pane" id="l2-questions-container">
+                    <!-- Matching dropdowns 1-8 populated dynamically from HEADINGS_L2 -->
+                </div>
+
+                <div class="reading-text-pane" style="max-height: 560px;">
+                    <h4 style="margin-top:0; color:#1E3A8A;">Headings List Reference</h4>
+                    <ul style="list-style:none; margin:0; padding:0; line-height:1.85; color:#334155; font-size:0.92rem;">
+                        <li><strong>A.</strong> Be all ears</li>
+                        <li><strong>B.</strong> Being accurate can be boring</li>
+                        <li><strong>C.</strong> Be interested in other points of view</li>
+                        <li><strong>D.</strong> Don't be a know-it-all</li>
+                        <li><strong>E.</strong> Don't beat about the bush</li>
+                        <li><strong>F.</strong> Don't be indifferent</li>
+                        <li><strong>G.</strong> Don't equate your own experiences</li>
+                        <li><strong>H.</strong> Don't get distracted</li>
+                        <li><strong>I.</strong> Don't go on and on about the same thing</li>
+                        <li><strong>J.</strong> Don't talk about your personal life</li>
+                        <li><strong>K.</strong> Keep the conversation lively</li>
+                        <li><strong>L.</strong> Use open-ended questions</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="btn-group">
+                <button type="button" class="btn btn-primary" onclick="checkListening2()">Check Answers</button>
+                <button type="button" class="btn btn-secondary" onclick="resetListening2()">Try Again</button>
+                <div id="l2-score" class="score-display"></div>
+            </div>
+
+            <!-- Post-Listening Activity 2 -->
+            <div class="post-activity-box">
+                <div class="post-activity-top-line">
+                    <span class="post-badge">PAIR WORK / DISCUSSION ROOM</span>
+                    <h3>Topic Discussion</h3>
+                </div>
+                <ul class="post-questions-list">
+                    <li>Which of these habits do you find most annoying in a conversation: someone constantly interrupting you, someone checking their phone, or someone who only talks about themselves?</li>
+                    <li>What do you think is the secret to being a great listener? Is it easy for you to give someone your full attention without getting distracted?</li>
+                </ul>
+                <div class="vocab-row">
+                    <span class="vocab-label-badge">Useful C1 Vocab:</span>
+                    <span class="vocab-chip">be all ears</span>
+                    <span class="vocab-chip">beat about the bush</span>
+                    <span class="vocab-chip">know-it-all</span>
+                    <span class="vocab-chip">open-ended</span>
+                    <span class="vocab-chip">indifferent</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- LISTENING TASK 3 -->
+        <div id="listening-task3" class="task-pane">
+            <div class="task-header">
+                <h2>Listening Task 3: Sentence Completion</h2>
+                <span class="task-sub">Is English a Killer Language?</span>
+            </div>
+
+            <div class="instruction-box">
+                <strong>TASK 3.</strong> Listen to the recording and complete the missing information in each numbered space. Use NO MORE THAN THREE WORDS for each space.
+            </div>
+
+            <div class="audio-player-container">
+                <strong style="color:#1E293B; white-space:nowrap;">🎧 Listening Task 3 Audio:</strong>
+                <audio controls src="audio/listening3.mp3"></audio>
+            </div>
+
+            <div class="question-card" style="line-height:2.2; font-size:1rem;">
+                <h3 style="margin-top:0; color:#1E3A8A;">IS ENGLISH A KILLER LANGUAGE?</h3>
+                <p class="completion-line">1. The fact that English is so widely spread means that it is (1) <input type="text" id="l3-q1" class="completion-input" autocomplete="off"> .</p>
+                <p class="completion-line">2. Streamlining communication makes negotiating less difficult for (2) <input type="text" id="l3-q2" class="completion-input" autocomplete="off"> .</p>
+                <p class="completion-line">3. When considering the global use of English, the speaker wonders about a possible (3) <input type="text" id="l3-q3" class="completion-input" autocomplete="off"> .</p>
+                <p class="completion-line">4. The most pessimistic linguists feel that up to (4) <input type="text" id="l3-q4" class="completion-input" autocomplete="off"> of languages will be lost within the century.</p>
+                <p class="completion-line">5. History has shown us how languages were affected after the (5) <input type="text" id="l3-q5" class="completion-input" autocomplete="off"> of different territories.</p>
+                <p class="completion-line">6. On the other hand, there are many examples of language preservation and (6) <input type="text" id="l3-q6" class="completion-input" autocomplete="off"> .</p>
+                <p class="completion-line">7. While some see English as a social balancer, others feel that (7) <input type="text" id="l3-q7" class="completion-input" autocomplete="off"> are widened as a result.</p>
+                <p class="completion-line">8. Unfairness exists when (8) <input type="text" id="l3-q8" class="completion-input" autocomplete="off"> or overseas studies are unaffordable for some.</p>
+                <p class="completion-line">9. The widening economic divide also impacts the (9) <input type="text" id="l3-q9" class="completion-input" autocomplete="off"> of language teaching.</p>
+                <p class="completion-line">10. It's essential that the (10) <input type="text" id="l3-q10" class="completion-input" autocomplete="off"> that English plays throughout the world be understood.</p>
+            </div>
+            <div id="l3-feedback-container"></div>
+
+            <div class="btn-group">
+                <button type="button" class="btn btn-primary" onclick="checkListening3()">Check Answers</button>
+                <button type="button" class="btn btn-secondary" onclick="resetListening3()">Try Again</button>
+                <div id="l3-score" class="score-display"></div>
+            </div>
+
+            <!-- Post-Listening Activity 3 -->
+            <div class="post-activity-box">
+                <div class="post-activity-top-line">
+                    <span class="post-badge">PAIR WORK / DISCUSSION ROOM</span>
+                    <h3>Topic Discussion</h3>
+                </div>
+                <ul class="post-questions-list">
+                    <li>How has learning English changed your personal life, travel experiences, or career opportunities? What has been the most rewarding part of reaching level C1?</li>
+                    <li>Do you think it's important to protect local languages and dialects in a globalized world, or is it more practical for everyone to speak a common language like English?</li>
+                </ul>
+                <div class="vocab-row">
+                    <span class="vocab-label-badge">Useful C1 Vocab:</span>
+                    <span class="vocab-chip">double-edged sword</span>
+                    <span class="vocab-chip">inequality</span>
+                    <span class="vocab-chip">take for granted</span>
+                    <span class="vocab-chip">revitalise</span>
+                    <span class="vocab-chip">indispensable</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- RESULTS PANEL -->
+        <div id="listening-results" class="task-pane">
+            <div class="results-panel-card">
+                <h3>📊 Results Panel</h3>
+                <p style="color:#64748B; margin-bottom:20px;">Detailed breakdown of your performance across the three listening tasks.</p>
+
+                <div class="scores-grid">
+                    <div class="score-tile">
+                        <div class="score-tile-name">Listening Task 1 (Extracts)</div>
+                        <div class="score-tile-val" id="res-l1-val">-- / 10</div>
+                        <span class="status-pill pending" id="res-l1-pill">Pending</span>
+                    </div>
+                    <div class="score-tile">
+                        <div class="score-tile-name">Listening Task 2 (Matching Headings)</div>
+                        <div class="score-tile-val" id="res-l2-val">-- / 10</div>
+                        <span class="status-pill pending" id="res-l2-pill">Pending</span>
+                    </div>
+                    <div class="score-tile">
+                        <div class="score-tile-name">Listening Task 3 (Sentence Completion)</div>
+                        <div class="score-tile-val" id="res-l3-val">-- / 10</div>
+                        <span class="status-pill pending" id="res-l3-pill">Pending</span>
+                    </div>
+                </div>
+
+                <div class="final-summary-box">
+                    <div>
+                        <div style="font-size:0.9rem; color:#0369A1; font-weight:700;">LISTENING SECTION AVERAGE</div>
+                        <div style="font-size:1.8rem; font-weight:800; color:#0F172A;" id="res-average-val">0.0 / 10</div>
+                    </div>
+                    <div>
+                        <span class="final-status-badge provisional" id="res-status-badge">PROVISIONAL</span>
+                    </div>
+                </div>
+
+                <div class="student-receipt-box" id="student-receipt-panel">
+                    <h4>📝 Student Submission Receipt</h4>
+                    <div class="student-fields-grid">
+                        <div class="student-field-group">
+                            <label for="student-name-input">Student Full Name</label>
+                            <input type="text" id="student-name-input" placeholder="e.g. Ana García López" oninput="updateGlobalScore()">
+                        </div>
+                        <div class="student-field-group">
+                            <label for="student-group-input">Group / Class (Optional)</label>
+                            <input type="text" id="student-group-input" placeholder="e.g. C1.2A - Evening" oninput="updateGlobalScore()">
+                        </div>
+                    </div>
+
+                    <div class="receipt-summary-grid">
+                        <div class="receipt-item">
+                            <span>Student</span>
+                            <strong id="rec-student-name">Not specified</strong>
+                        </div>
+                        <div class="receipt-item">
+                            <span>Group</span>
+                            <strong id="rec-student-group">—</strong>
+                        </div>
+                        <div class="receipt-item">
+                            <span>Task 1 / Task 2 / Task 3</span>
+                            <strong id="rec-tasks-breakdown">-- / -- / --</strong>
+                        </div>
+                        <div class="receipt-item">
+                            <span>Average &amp; Status</span>
+                            <strong id="rec-avg-status">0.0 / 10 (PROVISIONAL)</strong>
+                        </div>
+                        <div class="receipt-item">
+                            <span>Date &amp; Time</span>
+                            <strong id="rec-timestamp">—</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Global state tracking scores out of 10 per task (null until checked)
+    window.taskScores = { l1: null, l2: null, l3: null };
+
+    // Headings A-L for Task 2 ("HOW TO ENJOY BETTER CONVERSATIONS")
+    const TASK2_HEADINGS = {
+        A: "Be all ears",
+        B: "Being accurate can be boring",
+        C: "Be interested in other points of view",
+        D: "Don't be a know-it-all",
+        E: "Don't beat about the bush",
+        F: "Don't be indifferent",
+        G: "Don't equate your own experiences",
+        H: "Don't get distracted",
+        I: "Don't go on and on about the same thing",
+        J: "Don't talk about your personal life",
+        K: "Keep the conversation lively",
+        L: "Use open-ended questions"
+    };
+
+    // Official Answer Key for Task 2 (Extracts 1-8)
+    const TASK2_KEY = {
+        "l2-q1": "C",
+        "l2-q2": "L",
+        "l2-q3": "H",
+        "l2-q4": "D",
+        "l2-q5": "G",
+        "l2-q6": "I",
+        "l2-q7": "B",
+        "l2-q8": "A"
+    };
+
+    // Build Task 2 extract dropdown cards cleanly on load
+    function renderTask2Cards() {
+        const container = document.getElementById("l2-questions-container");
+        if (!container) return;
+
+        let optionsHtml = '<option value="">-- Choose matching heading --</option>';
+        Object.keys(TASK2_HEADINGS).forEach(letter => {
+            optionsHtml += `<option value="${letter}">${letter}. ${TASK2_HEADINGS[letter]}</option>`;
+        });
+
+        let cardsHtml = "";
+        for (let i = 1; i <= 8; i++) {
+            const qId = `l2-q${i}`;
+            cardsHtml += `
+                <div class="question-card" id="${qId}-card">
+                    <p>Extract ${i}</p>
+                    <select id="${qId}-select" style="width:100%; padding:8px; border-radius:6px; border:1px solid #CBD5E1; background:#FFFFFF;">
+                        ${optionsHtml}
+                    </select>
+                    <div id="${qId}-fb"></div>
+                </div>
+            `;
+        }
+        container.innerHTML = cardsHtml;
+    }
+
+    function syncPrintReceipt() {
+        updateGlobalScore();
+
+        const dateEl = document.getElementById("pdf-export-date");
+        if (dateEl) {
+            const now = new Date();
+            dateEl.textContent = "Exported: " + now.toLocaleDateString("en-GB", {
+                day: "2-digit",
+                month: "short",
+                year: "numeric"
+            });
+        }
+
+        // Sync live text input values into value attributes so print snapshots preserve text cleanly
+        document.querySelectorAll('input[type="text"]').forEach(inp => {
+            inp.setAttribute("value", inp.value);
+        });
+    }
+
+    function exportWorkshopPDF() {
+        syncPrintReceipt();
+        window.print();
+    }
+
+    // Switch active tab without relying on implicit global window.event
+    function switchTab(tabId, triggerEl) {
+        try {
+            document.querySelectorAll(".task-pane").forEach(pane => pane.classList.remove("active"));
+            document.querySelectorAll(".nav-tab").forEach(tab => tab.classList.remove("active"));
+
+            const targetPane = document.getElementById(tabId);
+            if (targetPane) {
+                targetPane.classList.add("active");
+            }
+
+            const activeTabBtn = triggerEl || document.querySelector(`.nav-tab[data-tab="${tabId}"]`);
+            if (activeTabBtn) {
+                activeTabBtn.classList.add("active");
+            }
+        } catch (err) {
+            console.error("Error switching tab:", err);
+        }
+    }
+
+    // Recalculate header progress bar, Results Panel summary, and Student Receipt
+    function updateGlobalScore() {
+        try {
+            const scores = [window.taskScores.l1, window.taskScores.l2, window.taskScores.l3];
+            const completed = scores.filter(s => typeof s === "number" && !Number.isNaN(s));
+            const isComplete = completed.length === 3;
+
+            let average = 0;
+            if (completed.length > 0) {
+                const sum = completed.reduce((acc, val) => acc + val, 0);
+                average = Number((sum / completed.length).toFixed(1));
+            }
+
+            const headerText = document.getElementById("header-average-text");
+            const headerBar = document.getElementById("header-progress-bar");
+
+            if (headerText) {
+                headerText.textContent = `${average.toFixed(1)} / 10 ${isComplete ? "" : "(Provisional)"}`.trim();
+            }
+            if (headerBar) {
+                const pct = Math.max(0, Math.min(100, (average / 10) * 100));
+                headerBar.style.width = `${pct}%`;
+            }
+
+            for (let i = 1; i <= 3; i++) {
+                const valEl = document.getElementById(`res-l${i}-val`);
+                const pillEl = document.getElementById(`res-l${i}-pill`);
+                const taskScore = window.taskScores[`l${i}`];
+
+                if (valEl && pillEl) {
+                    if (typeof taskScore === "number" && !Number.isNaN(taskScore)) {
+                        valEl.textContent = `${taskScore.toFixed(1)} / 10`;
+                        pillEl.textContent = "Completed";
+                        pillEl.className = "status-pill completed";
+                    } else {
+                        valEl.textContent = "-- / 10";
+                        pillEl.textContent = "Pending";
+                        pillEl.className = "status-pill pending";
+                    }
+                }
+            }
+
+            const resAvgEl = document.getElementById("res-average-val");
+            const resBadgeEl = document.getElementById("res-status-badge");
+
+            if (resAvgEl) {
+                resAvgEl.textContent = `${average.toFixed(1)} / 10`;
+            }
+
+            let statusLabel = "PROVISIONAL";
+            if (resBadgeEl) {
+                if (!isComplete) {
+                    statusLabel = "PROVISIONAL";
+                    resBadgeEl.textContent = "PROVISIONAL";
+                    resBadgeEl.className = "final-status-badge provisional";
+                } else if (average >= 6.5) {
+                    statusLabel = "PASSED (>= 6.5)";
+                    resBadgeEl.textContent = "PASSED (≥ 6.5)";
+                    resBadgeEl.className = "final-status-badge passed";
+                } else {
+                    statusLabel = "NOT PASSED (< 6.5)";
+                    resBadgeEl.textContent = "NOT PASSED (< 6.5)";
+                    resBadgeEl.className = "final-status-badge not-passed";
+                }
+            }
+
+            // Update Student Submission Receipt
+            const nameInput = document.getElementById("student-name-input");
+            const groupInput = document.getElementById("student-group-input");
+            const studentName = nameInput ? nameInput.value.trim() : "";
+            const studentGroup = groupInput ? groupInput.value.trim() : "";
+
+            const fmtScore = s => (typeof s === "number" && !Number.isNaN(s) ? s.toFixed(1) : "--");
+            const breakdownStr = `${fmtScore(window.taskScores.l1)} / ${fmtScore(window.taskScores.l2)} / ${fmtScore(window.taskScores.l3)}`;
+
+            const recNameEl = document.getElementById("rec-student-name");
+            const recGroupEl = document.getElementById("rec-student-group");
+            const recTasksEl = document.getElementById("rec-tasks-breakdown");
+            const recAvgStatusEl = document.getElementById("rec-avg-status");
+            const recTimeEl = document.getElementById("rec-timestamp");
+
+            if (recNameEl) recNameEl.textContent = studentName || "Not specified";
+            if (recGroupEl) recGroupEl.textContent = studentGroup || "—";
+            if (recTasksEl) recTasksEl.textContent = breakdownStr;
+            if (recAvgStatusEl) recAvgStatusEl.textContent = `${average.toFixed(1)} / 10 (${statusLabel})`;
+
+            if (completed.length > 0 || studentName) {
+                const now = new Date();
+                if (recTimeEl) {
+                    recTimeEl.textContent = now.toLocaleString("en-GB", {
+                        day: "2-digit",
+                        month: "short",
+                        year: "numeric",
+                        hour: "2-digit",
+                        minute: "2-digit"
+                    });
+                }
+            } else {
+                if (recTimeEl) recTimeEl.textContent = "—";
+            }
+        } catch (err) {
+            console.error("Error updating global score:", err);
+        }
+    }
+
+    // Listening Task 1 evaluation (Official Key: 1:A, 2:C, 3:C, 4:A, 5:C, 6:B)
+    function checkListening1() {
+        try {
+            const key = {
+                "l1-q1": "A",
+                "l1-q2": "C",
+                "l1-q3": "C",
+                "l1-q4": "A",
+                "l1-q5": "C",
+                "l1-q6": "B"
+            };
+            let count = 0;
+            const total = 6;
+
+            Object.keys(key).forEach(q => {
+                const card = document.getElementById(`${q}-card`);
+                const fb = document.getElementById(`${q}-fb`);
+                const selected = document.querySelector(`input[name="${q}"]:checked`);
+
+                if (card) card.classList.remove("correct-card", "incorrect-card");
+
+                if (selected && selected.value === key[q]) {
+                    count++;
+                    if (card) card.classList.add("correct-card");
+                    if (fb) {
+                        fb.className = "feedback-msg correct";
+                        fb.textContent = `✓ Correct! (Key: ${key[q]})`;
+                    }
+                } else {
+                    if (card) card.classList.add("incorrect-card");
+                    if (fb) {
+                        fb.className = "feedback-msg incorrect";
+                        fb.textContent = `✗ Incorrect. Correct answer: ${key[q]}`;
+                    }
+                }
+            });
+
+            const score10 = (count / total) * 10;
+            const scoreEl = document.getElementById("l1-score");
+            if (scoreEl) {
+                scoreEl.textContent = `Task Score: ${count}/${total} (${score10.toFixed(1)} / 10)`;
+            }
+            window.taskScores.l1 = score10;
+            updateGlobalScore();
+        } catch (err) {
+            console.error("Error checking Listening Task 1:", err);
+        }
+    }
+
+    function resetListening1() {
+        document.querySelectorAll('input[name^="l1-q"]').forEach(input => {
+            input.checked = false;
+        });
+        for (let i = 1; i <= 6; i++) {
+            const card = document.getElementById(`l1-q${i}-card`);
+            const fb = document.getElementById(`l1-q${i}-fb`);
+            if (card) card.classList.remove("correct-card", "incorrect-card");
+            if (fb) {
+                fb.className = "";
+                fb.textContent = "";
+            }
+        }
+        const scoreEl = document.getElementById("l1-score");
+        if (scoreEl) scoreEl.textContent = "";
+        window.taskScores.l1 = null;
+        updateGlobalScore();
+    }
+
+    // Listening Task 2 evaluation (Official Key: 1:C, 2:L, 3:H, 4:D, 5:G, 6:I, 7:B, 8:A)
+    function checkListening2() {
+        try {
+            let count = 0;
+            const total = 8;
+
+            Object.keys(TASK2_KEY).forEach(q => {
+                const card = document.getElementById(`${q}-card`);
+                const fb = document.getElementById(`${q}-fb`);
+                const selectEl = document.getElementById(`${q}-select`);
+                const val = selectEl ? selectEl.value : "";
+                const expected = TASK2_KEY[q];
+
+                if (card) card.classList.remove("correct-card", "incorrect-card");
+
+                if (val === expected) {
+                    count++;
+                    if (card) card.classList.add("correct-card");
+                    if (fb) {
+                        fb.className = "feedback-msg correct";
+                        fb.textContent = `✓ Correct! Matched Heading ${expected} (${TASK2_HEADINGS[expected]})`;
+                    }
+                } else {
+                    if (card) card.classList.add("incorrect-card");
+                    if (fb) {
+                        fb.className = "feedback-msg incorrect";
+                        fb.textContent = `✗ Incorrect. Correct heading: ${expected} (${TASK2_HEADINGS[expected]})`;
+                    }
+                }
+            });
+
+            const score10 = (count / total) * 10;
+            const scoreEl = document.getElementById("l2-score");
+            if (scoreEl) {
+                scoreEl.textContent = `Task Score: ${count}/${total} (${score10.toFixed(1)} / 10)`;
+            }
+            window.taskScores.l2 = score10;
+            updateGlobalScore();
+        } catch (err) {
+            console.error("Error checking Listening Task 2:", err);
+        }
+    }
+
+    function resetListening2() {
+        for (let i = 1; i <= 8; i++) {
+            const selectEl = document.getElementById(`l2-q${i}-select`);
+            const card = document.getElementById(`l2-q${i}-card`);
+            const fb = document.getElementById(`l2-q${i}-fb`);
+            if (selectEl) selectEl.value = "";
+            if (card) card.classList.remove("correct-card", "incorrect-card");
+            if (fb) {
+                fb.className = "";
+                fb.textContent = "";
+            }
+        }
+        const scoreEl = document.getElementById("l2-score");
+        if (scoreEl) scoreEl.textContent = "";
+        window.taskScores.l2 = null;
+        updateGlobalScore();
+    }
+
+    // Normalize user text for flexible comparison while keeping word-count validation (<= 3 words)
+    function normalizeText(str) {
+        return str
+            .trim()
+            .toLowerCase()
+            .replace(/\s+/g, " ");
+    }
+
+    // Listening Task 3 evaluation (10 numbered spaces, max 3 words each)
+    function checkListening3() {
+        try {
+            const key = {
+                "l3-q1": ["a global language", "global language"],
+                "l3-q2": ["businesses", "business"],
+                "l3-q3": ["a darker side", "darker side"],
+                "l3-q4": ["90%", "ninety percent", "90 percent"],
+                "l3-q5": ["colonisation", "colonization"],
+                "l3-q6": ["language revitalisation", "revitalisation", "language revitalization", "revitalization"],
+                "l3-q7": ["inequalities"],
+                "l3-q8": ["private tuition", "tuition"],
+                "l3-q9": ["quality"],
+                "l3-q10": ["complex role", "a complex role", "the complex role"]
+            };
+
+            let count = 0;
+            const total = 10;
+            let fbHtml = '<div style="background:#F1F5F9; border:1px solid #CBD5E1; padding:14px; border-radius:8px; margin-top:12px;"><strong>Item Breakdown:</strong><ul style="margin:6px 0 0 20px; padding:0;">';
+
+            for (let i = 1; i <= total; i++) {
+                const qKey = `l3-q${i}`;
+                const inputEl = document.getElementById(qKey);
+                const rawVal = inputEl ? normalizeText(inputEl.value) : "";
+                const wordCount = rawVal ? rawVal.split(" ").length : 0;
+                const validAnswers = key[qKey];
+                const isMatch = wordCount <= 3 && validAnswers.some(ans => ans.toLowerCase() === rawVal);
+
+                if (isMatch) {
+                    count++;
+                    if (inputEl) {
+                        inputEl.style.borderColor = "#16A34A";
+                        inputEl.style.backgroundColor = "#F0FDF4";
+                    }
+                    fbHtml += `<li style="color:#15803D;">Space ${i}: ✓ Correct ("${rawVal}")</li>`;
+                } else {
+                    if (inputEl) {
+                        inputEl.style.borderColor = "#DC2626";
+                        inputEl.style.backgroundColor = "#FEF2F2";
+                    }
+                    const displayUser = rawVal || "empty";
+                    const wordNote = wordCount > 3 ? " — exceeds 3 words" : "";
+                    fbHtml += `<li style="color:#B91C1C;">Space ${i}: ✗ Incorrect (Your answer: "${displayUser}"${wordNote} | Correct: <strong>${validAnswers.join(" / ")}</strong>)</li>`;
+                }
+            }
+
+            fbHtml += "</ul></div>";
+            const fbContainer = document.getElementById("l3-feedback-container");
+            if (fbContainer) {
+                fbContainer.innerHTML = fbHtml;
+            }
+
+            const score10 = (count / total) * 10;
+            const scoreEl = document.getElementById("l3-score");
+            if (scoreEl) {
+                scoreEl.textContent = `Task Score: ${count}/${total} (${score10.toFixed(1)} / 10)`;
+            }
+            window.taskScores.l3 = score10;
+            updateGlobalScore();
+        } catch (err) {
+            console.error("Error checking Listening Task 3:", err);
+        }
+    }
+
+    function resetListening3() {
+        for (let i = 1; i <= 10; i++) {
+            const inputEl = document.getElementById(`l3-q${i}`);
+            if (inputEl) {
+                inputEl.value = "";
+                inputEl.style.borderColor = "#CBD5E1";
+                inputEl.style.backgroundColor = "#FFFFFF";
+            }
+        }
+        const fbContainer = document.getElementById("l3-feedback-container");
+        if (fbContainer) fbContainer.innerHTML = "";
+        const scoreEl = document.getElementById("l3-score");
+        if (scoreEl) scoreEl.textContent = "";
+        window.taskScores.l3 = null;
+        updateGlobalScore();
+    }
+
+    // Initialize dynamic components on load
+    document.addEventListener("DOMContentLoaded", () => {
+        renderTask2Cards();
+        updateGlobalScore();
+    });
+</script>
+
+</body>
+</html>

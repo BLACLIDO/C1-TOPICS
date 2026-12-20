@@ -1,0 +1,1719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reading Workshop - Work (Level C1 Advanced)</title>
+    <style>
+        :root {
+            --primary-navy: #0F172A;
+            --accent-blue: #2563EB;
+            --bg-light: #F8FAFC;
+            --card-border: #E2E8F0;
+            --text-dark: #1E293B;
+            --text-muted: #64748B;
+            --success-green: #16A34A;
+            --error-red: #DC2626;
+            --yellow-bg: #FEFCE8;
+            --yellow-border: #FDE047;
+            --brown-dark: #78350F;
+            --brown-muted: #854D0E;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            margin: 0;
+            padding: 24px 16px;
+            line-height: 1.5;
+        }
+
+        .workshop-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: #FFFFFF;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            border: 1px solid var(--card-border);
+            overflow: hidden;
+        }
+
+        /* Dark Header */
+        .header-banner {
+            background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+            color: #FFFFFF;
+            padding: 28px 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            width: 100%;
+        }
+
+        .header-title-area h1 {
+            margin: 6px 0 4px 0;
+            font-size: 1.75rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .header-title-area p {
+            margin: 0;
+            color: #94A3B8;
+            font-size: 0.92rem;
+        }
+
+        .level-badge {
+            background: #2563EB;
+            color: #FFFFFF;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 20px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: inline-block;
+        }
+
+        .header-actions-area {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .btn-pdf-download {
+            background: linear-gradient(135deg, #3B82F6 0%, #2563EB 100%);
+            color: #FFFFFF;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            padding: 12px 18px;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+            transition: all 0.2s ease;
+        }
+
+        .btn-pdf-download:hover {
+            background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 16px rgba(37, 99, 235, 0.45);
+        }
+
+        .btn-pdf-download svg {
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
+        }
+
+        /* Results / Score Banner Header */
+        .score-banner-card {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 12px;
+            padding: 14px 20px;
+            min-width: 280px;
+        }
+
+        .score-banner-title {
+            font-size: 0.85rem;
+            color: #CBD5E1;
+            font-weight: 600;
+            margin-bottom: 6px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .progress-bar-bg {
+            background: rgba(255, 255, 255, 0.2);
+            height: 8px;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            background: linear-gradient(90deg, #38BDF8 0%, #4ADE80 100%);
+            height: 100%;
+            width: 0%;
+            transition: width 0.4s ease;
+        }
+
+        /* Print-only Document Metadata Strip */
+        .print-only-meta {
+            display: none;
+        }
+
+        /* Navigation Tabs */
+        .nav-tabs {
+            display: flex;
+            background: #F1F5F9;
+            padding: 8px 16px 0 16px;
+            border-bottom: 1px solid var(--card-border);
+            gap: 8px;
+            overflow-x: auto;
+        }
+
+        .nav-tab {
+            background: transparent;
+            border: none;
+            padding: 12px 20px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            cursor: pointer;
+            border-radius: 8px 8px 0 0;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .nav-tab.active {
+            background: #FFFFFF;
+            color: var(--accent-blue);
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.03);
+            border-top: 3px solid var(--accent-blue);
+        }
+
+        /* Main Content Container */
+        .content-area {
+            padding: 32px;
+        }
+
+        .task-pane {
+            display: none;
+        }
+
+        .task-pane.active {
+            display: block;
+        }
+
+        .task-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #F1F5F9;
+            padding-bottom: 12px;
+            width: 100%;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .task-header h2 {
+            margin: 0;
+            font-size: 1.4rem;
+            color: var(--text-dark);
+        }
+
+        .task-sub {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .instruction-box {
+            background: #EFF6FF;
+            border: 1px solid #BFDBFE;
+            border-left: 4px solid var(--accent-blue);
+            padding: 14px 18px;
+            border-radius: 8px;
+            color: #1E40AF;
+            font-size: 0.95rem;
+            margin-bottom: 24px;
+            width: 100%;
+        }
+
+        /* 2-Column Grid for Reading spanning 100% width */
+        /* 2-Column Grid for Reading */
+        .reading-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 28px;
+            margin-bottom: 28px;
+        }
+
+        @media (max-width: 868px) {
+            .reading-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .reading-text-pane {
+            background: #F8FAFC;
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            padding: 24px;
+            max-height: 680px;
+            overflow-y: auto;
+            width: 100%;
+        }
+
+        .questions-pane {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            max-height: 680px;
+            overflow-y: auto;
+            padding-right: 4px;
+            width: 100%;
+        }
+
+        /* Inline Gap Card inside Reading Text (Task 1) */
+        .inline-gap-card {
+            background: #FFFFFF;
+            border: 1px dashed #93C5FD;
+            border-radius: 8px;
+            padding: 12px 14px;
+            margin: 14px 0;
+            transition: all 0.2s ease;
+            width: 100%;
+        }
+
+        .inline-gap-card.correct-card {
+            border-style: solid;
+            border-color: var(--success-green);
+            background: #F0FDF4;
+        }
+
+        .inline-gap-card.incorrect-card {
+            border-style: solid;
+            border-color: var(--error-red);
+            background: #FEF2F2;
+        }
+
+        .inline-gap-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .inline-gap-label {
+            font-weight: 700;
+            color: var(--accent-blue);
+            white-space: nowrap;
+            font-size: 0.92rem;
+        }
+
+        .example-note {
+            background: #F0FDF4;
+            border: 1px solid #BBF7D0;
+            color: #166534;
+            border-radius: 8px;
+            padding: 12px 14px;
+            margin: 14px 0;
+            font-size: 0.92rem;
+            width: 100%;
+        }
+
+        /* Option Cards for Right Pane in Task 1 */
+        .paragraph-option-card {
+            background: #FFFFFF;
+            border: 1px solid var(--card-border);
+            border-radius: 10px;
+            padding: 14px 16px;
+            font-size: 0.92rem;
+            color: var(--text-dark);
+            line-height: 1.5;
+            width: 100%;
+        }
+
+        .paragraph-option-card strong {
+            color: var(--accent-blue);
+            margin-right: 4px;
+        }
+
+        /* Question Cards - Full Width */
+        .question-card {
+            background: #FFFFFF;
+            border: 1px solid var(--card-border);
+            border-radius: 10px;
+            padding: 18px 22px;
+            transition: all 0.2s ease;
+            width: 100%;
+        }
+
+        .question-card.correct-card {
+            border-color: var(--success-green);
+            background: #F0FDF4;
+        }
+
+        .question-card.incorrect-card {
+            border-color: var(--error-red);
+            background: #FEF2F2;
+        }
+
+        .question-card p {
+            margin-top: 0;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .match-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .match-prompt {
+            font-weight: 600;
+            font-size: 0.94rem;
+            color: var(--text-dark);
+            flex: 1 1 240px;
+        }
+
+        .match-select {
+            padding: 8px 12px;
+            border-radius: 6px;
+            border: 1px solid #CBD5E1;
+            font-weight: 600;
+            background: #FFFFFF;
+            min-width: 150px;
+        }
+
+        .section-heading-pill {
+            display: inline-block;
+            background: #1E3A8A;
+            color: #FFFFFF;
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 6px;
+            margin-bottom: 6px;
+        }
+
+        .feedback-msg {
+            margin-top: 10px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            padding: 6px 10px;
+            border-radius: 6px;
+        }
+
+        .feedback-msg.correct {
+            color: #15803D;
+            background: #DCFCE7;
+        }
+
+        .feedback-msg.incorrect {
+            color: #B91C1C;
+            background: #FEE2E2;
+        }
+
+        /* Buttons & Controls */
+        .btn-group {
+            display: flex;
+            gap: 12px;
+            margin-top: 24px;
+            margin-bottom: 24px;
+            align-items: center;
+            flex-wrap: wrap;
+            width: 100%;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-primary {
+            background: var(--accent-blue);
+            color: #FFFFFF;
+        }
+
+        .btn-primary:hover {
+            background: #1D4ED8;
+        }
+
+        .btn-secondary {
+            background: #64748B;
+            color: #FFFFFF;
+        }
+
+        .btn-secondary:hover {
+            background: #475569;
+        }
+
+        .score-display {
+            font-weight: 700;
+            font-size: 1.05rem;
+            color: var(--text-dark);
+            margin-left: 12px;
+        }
+
+        /* POST-ACTIVITY BOX (Spans 100% width) */
+        .post-activity-box {
+            width: 100%;
+            background-color: var(--yellow-bg);
+            border: 2px solid var(--yellow-border);
+            border-radius: 12px;
+            padding: 22px 26px;
+            margin-top: 28px;
+        }
+
+        .post-activity-top-line {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+        }
+
+        .post-badge {
+            background-color: var(--brown-muted);
+            color: #FFFFFF;
+            font-size: 0.72rem;
+            font-weight: 800;
+            padding: 4px 10px;
+            border-radius: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .post-activity-box h3 {
+            margin: 0;
+            color: var(--brown-dark);
+            font-size: 1.15rem;
+            font-weight: 700;
+        }
+
+        .post-questions-list {
+            margin: 0 0 18px 20px;
+            padding: 0;
+            color: var(--brown-dark);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .post-questions-list li {
+            margin-bottom: 8px;
+        }
+
+        .vocab-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 16px;
+            padding-top: 14px;
+            border-top: 1px dashed #FDE047;
+        }
+
+        .vocab-label-badge {
+            background-color: #FEF08A;
+            color: var(--brown-dark);
+            font-size: 0.8rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+
+        .vocab-chip {
+            background-color: #FFFFFF;
+            color: var(--brown-dark);
+            border: 1px solid #FDE047;
+            font-size: 0.83rem;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 6px;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+        }
+
+        /* Results Panel Card */
+        .results-panel-card {
+            background: #FFFFFF;
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            padding: 24px;
+            margin-top: 10px;
+            width: 100%;
+        }
+
+        .results-panel-card h3 {
+            margin-top: 0;
+            color: var(--primary-navy);
+            font-size: 1.3rem;
+        }
+
+        .scores-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 18px;
+            margin-bottom: 24px;
+            width: 100%;
+        }
+
+        .score-tile {
+            background: #F8FAFC;
+            border: 1px solid var(--card-border);
+            padding: 18px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .score-tile-name {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .score-tile-val {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--text-dark);
+        }
+
+        .status-pill {
+            display: inline-block;
+            margin-top: 8px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 10px;
+        }
+
+        .status-pill.pending { background: #E2E8F0; color: #475569; }
+        .status-pill.completed { background: #DCFCE7; color: #15803D; }
+
+        .final-summary-box {
+            background: #F0F9FF;
+            border: 1px solid #BAE6FD;
+            padding: 20px 24px;
+            border-radius: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            width: 100%;
+        }
+
+        .final-status-badge {
+            font-size: 1rem;
+            font-weight: 800;
+            padding: 8px 18px;
+            border-radius: 20px;
+        }
+
+        .final-status-badge.passed { background: #16A34A; color: #FFFFFF; }
+        .final-status-badge.not-passed { background: #DC2626; color: #FFFFFF; }
+        .final-status-badge.provisional { background: #F59E0B; color: #FFFFFF; }
+
+        /* Student Submission Receipt Card */
+        .student-receipt-box {
+            margin-top: 24px;
+            background: #F8FAFC;
+            border: 1.5px solid #CBD5E1;
+            border-radius: 12px;
+            padding: 20px 24px;
+            width: 100%;
+        }
+
+        .student-receipt-box h4 {
+            margin: 0 0 14px 0;
+            color: var(--primary-navy);
+            font-size: 1.05rem;
+            font-weight: 800;
+        }
+
+        .student-fields-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 14px;
+            margin-bottom: 16px;
+        }
+
+        .student-field-group label {
+            display: block;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 6px;
+        }
+
+        .student-field-group input {
+            width: 100%;
+            padding: 9px 12px;
+            border: 1px solid #CBD5E1;
+            border-radius: 8px;
+            font-size: 0.92rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            background: #FFFFFF;
+        }
+
+        .receipt-summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 10px 18px;
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            border-radius: 10px;
+            padding: 14px 16px;
+            font-size: 0.88rem;
+        }
+
+        .receipt-item span {
+            color: var(--text-muted);
+            display: block;
+            font-size: 0.76rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .receipt-item strong {
+            color: var(--primary-navy);
+            font-size: 0.95rem;
+        }
+
+        /* ==========================================================================
+           PRINT / PDF STYLES - ORIGINAL PROTOTYPE MARGINS & LAYOUT
+           ========================================================================== */
+        @media print {
+            @page {
+                size: A4 portrait;
+                margin: 14mm 14mm 16mm 14mm;
+            }
+
+            * {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+
+            body {
+                background: #FFFFFF !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                font-size: 10.2pt;
+                color: #1E293B;
+            }
+
+            .workshop-container {
+                max-width: 100% !important;
+                box-shadow: none !important;
+                border: none !important;
+                border-radius: 0 !important;
+                overflow: visible !important;
+            }
+
+            .header-banner {
+                border-radius: 12px !important;
+                padding: 20px 24px !important;
+                margin-bottom: 18px !important;
+                page-break-inside: avoid !important;
+                break-inside: avoid !important;
+            }
+
+            .btn-pdf-download,
+            .header-actions-area .btn-pdf-download,
+            .nav-tabs,
+            .btn-group {
+                display: none !important;
+            }
+
+            .print-only-meta {
+                display: flex !important;
+                justify-content: space-between;
+                align-items: center;
+                background: #F1F5F9;
+                border: 1px solid #CBD5E1;
+                border-radius: 8px;
+                padding: 8px 14px;
+                margin-bottom: 18px;
+                font-size: 8.5pt;
+                color: #475569;
+                font-weight: 600;
+                page-break-inside: avoid !important;
+                break-inside: avoid !important;
+            }
+
+            .content-area {
+                padding: 0 !important;
+            }
+
+            .task-pane {
+                display: block !important;
+                margin-bottom: 24px !important;
+            }
+
+            #reading-task2,
+            #reading-task3,
+            #reading-results {
+                page-break-before: always !important;
+                break-before: page !important;
+            }
+
+            p, li, .question-card, .paragraph-option-card {
+                orphans: 3;
+                widows: 3;
+            }
+
+            .task-header,
+            .post-activity-top-line {
+                display: block !important;
+            }
+
+            h1, h2, h3, h4,
+            .task-header,
+            .post-activity-top-line,
+            .vocab-label-badge,
+            .vocab-row {
+                page-break-after: avoid !important;
+                break-after: avoid !important;
+                page-break-inside: avoid !important;
+                break-inside: avoid !important;
+            }
+
+            .task-header {
+                margin-bottom: 12px !important;
+                padding: 0 0 8px 0 !important;
+                border-bottom: 2px solid #2563EB !important;
+            }
+
+            .task-header h2 {
+                font-size: 13.5pt !important;
+                color: #0F172A !important;
+            }
+
+            .instruction-box {
+                padding: 10px 14px !important;
+                margin-bottom: 14px !important;
+                font-size: 9.5pt !important;
+                border-radius: 8px !important;
+                page-break-inside: avoid !important;
+                break-inside: avoid !important;
+            }
+
+            .reading-grid {
+                display: block !important;
+                margin-bottom: 14px !important;
+            }
+
+            .reading-text-pane,
+            .questions-pane {
+                max-height: none !important;
+                overflow: visible !important;
+                margin-bottom: 16px !important;
+            }
+
+            .reading-text-pane {
+                padding: 16px 20px !important;
+                background: #F8FAFC !important;
+                border: 1px solid #CBD5E1 !important;
+                border-radius: 10px !important;
+            }
+
+            .reading-text-pane p {
+                margin-top: 0;
+                margin-bottom: 9px;
+                text-align: justify;
+            }
+
+            .questions-pane {
+                display: grid !important;
+                grid-template-columns: 1fr 1fr !important;
+                gap: 10px !important;
+                padding: 0 !important;
+            }
+
+            #reading-task1 .questions-pane {
+                display: block !important;
+            }
+
+            .question-card,
+            .paragraph-option-card,
+            .inline-gap-card,
+            .post-activity-box,
+            .results-panel-card,
+            .score-tile,
+            .final-summary-box,
+            .student-receipt-box,
+            .receipt-summary-grid {
+                page-break-inside: avoid !important;
+                break-inside: avoid !important;
+            }
+
+            .question-card {
+                padding: 11px 13px !important;
+                border: 1px solid #CBD5E1 !important;
+                border-radius: 10px !important;
+                margin-bottom: 0 !important;
+            }
+
+            .question-card p {
+                font-size: 9.5pt !important;
+                margin-bottom: 6px !important;
+            }
+
+            .paragraph-option-card {
+                padding: 9px 12px !important;
+                font-size: 9.2pt !important;
+                margin-bottom: 8px !important;
+                border-radius: 10px !important;
+            }
+
+            .inline-gap-card {
+                padding: 7px 10px !important;
+                margin: 9px 0 !important;
+            }
+
+            .inline-gap-card select,
+            .match-select {
+                border: 1px solid #94A3B8 !important;
+                padding: 4px 6px !important;
+                font-size: 9pt !important;
+                background: #FFFFFF !important;
+            }
+
+            #reading-task3 .question-card {
+                font-size: 9.8pt !important;
+                line-height: 1.85 !important;
+                padding: 16px 18px !important;
+            }
+
+            #reading-task3 input[type="text"] {
+                border: none !important;
+                border-bottom: 1.5px solid #2563EB !important;
+                border-radius: 0 !important;
+                padding: 1px 4px !important;
+                text-align: center;
+                font-size: 9.5pt !important;
+            }
+
+            .post-activity-box {
+                padding: 14px 18px !important;
+                margin-top: 14px !important;
+                border-radius: 12px !important;
+                border: 1.5px solid var(--yellow-border) !important;
+            }
+
+            .post-activity-box h3 {
+                font-size: 10.5pt !important;
+                margin-top: 6px !important;
+            }
+
+            .post-questions-list {
+                font-size: 9.2pt !important;
+                margin-bottom: 10px !important;
+            }
+
+            .vocab-row {
+                margin-top: 8px !important;
+                padding-top: 8px !important;
+            }
+
+            .results-panel-card {
+                border: 1px solid #CBD5E1 !important;
+                border-radius: 12px !important;
+                padding: 18px 20px !important;
+            }
+
+            .scores-grid {
+                grid-template-columns: repeat(3, 1fr) !important;
+                gap: 12px !important;
+            }
+
+            .student-field-group input {
+                border: none !important;
+                border-bottom: 1.5px solid #2563EB !important;
+                border-radius: 0 !important;
+                padding: 2px 4px !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="workshop-container">
+    <!-- Dark Header Banner -->
+    <div class="header-banner">
+        <div class="header-title-area">
+            <span class="level-badge">LEVEL C1 ADVANCED • WORK</span>
+            <h1>Reading Workshop</h1>
+            <div style="margin-top:4px; font-size:0.95rem; font-weight:700; color:#E2E8F0;">Blanca Climent Domínguez</div>
+        </div>
+        <div class="header-actions-area">
+            <button type="button" class="btn-pdf-download" onclick="exportWorkshopPDF()" title="Download complete workshop and results as a styled PDF">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="7 10 12 15 17 10"></polyline>
+                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                <span>Download PDF</span>
+            </button>
+            <div class="score-banner-card">
+                <div class="score-banner-title">
+                    <span>Reading Average:</span>
+                    <strong id="header-average-text">0.0 / 10 (Provisional)</strong>
+                </div>
+                <div class="progress-bar-bg">
+                    <div class="progress-bar-fill" id="header-progress-bar"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Print-only Document Metadata Strip -->
+    <div class="print-only-meta">
+        <span>Complete C1 Advanced Reading Dossier &bull; Tasks 1&ndash;3, Discussion Prompts &amp; Performance Report</span>
+        <span id="pdf-export-date"></span>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <div class="nav-tabs">
+        <button type="button" class="nav-tab active" onclick="switchTab('reading-task1', this)">Reading Task 1</button>
+        <button type="button" class="nav-tab" onclick="switchTab('reading-task2', this)">Reading Task 2</button>
+        <button type="button" class="nav-tab" onclick="switchTab('reading-task3', this)">Reading Task 3</button>
+        <button type="button" class="nav-tab" onclick="switchTab('reading-results', this)">&#128202; Results Panel</button>
+    </div>
+
+    <div class="content-area">
+        <!-- READING TASK 1: GAPPED TEXT -->
+        <div id="reading-task1" class="task-pane active">
+            <div class="task-header">
+                <h2>Reading Task 1: Gapped Text</h2>
+                <span class="task-sub">Text with 7 Removed Paragraphs (1&ndash;7)</span>
+            </div>
+
+            <div class="instruction-box">
+                <strong>TASK 1.</strong> Read the text carefully. Seven paragraphs have been removed. Choose the correct paragraph (A&ndash;I) for each gap (1&ndash;7) and fill in the gaps with the corresponding letter. Two paragraphs will not be used (A is an example for Gap 0).
+            </div>
+
+            <div class="reading-grid">
+                <div class="reading-text-pane">
+                    <h3 style="margin-top:0; color:#1E3A8A;">HUSTLE CULTURE: IS THIS THE END OF RISE-AND-GRIND?</h3>
+                    <p><em>The relentless drive to work hard, constantly, and excessively has long endured &ndash; but some people think the #grindset mentality is losing its lustre.</em></p>
+                    <p>Waking at 04:00, necking a bulletproof coffee and a green juice, hooking into a multi-screen desk set-up for back-to-back calls and strategy sessions.</p>
+
+                    <div class="example-note">
+                        <strong>0. [A]</strong> All this while you're hustling to build a mission-driven empire, and harness the #grindset, as part of your 'always on' work culture. Who needs sleep when you're going to make trillions of dollars?
+                    </div>
+
+                    <p>The hustle-culture narrative, characterised by the relentless pursuit of success through long hours and sacrifice, promotes the idea that there's always something to strive for. It's a mindset fixated on achieving goals at all costs, characterized by the inability to switch off and step back.</p>
+
+                    <div class="inline-gap-card" id="r1-q1-card">
+                        <div class="inline-gap-row">
+                            <span class="inline-gap-label">[ Gap 1 ]</span>
+                            <select id="r1-q1-select" style="width:100%; padding:8px; border-radius:6px; border:1px solid #CBD5E1; font-weight:600;">
+                                <option value="">-- Choose paragraph --</option>
+                                <option value="A">Option A</option><option value="B">Option B</option><option value="C">Option C</option>
+                                <option value="D">Option D</option><option value="E">Option E</option><option value="F">Option F</option>
+                                <option value="G">Option G</option><option value="H">Option H</option><option value="I">Option I</option>
+                            </select>
+                        </div>
+                        <div id="r1-q1-fb"></div>
+                    </div>
+
+                    <p>Although not all entrepreneurs embrace these tropes, some experts say some people have still felt the pressure from the decades-long trickle-down effect of total immersion in work, often to the detriment of other facets of their lives. Others point out this mindset stems largely from tech start-ups in Silicon Valley and is perpetuated on social media. As platforms like LinkedIn, Twitter, Instagram and TikTok gained prominence, hustle culture narratives expanded, thriving on people's insecurities, and convincing them they needed to do more and be more.</p>
+
+                    <div class="inline-gap-card" id="r1-q2-card">
+                        <div class="inline-gap-row">
+                            <span class="inline-gap-label">[ Gap 2 ]</span>
+                            <select id="r1-q2-select" style="width:100%; padding:8px; border-radius:6px; border:1px solid #CBD5E1; font-weight:600;">
+                                <option value="">-- Choose paragraph --</option>
+                                <option value="A">Option A</option><option value="B">Option B</option><option value="C">Option C</option>
+                                <option value="D">Option D</option><option value="E">Option E</option><option value="F">Option F</option>
+                                <option value="G">Option G</option><option value="H">Option H</option><option value="I">Option I</option>
+                            </select>
+                        </div>
+                        <div id="r1-q2-fb"></div>
+                    </div>
+
+                    <p>And, subsequently, it may be losing its allure for many, especially among some employees from marginalised groups and backgrounds.</p>
+
+                    <p>Experts say the entrepreneurial boom in the 1990s and early 2000s laid the foundation for the hustle-culture narrative. They note the rise of venture-capital financing helped build technology titans in Silicon Valley: companies including Google and Facebook, which rocketed to dominance.</p>
+
+                    <div class="inline-gap-card" id="r1-q3-card">
+                        <div class="inline-gap-row">
+                            <span class="inline-gap-label">[ Gap 3 ]</span>
+                            <select id="r1-q3-select" style="width:100%; padding:8px; border-radius:6px; border:1px solid #CBD5E1; font-weight:600;">
+                                <option value="">-- Choose paragraph --</option>
+                                <option value="A">Option A</option><option value="B">Option B</option><option value="C">Option C</option>
+                                <option value="D">Option D</option><option value="E">Option E</option><option value="F">Option F</option>
+                                <option value="G">Option G</option><option value="H">Option H</option><option value="I">Option I</option>
+                            </select>
+                        </div>
+                        <div id="r1-q3-fb"></div>
+                    </div>
+
+                    <p>It all legitimised the idea that to be successful and get anything meaningful done, you have to be doing long hours since the secret to success is to work hard, and when you think you've worked your hardest, push harder.</p>
+
+                    <p>But is it time's up for glorification of the hustle? The onset of the Covid-19 pandemic brought about a shift in attitudes towards hustle culture. Pandemic lockdowns provided many workers the time and space to re-evaluate work-life balance.</p>
+
+                    <div class="inline-gap-card" id="r1-q4-card">
+                        <div class="inline-gap-row">
+                            <span class="inline-gap-label">[ Gap 4 ]</span>
+                            <select id="r1-q4-select" style="width:100%; padding:8px; border-radius:6px; border:1px solid #CBD5E1; font-weight:600;">
+                                <option value="">-- Choose paragraph --</option>
+                                <option value="A">Option A</option><option value="B">Option B</option><option value="C">Option C</option>
+                                <option value="D">Option D</option><option value="E">Option E</option><option value="F">Option F</option>
+                                <option value="G">Option G</option><option value="H">Option H</option><option value="I">Option I</option>
+                            </select>
+                        </div>
+                        <div id="r1-q4-fb"></div>
+                    </div>
+
+                    <p>A pulse survey of 2000 US workers conducted by the insurance company Prudential in 2022 showed 70% of respondents had begun prioritising their personal lives over their jobs and careers; 20% said they were willing to take pay cuts in exchange for a better work-life balance. More and more workers are quitting toxic workplaces, strengthening boundaries and carving more time for personal lives and hobbies.</p>
+
+                    <p>In fact, data also shows employees are leaning out instead of going all in. After several years of trending upwards, employee engagement in the US has dropped from 36% to 32% over the last three years, signalling a shift in workplace dynamics.</p>
+
+                    <div class="inline-gap-card" id="r1-q5-card">
+                        <div class="inline-gap-row">
+                            <span class="inline-gap-label">[ Gap 5 ]</span>
+                            <select id="r1-q5-select" style="width:100%; padding:8px; border-radius:6px; border:1px solid #CBD5E1; font-weight:600;">
+                                <option value="">-- Choose paragraph --</option>
+                                <option value="A">Option A</option><option value="B">Option B</option><option value="C">Option C</option>
+                                <option value="D">Option D</option><option value="E">Option E</option><option value="F">Option F</option>
+                                <option value="G">Option G</option><option value="H">Option H</option><option value="I">Option I</option>
+                            </select>
+                        </div>
+                        <div id="r1-q5-fb"></div>
+                    </div>
+
+                    <p>Some experts further contend that some exposure of widespread inequality during the pandemic challenged the idea of hustle culture as a meritocracy &ndash; the idea that anyone, from any background, who grinds can succeed at scale with the resources they already have.</p>
+
+                    <div class="inline-gap-card" id="r1-q6-card">
+                        <div class="inline-gap-row">
+                            <span class="inline-gap-label">[ Gap 6 ]</span>
+                            <select id="r1-q6-select" style="width:100%; padding:8px; border-radius:6px; border:1px solid #CBD5E1; font-weight:600;">
+                                <option value="">-- Choose paragraph --</option>
+                                <option value="A">Option A</option><option value="B">Option B</option><option value="C">Option C</option>
+                                <option value="D">Option D</option><option value="E">Option E</option><option value="F">Option F</option>
+                                <option value="G">Option G</option><option value="H">Option H</option><option value="I">Option I</option>
+                            </select>
+                        </div>
+                        <div id="r1-q6-fb"></div>
+                    </div>
+
+                    <p>Homeworking played a pivotal role in changing the narrative by allowing employees greater control over work hours and routines. People began to see the value of working shorter hours, taking breaks and spending time with their families.</p>
+
+                    <div class="inline-gap-card" id="r1-q7-card">
+                        <div class="inline-gap-row">
+                            <span class="inline-gap-label">[ Gap 7 ]</span>
+                            <select id="r1-q7-select" style="width:100%; padding:8px; border-radius:6px; border:1px solid #CBD5E1; font-weight:600;">
+                                <option value="">-- Choose paragraph --</option>
+                                <option value="A">Option A</option><option value="B">Option B</option><option value="C">Option C</option>
+                                <option value="D">Option D</option><option value="E">Option E</option><option value="F">Option F</option>
+                                <option value="G">Option G</option><option value="H">Option H</option><option value="I">Option I</option>
+                            </select>
+                        </div>
+                        <div id="r1-q7-fb"></div>
+                    </div>
+
+                    <p>By and large, experts have concluded that constant work and the pursuit of one-size-fits-all professional milestones have become less culturally aspirational for some people. So, there has been an evolution rather than an evaporation of hustle culture and nowadays, more and more people prioritize their well-being and search for meaning and community in their lives and work, making way for a more balanced and holistic approach altogether.</p>
+                </div>
+
+                <div class="questions-pane">
+                    <h4 style="margin:0 0 4px 0; color:#1E3A8A;">Removed Paragraph Options (A&ndash;I)</h4>
+                    <div class="paragraph-option-card">
+                        <strong>A.</strong> All this while you're hustling to build a mission-driven empire, and harness the #grindset, as part of your 'always on' work culture. Who needs sleep when you're going to make trillions of dollars?
+                    </div>
+                    <div class="paragraph-option-card">
+                        <strong>B.</strong> But the buzz surrounding this newly coined concept seems to have particularly struck a chord now. Why exactly is that &ndash; and what does its popularisation say about our broader cultural attitudes towards work and careers?
+                    </div>
+                    <div class="paragraph-option-card">
+                        <strong>C.</strong> Nonetheless, the hustle culture hasn't entirely faded, as there are still examples of people who subscribe to and promote the rise-and-grind approach &ndash; including ones with large platforms.
+                    </div>
+                    <div class="paragraph-option-card">
+                        <strong>D.</strong> On the other hand, experts also stress that overworking on purpose and boasting about doing so on social networks &ndash; can have negative effects on workers' mental and physical health.
+                    </div>
+                    <div class="paragraph-option-card">
+                        <strong>E.</strong> Overall, there was a growing recognition that individual effort alone couldn't overcome these entrenched inequalities and the pandemic served as a stark rejection of the idea that everyone had an equal opportunity for success throughout hard work alone.
+                    </div>
+                    <div class="paragraph-option-card">
+                        <strong>F.</strong> Since then, people have started to reject hustle culture and pull back. For many, the hustle culture is no longer working as the key to becoming successful; they find it outdated and out of touch.
+                    </div>
+                    <div class="paragraph-option-card">
+                        <strong>G.</strong> It's the 'never enough' and 'always more' approach, regardless of the toll it takes on our lives: more money to make, a bigger title or promotion to secure and a higher ceiling to smash.
+                    </div>
+                    <div class="paragraph-option-card">
+                        <strong>H.</strong> The core principle of the culture of 24/7 work and hustling to win funding became an aspirational business model for many, not only because they're economically driven but simply because this is the way go-getters achieve what they want.
+                    </div>
+                    <div class="paragraph-option-card">
+                        <strong>I.</strong> The dominance of slogans such as 'rise and grind' have given way to new buzzwords like 'quiet quitting' or 'soft life' and 'Bare Minimum Mondays' on social media as people have come to find hustle culture more draining than empowering.
+                    </div>
+                </div>
+            </div>
+
+            <div class="btn-group">
+                <button type="button" class="btn btn-primary" onclick="checkReading1()">Check Answers</button>
+                <button type="button" class="btn btn-secondary" onclick="resetReading1()">Try Again</button>
+                <div id="r1-score" class="score-display"></div>
+            </div>
+
+            <div class="post-activity-box">
+                <div class="post-activity-top-line" style="flex-direction: column; align-items: flex-start;">
+                    <span class="post-badge">PAIRWORK / DISCUSSION ROOM</span>
+                    <h3 style="margin-top: 16px;">Topic Discussion</h3>
+                </div>
+                
+                <ul class="post-questions-list">
+                    <li>What boundaries help people maintain a healthy balance between work and personal life?</li>
+                    <li>Do you think working long hours is still seen as a sign of ambition, or are attitudes changing?</li>
+                </ul>
+                <div class="vocab-row">
+                    <span class="vocab-label-badge">Useful C1 Vocab:</span>
+                    <span class="vocab-chip">relentless pursuit</span>
+                    <span class="vocab-chip">to switch off</span>
+                    <span class="vocab-chip">to the detriment of</span>
+                    <span class="vocab-chip">to lose its allure</span>
+                    <span class="vocab-chip">to re-evaluate</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- READING TASK 2: MULTIPLE MATCHING -->
+        <div id="reading-task2" class="task-pane">
+            <div class="task-header">
+                <h2>Reading Task 2: Multiple Matching</h2>
+                <span class="task-sub">Sections (A&ndash;F) &amp; Questions (1&ndash;15)</span>
+            </div>
+
+            <div class="instruction-box">
+                <strong>TASK 2.</strong> You are going to read an article about leadership. For questions 1&ndash;15, choose from the sections (A&ndash;F). The sections may be chosen more than once.
+            </div>
+
+            <div class="reading-grid">
+                <div class="reading-text-pane">
+                    <h3 style="margin-top:0; color:#1E3A8A;">CAREER POWER</h3>
+                    <p><em>Get the leading edge &ndash; motivate yourself to take full control at work.</em></p>
+
+                    <div style="margin-bottom:16px;">
+                        <span class="section-heading-pill">Section A</span>
+                        <p>What makes a good leader? A leader is one who inspires, an agent of change, a developer who shows the way forward. Leadership is not about breeding or height &ndash; taller being better, as the early theorists believed. It's not simply about intelligence, either. Pat Dixon, author of the book <em>Making the Difference: Women and Men in the Workplace</em>, says that leadership is about 'making things happen through people who are as enthusiastic and interested as you are'.</p>
+                        <p>Enthusiasm is a key element and, to convey it and encourage it in others, a good leader should be able to speak out articulately and with conviction. 'It's having the confidence to say "I believe" instead of "I think"', maintains Dixon.</p>
+                    </div>
+
+                    <div style="margin-bottom:16px;">
+                        <span class="section-heading-pill">Section B</span>
+                        <p>John van Maurik, director of a Leadership in Management course, says, 'Most people have a far greater potential for leadership than they realise. The process of becoming a leader is recognising those latent talents, developing them and using them.'</p>
+                        <p>In one sense, we are all born leaders &ndash; we just need the right circumstances in which to flourish. While it's quite easy to recognise leadership in the grand sense &ndash; be it in the form of figures like Emmeline Pankhurst, Mahatma Gandhi or even Richard Branson &ndash; it may be more difficult to relate it to our own workplace. And yet this quality is now regarded as the cornerstone of effective management.</p>
+                    </div>
+
+                    <div style="margin-bottom:16px;">
+                        <span class="section-heading-pill">Section C</span>
+                        <p>Consider the best and worst boss you've ever had. They may have been equally good at setting objectives, meeting deadlines and budgets. But what about how they achieved them? The best leader will have motivated you, and may have driven you hard. But he would have also given you support. The worst leader would have made you feel like a small cog in the corporate machinery and kept information from you, and then when things went wrong would have reacted as if it were your fault. The first led (very well); the second simply managed (very badly).</p>
+                    </div>
+
+                    <div style="margin-bottom:16px;">
+                        <span class="section-heading-pill">Section D</span>
+                        <p>Leaders and managers can be seen as different animals. Managers tend to enjoy working according to set boundaries. Leaders create their own horizons. 'A good manager can keep even an inefficient company running relatively smoothly,' writes Micheal Shea, the author of <em>Leadership Rules</em>. 'But a good leader can transform a demoralised organisation &ndash; whether it's a company, a football team or a nation.'</p>
+                    </div>
+
+                    <div style="margin-bottom:16px;">
+                        <span class="section-heading-pill">Section E</span>
+                        <p>Whether you're the boss or a middle manager, you can benefit from improving your leadership skills. There are definite lessons to be learnt:</p>
+                        <p>Leadership is something we do best when we choose to do it. So find out where your passions and convictions lie. Next time you feel inspired to lead, harness the energy it gives you and act on it.</p>
+                        <p>Start thinking of yourself as a leader. Your ability to lead is a powerful part of you. Recognise it.</p>
+                        <p>Collaboration can be fine, but there will be times when firm leadership is required. Experiment with your style. If you are a natural transactor, try being the negotiator. If you always ask for the views of others, try taking the lead. Watch how the outcome is changed by this change in you.</p>
+                        <p>You have to set goals, then beat them. Look at the demands of your job and define those where being a leader will greatly enhance your effectiveness and career prospects.</p>
+                    </div>
+
+                    <div>
+                        <span class="section-heading-pill">Section F</span>
+                        <p>Leadership does not simply happen. It can only develop from actually taking the lead, from taking risks and learning from mistakes. Learn how to delegate and motivate; organise and chastise; praise and raise.</p>
+                        <p>Don't assume that your way of leading will immediately win over colleagues. It may even alienate them. Keep working on your communication skills. You don't have to be liked &ndash; but your ideas and accomplishments do.</p>
+                        <p>Be visible and accessible to those who are important. But bear in mind that it can lend mystique to maintain a distance.</p>
+                        <p>You don't have to lead all the time. Be clear on where your contribution is vital and how you can help others to develop as leaders.</p>
+                    </div>
+                </div>
+
+                <div class="questions-pane" id="r2-questions-container"></div>
+            </div>
+
+            <div class="btn-group">
+                <button type="button" class="btn btn-primary" onclick="checkReading2()">Check Answers</button>
+                <button type="button" class="btn btn-secondary" onclick="resetReading2()">Try Again</button>
+                <div id="r2-score" class="score-display"></div>
+            </div>
+
+            <div class="post-activity-box">
+                <div class="post-activity-top-line" style="flex-direction: column; align-items: flex-start;">
+                    <span class="post-badge">PAIRWORK / DISCUSSION ROOM</span>
+                    <h3 style="margin-top: 16px;">Topic Discussion</h3>
+                </div>
+                
+                <ul class="post-questions-list">
+                    <li>What qualities make someone a good leader in everyday situations, not just at work?</li>
+                    <li>Have you ever had to take the lead in a group? What did you learn from the experience?</li>
+                </ul>
+                <div class="vocab-row">
+                    <span class="vocab-label-badge">Useful C1 Vocab:</span>
+                    <span class="vocab-chip">to convey enthusiasm</span>
+                    <span class="vocab-chip">with conviction</span>
+                    <span class="vocab-chip">to flourish</span>
+                    <span class="vocab-chip">the cornerstone of</span>
+                    <span class="vocab-chip">to delegate</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- READING TASK 3: OPEN CLOZE -->
+        <div id="reading-task3" class="task-pane">
+            <div class="task-header">
+                <h2>Reading Task 3: Open Cloze</h2>
+                <span class="task-sub">Fill in the Gaps (1&ndash;9)</span>
+            </div>
+
+            <div class="instruction-box">
+                <strong>TASK 3.</strong> Complete the text. Use only one word for each gap (1&ndash;9).
+            </div>
+
+            <div class="question-card" style="line-height:2; font-size:1rem;">
+                <h3 style="margin-top:0; color:#1E3A8A;">An Unexpected Work Assignment</h3>
+                <p>I work for an exciting music magazine and I can't believe that I (1) <input type="text" id="r3-q1" style="width:110px; padding:4px 8px; border-radius:4px; border:1px solid #CBD5E1; font-weight:600;"> have been working there for a year at the end of this month. I (2) <input type="text" id="r3-q2" style="width:110px; padding:4px 8px; border-radius:4px; border:1px solid #CBD5E1; font-weight:600;"> going to celebrate the anniversary with my colleagues but my boss has other ideas. He's decided to send me to Spain that week, to do an article on a new band. As (3) <input type="text" id="r3-q3" style="width:110px; padding:4px 8px; border-radius:4px; border:1px solid #CBD5E1; font-weight:600;"> I don't know any more details about it and I am very upset about missing the planned celebrations.</p>
+                <p>The party (4) <input type="text" id="r3-q4" style="width:110px; padding:4px 8px; border-radius:4px; border:1px solid #CBD5E1; font-weight:600;"> to have been at a special music venue which was very difficult to book because it's so popular, and I only got it because I have written many positive articles about the venue and the bands that play there, so the owner did it as a favour to me. And now, (5) <input type="text" id="r3-q5" style="width:110px; padding:4px 8px; border-radius:4px; border:1px solid #CBD5E1; font-weight:600;"> to cancel is going to be very embarrassing and I will also be liable for heavy cancellation fees as the relationship I have with the owner does not stretch to him giving me the venue for free.</p>
+                <p>My boss hasn't told me how long I (6) <input type="text" id="r3-q6" style="width:110px; padding:4px 8px; border-radius:4px; border:1px solid #CBD5E1; font-weight:600;"> be staying in Spain, which is very annoying and, in fact, I am beginning to find it all very suspicious. When I told him about the cost of cancelling the venue, he smiled mysteriously and told me not to worry and that he (7) <input type="text" id="r3-q7" style="width:110px; padding:4px 8px; border-radius:4px; border:1px solid #CBD5E1; font-weight:600;"> pay. This behaviour is extremely unnerving as the boss isn't usually so generous, so I'm now questioning why he's being so nice. As (8) <input type="text" id="r3-q8" style="width:110px; padding:4px 8px; border-radius:4px; border:1px solid #CBD5E1; font-weight:600;"> as he's not going to sack me, it'll be fine, but now I'm not so sure. (9) <input type="text" id="r3-q9" style="width:110px; padding:4px 8px; border-radius:4px; border:1px solid #CBD5E1; font-weight:600;"> he says to me, I can't get the idea of losing my job out of my head!</p>
+            </div>
+            <div id="r3-feedback-container"></div>
+
+            <div class="btn-group">
+                <button type="button" class="btn btn-primary" onclick="checkReading3()">Check Answers</button>
+                <button type="button" class="btn btn-secondary" onclick="resetReading3()">Try Again</button>
+                <div id="r3-score" class="score-display"></div>
+            </div>
+
+            <div class="post-activity-box">
+                <div class="post-activity-top-line" style="flex-direction: column; align-items: flex-start;">
+                    <span class="post-badge">PAIRWORK / DISCUSSION ROOM</span>
+                    <h3 style="margin-top: 16px;">Topic Discussion</h3>
+                </div>
+                
+                <ul class="post-questions-list">
+                    <li>How would you react if your manager suddenly changed your work plans without giving you much information?</li>
+                    <li>What makes communication between employees and managers clear and reassuring?</li>
+                </ul>
+                <div class="vocab-row">
+                    <span class="vocab-label-badge">Useful C1 Vocab:</span>
+                    <span class="vocab-chip">to be liable for</span>
+                    <span class="vocab-chip">to find something suspicious</span>
+                    <span class="vocab-chip">unnerving</span>
+                    <span class="vocab-chip">to sack someone</span>
+                    <span class="vocab-chip">to get an idea out of one's head</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- RESULTS PANEL -->
+        <div id="reading-results" class="task-pane">
+            <div class="results-panel-card">
+                <h3>&#128202; Results Panel</h3>
+                <p style="color:#64748B; margin-bottom:20px;">Detailed breakdown of your performance across the three reading tasks.</p>
+
+                <div class="scores-grid">
+                    <div class="score-tile">
+                        <div class="score-tile-name">Reading Task 1 (Gapped Text)</div>
+                        <div class="score-tile-val" id="res-r1-val">-- / 10</div>
+                        <span class="status-pill pending" id="res-r1-pill">Pending</span>
+                    </div>
+                    <div class="score-tile">
+                        <div class="score-tile-name">Reading Task 2 (Multiple Matching)</div>
+                        <div class="score-tile-val" id="res-r2-val">-- / 10</div>
+                        <span class="status-pill pending" id="res-r2-pill">Pending</span>
+                    </div>
+                    <div class="score-tile">
+                        <div class="score-tile-name">Reading Task 3 (Open Cloze)</div>
+                        <div class="score-tile-val" id="res-r3-val">-- / 10</div>
+                        <span class="status-pill pending" id="res-r3-pill">Pending</span>
+                    </div>
+                </div>
+
+                <div class="final-summary-box">
+                    <div>
+                        <div style="font-size:0.9rem; color:#0369A1; font-weight:700;">READING SECTION AVERAGE</div>
+                        <div style="font-size:1.8rem; font-weight:800; color:#0F172A;" id="res-average-val">0.0 / 10</div>
+                    </div>
+                    <div>
+                        <span class="final-status-badge provisional" id="res-status-badge">PROVISIONAL</span>
+                    </div>
+                </div>
+
+                <div class="student-receipt-box" id="student-receipt-panel">
+                    <h4>&#128221; Student Submission Receipt</h4>
+                    <div class="student-fields-grid">
+                        <div class="student-field-group">
+                            <label for="student-name-input">Student Full Name</label>
+                            <input type="text" id="student-name-input" placeholder="e.g. Blanca Climent Dom&iacute;nguez" oninput="updateGlobalScore()">
+                        </div>
+                        <div class="student-field-group">
+                            <label for="student-group-input">Group / Class (Optional)</label>
+                            <input type="text" id="student-group-input" placeholder="e.g. C1.2A - Evening" oninput="updateGlobalScore()">
+                        </div>
+                    </div>
+
+                    <div class="receipt-summary-grid">
+                        <div class="receipt-item">
+                            <span>Student</span>
+                            <strong id="rec-student-name">Not specified</strong>
+                        </div>
+                        <div class="receipt-item">
+                            <span>Group</span>
+                            <strong id="rec-student-group">&mdash;</strong>
+                        </div>
+                        <div class="receipt-item">
+                            <span>Task 1 / Task 2 / Task 3</span>
+                            <strong id="rec-tasks-breakdown">-- / -- / --</strong>
+                        </div>
+                        <div class="receipt-item">
+                            <span>Average &amp; Status</span>
+                            <strong id="rec-avg-status">0.0 / 10 (PROVISIONAL)</strong>
+                        </div>
+                        <div class="receipt-item">
+                            <span>Date &amp; Time</span>
+                            <strong id="rec-timestamp">&mdash;</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    window.taskScores = { r1: null, r2: null, r3: null };
+
+    const TASK2_QUESTIONS = [
+        { id: 1, prompt: '1. deciding to let other people take charge', answer: 'F' },
+        { id: 2, prompt: '2. sounding as if you mean what you say', answer: 'A' },
+        { id: 3, prompt: '3. not feeling valued in your place of work', answer: 'C' },
+        { id: 4, prompt: '4. knowing when it is best not to consult others', answer: 'E' },
+        { id: 5, prompt: '5. having the same positive feelings as others', answer: 'A' },
+        { id: 6, prompt: '6. considering your professional future', answer: 'E' },
+        { id: 7, prompt: '7. wanting to work within certain limits', answer: 'D' },
+        { id: 8, prompt: '8. being unaware of your capabilities', answer: 'B' },
+        { id: 9, prompt: '9. being prepared to be unpopular', answer: 'F' },
+        { id: 10, prompt: '10. realising how leadership may apply to your situation', answer: 'B' },
+        { id: 11, prompt: '11. being unfairly blamed', answer: 'C' },
+        { id: 12, prompt: '12. being forced to make a big effort', answer: 'C' },
+        { id: 13, prompt: '13. being able to turn failure into success', answer: 'D' },
+        { id: 14, prompt: '14. achieving more than you set out to do', answer: 'E' },
+        { id: 15, prompt: "15. paying attention to other people's opinions", answer: 'E' }
+    ];
+
+    function renderTask2Questions() {
+        const container = document.getElementById('r2-questions-container');
+        if (!container) return;
+        const sections = ['A', 'B', 'C', 'D', 'E', 'F'];
+        container.innerHTML = TASK2_QUESTIONS.map(item => `
+            <div class="question-card" id="r2-q${item.id}-card">
+                <div class="match-row">
+                    <span class="match-prompt">${item.prompt}</span>
+                    <select class="match-select" id="r2-q${item.id}-select" aria-label="Question ${item.id}">
+                        <option value="">-- Section --</option>
+                        ${sections.map(s => `<option value="${s}">Section ${s}</option>`).join('')}
+                    </select>
+                </div>
+                <div id="r2-q${item.id}-fb"></div>
+            </div>
+        `).join('');
+    }
+
+    function switchTab(tabId, clickedEl) {
+        document.querySelectorAll('.task-pane').forEach(el => el.classList.remove('active'));
+        document.querySelectorAll('.nav-tab').forEach(el => el.classList.remove('active'));
+
+        document.getElementById(tabId).classList.add('active');
+        if (clickedEl) {
+            clickedEl.classList.add('active');
+        }
+    }
+
+    function exportWorkshopPDF() {
+        updateGlobalScore();
+
+        const dateEl = document.getElementById('pdf-export-date');
+        if (dateEl) {
+            const now = new Date();
+            dateEl.textContent = 'Exported: ' + now.toLocaleDateString('en-GB', {
+                day: '2-digit',
+                month: 'short',
+                year: 'numeric'
+            });
+        }
+
+        document.querySelectorAll('input[type="text"]').forEach(inp => {
+            inp.setAttribute('value', inp.value);
+        });
+
+        window.print();
+    }
+
+    function updateGlobalScore() {
+        const scores = [window.taskScores.r1, window.taskScores.r2, window.taskScores.r3];
+        const completed = scores.filter(s => s !== null);
+
+        let average = 0;
+        const isComplete = (completed.length === 3);
+
+        if (completed.length > 0) {
+            const sum = completed.reduce((a, b) => a + b, 0);
+            average = (sum / completed.length).toFixed(1);
+        }
+
+        const headerText = document.getElementById('header-average-text');
+        const headerBar = document.getElementById('header-progress-bar');
+
+        if (headerText) {
+            headerText.textContent = `${average} / 10 ${isComplete ? '' : '(Provisional)'}`;
+        }
+        if (headerBar) {
+            headerBar.style.width = `${(parseFloat(average) / 10) * 100}%`;
+        }
+
+        for (let i = 1; i <= 3; i++) {
+            const valEl = document.getElementById(`res-r${i}-val`);
+            const pillEl = document.getElementById(`res-r${i}-pill`);
+            const s = window.taskScores[`r${i}`];
+
+            if (s !== null) {
+                valEl.textContent = `${s.toFixed(1)} / 10`;
+                pillEl.textContent = 'Completed';
+                pillEl.className = 'status-pill completed';
+            } else {
+                valEl.textContent = '-- / 10';
+                pillEl.textContent = 'Pending';
+                pillEl.className = 'status-pill pending';
+            }
+        }
+
+        const resAvgEl = document.getElementById('res-average-val');
+        const resBadgeEl = document.getElementById('res-status-badge');
+
+        if (resAvgEl) resAvgEl.textContent = `${average} / 10`;
+
+        if (resBadgeEl) {
+            if (!isComplete) {
+                resBadgeEl.textContent = 'PROVISIONAL';
+                resBadgeEl.className = 'final-status-badge provisional';
+            } else if (parseFloat(average) >= 6.5) {
+                resBadgeEl.textContent = 'PASSED (≥ 6.5)';
+                resBadgeEl.className = 'final-status-badge passed';
+            } else {
+                resBadgeEl.textContent = 'NOT PASSED (< 6.5)';
+                resBadgeEl.className = 'final-status-badge not-passed';
+            }
+        }
+
+        const nameInput = document.getElementById('student-name-input');
+        const groupInput = document.getElementById('student-group-input');
+        const studentName = nameInput ? nameInput.value.trim() : '';
+        const studentGroup = groupInput ? groupInput.value.trim() : '';
+
+        const fmtScore = s => (s !== null ? s.toFixed(1) : '--');
+        const breakdownStr = `${fmtScore(window.taskScores.r1)} / ${fmtScore(window.taskScores.r2)} / ${fmtScore(window.taskScores.r3)}`;
+
+        let statusLabel = 'PROVISIONAL';
+        if (!isComplete) {
+            statusLabel = 'PROVISIONAL';
+        } else if (parseFloat(average) >= 6.5) {
+            statusLabel = 'PASSED (>= 6.5)';
+        } else {
+            statusLabel = 'NOT PASSED (< 6.5)';
+        }
+
+        const recNameEl = document.getElementById('rec-student-name');
+        const recGroupEl = document.getElementById('rec-student-group');
+        const recTasksEl = document.getElementById('rec-tasks-breakdown');
+        const recAvgStatusEl = document.getElementById('rec-avg-status');
+        const recTimeEl = document.getElementById('rec-timestamp');
+
+        if (recNameEl) recNameEl.textContent = studentName || 'Not specified';
+        if (recGroupEl) recGroupEl.textContent = studentGroup || '\u2014';
+        if (recTasksEl) recTasksEl.textContent = breakdownStr;
+        if (recAvgStatusEl) recAvgStatusEl.textContent = `${average} / 10 (${statusLabel})`;
+
+        if (completed.length > 0 || studentName) {
+            const now = new Date();
+            if (recTimeEl) {
+                recTimeEl.textContent = now.toLocaleString('en-GB', {
+                    day: '2-digit',
+                    month: 'short',
+                    year: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                });
+            }
+        } else {
+            if (recTimeEl) recTimeEl.textContent = '\u2014';
+        }
+    }
+
+    // Source Answer Key: TASK 1 0A, 1G, 2D, 3H, 4F, 5I, 6E, 7C
+    function checkReading1() {
+        const key = {
+            'r1-q1': 'G',
+            'r1-q2': 'D',
+            'r1-q3': 'H',
+            'r1-q4': 'F',
+            'r1-q5': 'I',
+            'r1-q6': 'E',
+            'r1-q7': 'C'
+        };
+        let count = 0;
+        const total = 7;
+
+        for (let q in key) {
+            const card = document.getElementById(q + '-card');
+            const fb = document.getElementById(q + '-fb');
+            const val = document.getElementById(q + '-select').value;
+
+            card.classList.remove('correct-card', 'incorrect-card');
+
+            if (val === key[q]) {
+                count++;
+                card.classList.add('correct-card');
+                fb.className = 'feedback-msg correct';
+                fb.innerHTML = '&#10003; Correct! Paragraph ' + key[q];
+            } else {
+                card.classList.add('incorrect-card');
+                fb.className = 'feedback-msg incorrect';
+                fb.innerHTML = '&#10007; Incorrect. Correct paragraph: ' + key[q];
+            }
+        }
+
+        const score10 = (count / total) * 10;
+        document.getElementById('r1-score').innerHTML = `Task Score: ${count}/${total} (${score10.toFixed(1)} / 10)`;
+        window.taskScores.r1 = score10;
+        updateGlobalScore();
+    }
+
+    function resetReading1() {
+        for (let i = 1; i <= 7; i++) {
+            const sel = document.getElementById(`r1-q${i}-select`);
+            const card = document.getElementById(`r1-q${i}-card`);
+            const fb = document.getElementById(`r1-q${i}-fb`);
+            if (sel) sel.value = '';
+            if (card) card.classList.remove('correct-card', 'incorrect-card');
+            if (fb) { fb.className = ''; fb.innerHTML = ''; }
+        }
+        document.getElementById('r1-score').innerHTML = '';
+        window.taskScores.r1 = null;
+        updateGlobalScore();
+    }
+
+    // Source Answer Key: TASK 2 1F, 2A, 3C, 4E, 5A, 6E, 7D, 8B, 9F, 10B, 11C, 12C, 13D, 14E, 15E
+    function checkReading2() {
+        let count = 0;
+        const total = TASK2_QUESTIONS.length;
+
+        TASK2_QUESTIONS.forEach(item => {
+            const card = document.getElementById(`r2-q${item.id}-card`);
+            const fb = document.getElementById(`r2-q${item.id}-fb`);
+            const val = document.getElementById(`r2-q${item.id}-select`).value;
+
+            card.classList.remove('correct-card', 'incorrect-card');
+
+            if (val === item.answer) {
+                count++;
+                card.classList.add('correct-card');
+                fb.className = 'feedback-msg correct';
+                fb.innerHTML = '&#10003; Correct! Section ' + item.answer;
+            } else {
+                card.classList.add('incorrect-card');
+                fb.className = 'feedback-msg incorrect';
+                fb.innerHTML = '&#10007; Incorrect. Correct section: ' + item.answer;
+            }
+        });
+
+        const score10 = (count / total) * 10;
+        document.getElementById('r2-score').innerHTML = `Task Score: ${count}/${total} (${score10.toFixed(1)} / 10)`;
+        window.taskScores.r2 = score10;
+        updateGlobalScore();
+    }
+
+    function resetReading2() {
+        TASK2_QUESTIONS.forEach(item => {
+            const sel = document.getElementById(`r2-q${item.id}-select`);
+            const card = document.getElementById(`r2-q${item.id}-card`);
+            const fb = document.getElementById(`r2-q${item.id}-fb`);
+            if (sel) sel.value = '';
+            if (card) card.classList.remove('correct-card', 'incorrect-card');
+            if (fb) { fb.className = ''; fb.innerHTML = ''; }
+        });
+        document.getElementById('r2-score').innerHTML = '';
+        window.taskScores.r2 = null;
+        updateGlobalScore();
+    }
+
+    // Source Answer Key: TASK 3 1 will 2 was 3 yet 4 was 5 having 6 will 7 would 8 long 9 Whatever
+    function checkReading3() {
+        const key = {
+            'r3-q1': ['will'],
+            'r3-q2': ['was'],
+            'r3-q3': ['yet'],
+            'r3-q4': ['was'],
+            'r3-q5': ['having'],
+            'r3-q6': ['will'],
+            'r3-q7': ['would'],
+            'r3-q8': ['long'],
+            'r3-q9': ['whatever']
+        };
+
+        let count = 0;
+        const total = 9;
+        let fbHtml = '<div style="background:#F1F5F9; border:1px solid #CBD5E1; padding:14px 24px; border-radius:0; margin-top:12px;"><strong>Item Breakdown:</strong><ul style="margin:6px 0 0 20px; padding:0;">';
+
+        for (let i = 1; i <= total; i++) {
+            const inputEl = document.getElementById('r3-q' + i);
+            const val = inputEl.value.trim().toLowerCase();
+            const valid = key['r3-q' + i];
+
+            if (valid.includes(val)) {
+                count++;
+                inputEl.style.borderColor = '#16A34A';
+                inputEl.style.backgroundColor = '#F0FDF4';
+                fbHtml += `<li style="color:#15803D;">Gap ${i}: &#10003; Correct ("${val}")</li>`;
+            } else {
+                inputEl.style.borderColor = '#DC2626';
+                inputEl.style.backgroundColor = '#FEF2F2';
+                fbHtml += `<li style="color:#B91C1C;">Gap ${i}: &#10007; Incorrect (Your answer: "${val || 'empty'}" | Correct: <strong>${valid.join(' / ')}</strong>)</li>`;
+            }
+        }
+
+        fbHtml += '</ul></div>';
+        document.getElementById('r3-feedback-container').innerHTML = fbHtml;
+
+        const score10 = (count / total) * 10;
+        document.getElementById('r3-score').innerHTML = `Task Score: ${count}/${total} (${score10.toFixed(1)} / 10)`;
+        window.taskScores.r3 = score10;
+        updateGlobalScore();
+    }
+
+    function resetReading3() {
+        for (let i = 1; i <= 9; i++) {
+            const inputEl = document.getElementById('r3-q' + i);
+            if (inputEl) {
+                inputEl.value = '';
+                inputEl.style.borderColor = '#CBD5E1';
+                inputEl.style.backgroundColor = '#FFFFFF';
+            }
+        }
+        document.getElementById('r3-feedback-container').innerHTML = '';
+        document.getElementById('r3-score').innerHTML = '';
+        window.taskScores.r3 = null;
+        updateGlobalScore();
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        renderTask2Questions();
+        updateGlobalScore();
+    });
+</script>
+
+</body>
+</html>

@@ -1,171 +1,87 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>C1-TOPICS</title>
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      background: #f9fafc;
-      margin: 0;
-      padding: 20px;
-      color: #2c3e50;
-    }
-    h1 {
-      text-align: center;
-      margin-bottom: 30px;
-      font-size: 2rem;
-    }
-    .tree {
-      max-width: 900px;
-      margin: auto;
-      padding: 10px;
-    }
-    details {
-      margin: 10px 0;
-      padding: 10px 14px;
-      border-radius: 6px;
-      background: #ecf0f1;
-      box-shadow: 0 1px 4px rgba(0,0,0,0.1);
-    }
-    summary {
-      cursor: pointer;
-      font-weight: bold;
-      color: #2980b9;
-      font-size: 1.1rem;
-    }
-    ul {
-      list-style-type: none;
-      padding-left: 20px;
-      margin: 8px 0;
-    }
-    li {
-      margin: 8px 0;
-      font-size: 1rem;
-    }
-    a {
-      text-decoration: none;
-      color: #34495e;
-      word-wrap: break-word;
-    }
-    a:hover {
-      color: #e74c3c;
-    }
-
-    @media (max-width: 600px) {
-      body { padding: 10px; }
-      h1 { font-size: 1.6rem; }
-      summary { font-size: 1rem; }
-      li { font-size: 0.95rem; }
-      .tree { padding: 5px; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#172554">
+<title>Topics | Reading & Listening</title>
+<style>
+:root{--ink:#172033;--muted:#64748b;--line:#e5eaf2;--blue:#2563eb}
+*{box-sizing:border-box}
+body{min-height:100vh;margin:0;padding:42px 20px;font-family:Inter,"Segoe UI",Arial,sans-serif;color:var(--ink);
+background:radial-gradient(circle at 12% 8%,rgba(96,165,250,.2),transparent 28rem),radial-gradient(circle at 90% 90%,rgba(129,140,248,.17),transparent 26rem),#f3f6fb}
+.page{width:min(100%,980px);margin:auto}
+.hero{position:relative;overflow:hidden;padding:39px 42px 35px;border-radius:24px;color:white;background:linear-gradient(125deg,#172554,#1e40af 58%,#2563eb);box-shadow:0 18px 45px rgba(30,64,175,.2)}
+.hero:after{content:"EN";position:absolute;right:30px;bottom:-40px;color:rgba(255,255,255,.08);font-size:clamp(7rem,20vw,13rem);line-height:1;font-weight:900;pointer-events:none}
+.eyebrow{display:inline-block;margin-bottom:13px;padding:6px 11px;border:1px solid rgba(255,255,255,.28);border-radius:999px;color:#dbeafe;font-size:.75rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase}
+h1{position:relative;z-index:1;margin:0;font-size:clamp(2rem,5vw,3.15rem);line-height:1.08;letter-spacing:-.045em}
+.intro{position:relative;z-index:1;max-width:560px;margin:13px 0 0;color:#dbeafe;font-size:1.03rem;line-height:1.6}
+.choice-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:32px 0 0}
+.choice{min-width:0}
+.choice summary{display:flex;align-items:center;justify-content:center;gap:12px;min-height:82px;padding:18px;border:1px solid #dbeafe;border-radius:17px;background:white;color:#1e3a8a;box-shadow:0 5px 18px rgba(15,23,42,.06);cursor:pointer;list-style:none;font-size:1.15rem;font-weight:800;transition:transform .18s,box-shadow .18s,border-color .18s}
+.choice summary::-webkit-details-marker{display:none}
+.choice summary:hover{transform:translateY(-3px);border-color:#93c5fd;box-shadow:0 12px 24px rgba(30,64,175,.12)}
+.choice summary:focus-visible{outline:3px solid #93c5fd;outline-offset:3px}
+.choice[open] summary{border-color:#93c5fd;background:#eff6ff}
+.choice-icon{font-size:1.45rem}
+.toggle-mark{margin-left:auto;color:#64748b;font-size:1.3rem;transition:transform .18s}
+.choice[open] .toggle-mark{transform:rotate(180deg)}
+.panel{margin-top:13px;padding:16px;border:1px solid var(--line);border-radius:17px;background:rgba(255,255,255,.72);box-shadow:0 6px 20px rgba(15,23,42,.045)}
+.topic-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.topic-card{display:flex;align-items:center;gap:12px;min-height:69px;padding:12px 14px;border:1px solid var(--line);border-radius:13px;color:inherit;text-decoration:none;background:white;transition:transform .18s,box-shadow .18s,border-color .18s}
+.topic-card:hover{transform:translateY(-2px);border-color:#bfdbfe;box-shadow:0 8px 18px rgba(30,64,175,.09)}
+.topic-card:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+.topic-number{display:grid;flex:0 0 39px;width:39px;height:39px;place-items:center;border-radius:11px;color:#1d4ed8;background:#eff6ff;font-size:.83rem;font-weight:800}
+.topic-name{flex:1;font-size:.93rem;font-weight:700;line-height:1.3}
+.arrow{color:#94a3b8;font-size:1.2rem}
+footer{margin-top:30px;color:#94a3b8;text-align:center;font-size:.82rem}
+@media(max-width:650px){body{padding:20px 13px}.hero{padding:30px 24px 27px;border-radius:19px}.hero:after{right:8px;bottom:-20px}.choice-row{gap:10px;margin-top:24px}.choice summary{min-height:75px;padding:13px 9px;gap:7px;font-size:1rem}.choice-icon{font-size:1.2rem}.toggle-mark{font-size:1.1rem}.panel{padding:10px}.topic-list{grid-template-columns:1fr;gap:8px}.topic-card{min-height:65px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+</style>
 </head>
 <body>
-  <h1>C1-TOPICS</h1>
+<main class="page">
+<header class="hero">
+<div class="eyebrow">English · Advanced level</div>
+<h1>Topics</h1>
+<p class="intro">Choose a skill to explore the topics and practise your English.</p>
+</header>
 
-  <div class="tree">
-    <!-- ACTIVITIES -->
-    <details>
-      <summary>ACTIVITIES</summary>
-      <ul>
-        <!-- LANGUAGES -->
-        <details>
-          <summary>LANGUAGES</summary>
-          <ul>
-            <!-- LISTENING -->
-            <details>
-              <summary>LISTENING</summary>
-              <ul>
-                <li><a href="ACTIVITIES/LANGUAGES/LISTENING/Extracts.html" target="_blank">Extracts.html</a></li>
-                <li><a href="ACTIVITIES/LANGUAGES/LISTENING/How to enjoy better conversations.html" target="_blank">How to enjoy better conversations.html</a></li>
-                <li><a href="ACTIVITIES/LANGUAGES/LISTENING/Is English a killer language.html" target="_blank">Is English a killer language.html</a></li>
-              </ul>
-            </details>
-            <!-- READING -->
-            <details>
-              <summary>READING</summary>
-              <ul>
-                <li><a href="ACTIVITIES/LANGUAGES/READING/A product by any other name.html" target="_blank">A product by any other name.html</a></li>
-                <li><a href="ACTIVITIES/LANGUAGES/READING/Finding the right word.html" target="_blank">Finding the right word.html</a></li>
-                <li><a href="ACTIVITIES/LANGUAGES/READING/How to have a conversation.html" target="_blank">How to have a conversation.html</a></li>
-                <li><a href="ACTIVITIES/LANGUAGES/READING/Language across borders.html" target="_blank">Language across borders.html</a></li>
-              </ul>
-            </details>
-            <!-- SP AND OM -->
-            <details>
-              <summary>SP AND OM</summary>
-              <ul>
-                <li><a href="ACTIVITIES/LANGUAGES/SP AND OM/SP AND OM Languages.html" target="_blank">SP AND OM Languages.html</a></li>
-              </ul>
-            </details>
-          </ul>
-        </details>
+<div class="choice-row">
+<details class="choice">
+<summary><span class="choice-icon" aria-hidden="true">📖</span> Reading <span class="toggle-mark" aria-hidden="true">⌄</span></summary>
+<div class="panel">
+<nav class="topic-list" aria-label="Reading topics">
+<a class="topic-card" href="READING/Unit 1 Languages.html" target="_blank" rel="noopener"><span class="topic-number">01</span><span class="topic-name">Unit 1 Languages</span><span class="arrow" aria-hidden="true">→</span></a>
+<a class="topic-card" href="READING/Unit 2 Work.html" target="_blank" rel="noopener"><span class="topic-number">02</span><span class="topic-name">Unit 2 Work</span><span class="arrow" aria-hidden="true">→</span></a>
+<a class="topic-card" href="READING/Unit 3 Arts & Leisure.html" target="_blank" rel="noopener"><span class="topic-number">03</span><span class="topic-name">Unit 3 Arts & Leisure</span><span class="arrow" aria-hidden="true">→</span></a>
+<a class="topic-card" href="READING/Unit 4 Relationships.html" target="_blank" rel="noopener"><span class="topic-number">04</span><span class="topic-name">Unit 4 Relationships</span><span class="arrow" aria-hidden="true">→</span></a>
+<a class="topic-card" href="READING/Unit 5 Education & Learning.html" target="_blank" rel="noopener"><span class="topic-number">05</span><span class="topic-name">Unit 5 Education & Learning</span><span class="arrow" aria-hidden="true">→</span></a>
+<a class="topic-card" href="READING/Unit 6 Money & Consumerism.html" target="_blank" rel="noopener"><span class="topic-number">06</span><span class="topic-name">Unit 6 Money & Consumerism</span><span class="arrow" aria-hidden="true">→</span></a>
+<a class="topic-card" href="READING/Unit 7 Behaviour & Appearance.html" target="_blank" rel="noopener"><span class="topic-number">07</span><span class="topic-name">Unit 7 Behaviour & Appearance</span><span class="arrow" aria-hidden="true">→</span></a>
+<a class="topic-card" href="READING/Unit 8 Food & Drink.html" target="_blank" rel="noopener"><span class="topic-number">08</span><span class="topic-name">Unit 8 Food & Drink</span><span class="arrow" aria-hidden="true">→</span></a>
+</nav>
+</div>
+</details>
 
-        <!-- READING -->
-        <details>
-          <summary>READING</summary>
-          <ul>
-            <details>
-              <summary>LISTENING</summary>
-              <ul></ul>
-            </details>
-            <details>
-              <summary>READING</summary>
-              <ul>
-                <li><a href="ACTIVITIES/READING/READING/Emotion in books.html" target="_blank">Emotion in books.html</a></li>
-              </ul>
-            </details>
-            <details>
-              <summary>SP AND OM</summary>
-              <ul></ul>
-            </details>
-          </ul>
-        </details>
+<details class="choice">
+<summary><span class="choice-icon" aria-hidden="true">🎧</span> Listening <span class="toggle-mark" aria-hidden="true">⌄</span></summary>
+<div class="panel">
+<nav class="topic-list" aria-label="Listening topics">
+<a class="topic-card" href="LISTENING/Unit 1 Languages/Unit 1 Languages.html" target="_blank" rel="noopener"><span class="topic-number">01</span><span class="topic-name">Unit 1 Languages</span><span class="arrow" aria-hidden="true">→</span></a>
+<a class="topic-card" href="LISTENING/Unit 2 Work/Unit 2 Work.html" target="_blank" rel="noopener"><span class="topic-number">02</span><span class="topic-name">Unit 2 Work</span><span class="arrow" aria-hidden="true">→</span></a>
+<a class="topic-card" href="LISTENING/Unit 3 Arts & Leisure/Unit 3 Arts & Leisure.html" target="_blank" rel="noopener"><span class="topic-number">03</span><span class="topic-name">Unit 3 Arts & Leisure</span><span class="arrow" aria-hidden="true">→</span></a>
+<a class="topic-card" href="LISTENING/Unit 4 Relationships/Unit 4 Relationships.html" target="_blank" rel="noopener"><span class="topic-number">04</span><span class="topic-name">Unit 4 Relationships</span><span class="arrow" aria-hidden="true">→</span></a>
+<a class="topic-card" href="LISTENING/Unit 5 Education & Learning/Unit 5 Education & Learning.html" target="_blank" rel="noopener"><span class="topic-number">05</span><span class="topic-name">Unit 5 Education & Learning</span><span class="arrow" aria-hidden="true">→</span></a>
+<a class="topic-card" href="LISTENING/Unit 6 Money & Consumerism/Unit 6 Money & Consumerism.html" target="_blank" rel="noopener"><span class="topic-number">06</span><span class="topic-name">Unit 6 Money & Consumerism</span><span class="arrow" aria-hidden="true">→</span></a>
+<a class="topic-card" href="LISTENING/Unit 7 Behaviour & Appearance/Unit 7 Behaviour & Appearance.html" target="_blank" rel="noopener"><span class="topic-number">07</span><span class="topic-name">Unit 7 Behaviour & Appearance</span><span class="arrow" aria-hidden="true">→</span></a>
+<a class="topic-card" href="LISTENING/Unit 8 Food & Drink/Unit 8 Food & Drink.html" target="_blank" rel="noopener"><span class="topic-number">08</span><span class="topic-name">Unit 8 Food & Drink</span><span class="arrow" aria-hidden="true">→</span></a>
+</nav>
+</div>
+</details>
+</div>
 
-        <!-- WORK -->
-        <details>
-          <summary>WORK</summary>
-          <ul>
-            <!-- LISTENING -->
-            <details>
-              <summary>LISTENING</summary>
-              <ul>
-                <li><a href="ACTIVITIES/WORK/LISTENING/Diana.html" target="_blank">Diana.html</a></li>
-                <li><a href="ACTIVITIES/WORK/LISTENING/Work schedule.html" target="_blank">Work schedule.html</a></li>
-                <li><a href="ACTIVITIES/WORK/LISTENING/Uber Eats Services.html" target="_blank">Uber Eats Services.html</a></li>
-              </ul>
-            </details>
-            <!-- READING -->
-            <details>
-              <summary>READING</summary>
-              <ul>
-                <li><a href="ACTIVITIES/WORK/READING/Hustle Culture.html" target="_blank">Hustle Culture.html</a></li>
-                <li><a href="ACTIVITIES/WORK/READING/Career Power.html" target="_blank">Career Power.html</a></li>
-                <li><a href="ACTIVITIES/WORK/READING/Work.html" target="_blank">Work.html</a></li>
-              </ul>
-            </details>
-            <!-- SP AND OM -->
-            <details>
-              <summary>SP AND OM</summary>
-              <ul>
-                <li><a href="ACTIVITIES/WORK/SP AND OM/SP AND OM Work.html" target="_blank">SP AND OM Work.html</a></li>
-              </ul>
-            </details>
-          </ul>
-        </details>
-      </ul>
-    </details>
-
-    <!-- C1 TOPIC BOOKS -->
-    <details>
-      <summary>C1 TOPIC BOOKS</summary>
-      <ul>
-        <li><a href="C1 TOPIC BOOKS/Languages.html" target="_blank">Languages.html</a></li>
-        <li><a href="C1 TOPIC BOOKS/Work.html" target="_blank">Work.html</a></li>
-      </ul>
-    </details>
-  </div>
+<footer>Topics · Reading &amp; Listening</footer>
+</main>
 </body>
 </html>

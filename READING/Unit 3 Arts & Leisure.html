@@ -1,0 +1,1663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reading Workshop - Arts & Leisure (Level C1 Advanced)</title>
+    <style>
+        :root {
+            --primary-navy: #0F172A;
+            --accent-blue: #2563EB;
+            --bg-light: #F8FAFC;
+            --card-border: #E2E8F0;
+            --text-dark: #1E293B;
+            --text-muted: #64748B;
+            --success-green: #16A34A;
+            --error-red: #DC2626;
+            --yellow-bg: #FEFCE8;
+            --yellow-border: #FDE047;
+            --brown-dark: #78350F;
+            --brown-muted: #854D0E;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            margin: 0;
+            padding: 24px 16px;
+            line-height: 1.5;
+        }
+
+        .workshop-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: #FFFFFF;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            border: 1px solid var(--card-border);
+            overflow: hidden;
+        }
+
+        .header-banner {
+            background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+            color: #FFFFFF;
+            padding: 28px 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            width: 100%;
+        }
+
+        .header-title-area h1 {
+            margin: 6px 0 4px 0;
+            font-size: 1.75rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .header-title-area p {
+            margin: 0;
+            color: #94A3B8;
+            font-size: 0.92rem;
+        }
+
+        .level-badge {
+            background: #2563EB;
+            color: #FFFFFF;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 20px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: inline-block;
+        }
+
+        .header-actions-area {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .btn-pdf-download {
+            background: linear-gradient(135deg, #3B82F6 0%, #2563EB 100%);
+            color: #FFFFFF;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            padding: 12px 18px;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+            transition: all 0.2s ease;
+        }
+
+        .btn-pdf-download:hover {
+            background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 16px rgba(37, 99, 235, 0.45);
+        }
+
+        .btn-pdf-download svg {
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
+        }
+
+        .score-banner-card {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 12px;
+            padding: 14px 20px;
+            min-width: 280px;
+        }
+
+        .score-banner-title {
+            font-size: 0.85rem;
+            color: #CBD5E1;
+            font-weight: 600;
+            margin-bottom: 6px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .progress-bar-bg {
+            background: rgba(255, 255, 255, 0.2);
+            height: 8px;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            background: linear-gradient(90deg, #38BDF8 0%, #4ADE80 100%);
+            height: 100%;
+            width: 0%;
+            transition: width 0.4s ease;
+        }
+
+        .print-only-meta {
+            display: none;
+        }
+
+        .nav-tabs {
+            display: flex;
+            background: #F1F5F9;
+            padding: 8px 16px 0 16px;
+            border-bottom: 1px solid var(--card-border);
+            gap: 8px;
+            overflow-x: auto;
+        }
+
+        .nav-tab {
+            background: transparent;
+            border: none;
+            padding: 12px 20px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            cursor: pointer;
+            border-radius: 8px 8px 0 0;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .nav-tab.active {
+            background: #FFFFFF;
+            color: var(--accent-blue);
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.03);
+            border-top: 3px solid var(--accent-blue);
+        }
+
+        .content-area {
+            padding: 32px;
+        }
+
+        .task-pane {
+            display: none;
+        }
+
+        .task-pane.active {
+            display: block;
+        }
+
+        .task-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #F1F5F9;
+            padding-bottom: 12px;
+            flex-wrap: wrap;
+            gap: 8px;
+            width: 100%;
+        }
+
+        .task-header h2 {
+            margin: 0;
+            font-size: 1.4rem;
+            color: var(--text-dark);
+        }
+
+        .task-sub {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .instruction-box {
+            background: #EFF6FF;
+            border: 1px solid #BFDBFE;
+            border-left: 4px solid var(--accent-blue);
+            padding: 14px 18px;
+            border-radius: 8px;
+            color: #1E40AF;
+            font-size: 0.95rem;
+            margin-bottom: 24px;
+            width: 100%;
+        }
+
+        .reading-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 28px;
+            margin-bottom: 28px;
+        }
+
+        @media (max-width: 868px) {
+            .reading-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .reading-text-pane {
+            background: #F8FAFC;
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            padding: 24px;
+            max-height: 680px;
+            overflow-y: auto;
+            width: 100%;
+        }
+
+        .questions-pane {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            max-height: 680px;
+            overflow-y: auto;
+            padding-right: 4px;
+            width: 100%;
+        }
+
+        .inline-gap-card {
+            background: #FFFFFF;
+            border: 1px dashed #93C5FD;
+            border-radius: 8px;
+            padding: 12px 14px;
+            margin: 14px 0;
+            transition: all 0.2s ease;
+            width: 100%;
+        }
+
+        .inline-gap-card.correct-card {
+            border-style: solid;
+            border-color: var(--success-green);
+            background: #F0FDF4;
+        }
+
+        .inline-gap-card.incorrect-card {
+            border-style: solid;
+            border-color: var(--error-red);
+            background: #FEF2F2;
+        }
+
+        .inline-gap-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .inline-gap-label {
+            font-weight: 700;
+            color: var(--accent-blue);
+            white-space: nowrap;
+            font-size: 0.92rem;
+        }
+
+        .paragraph-option-card {
+            background: #FFFFFF;
+            border: 1px solid var(--card-border);
+            border-radius: 10px;
+            padding: 14px 16px;
+            font-size: 0.92rem;
+            color: var(--text-dark);
+            line-height: 1.5;
+            width: 100%;
+        }
+
+        .paragraph-option-card strong {
+            color: var(--accent-blue);
+            margin-right: 4px;
+        }
+
+        .question-card {
+            background: #FFFFFF;
+            border: 1px solid var(--card-border);
+            border-radius: 10px;
+            padding: 18px 22px;
+            transition: all 0.2s ease;
+            width: 100%;
+        }
+
+        .question-card.correct-card {
+            border-color: var(--success-green);
+            background: #F0FDF4;
+        }
+
+        .question-card.incorrect-card {
+            border-color: var(--error-red);
+            background: #FEF2F2;
+        }
+
+        .question-card p {
+            margin-top: 0;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .feedback-msg {
+            margin-top: 10px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            padding: 6px 10px;
+            border-radius: 6px;
+        }
+
+        .feedback-msg.correct {
+            color: #15803D;
+            background: #DCFCE7;
+        }
+
+        .feedback-msg.incorrect {
+            color: #B91C1C;
+            background: #FEE2E2;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 12px;
+            margin-top: 24px;
+            margin-bottom: 24px;
+            align-items: center;
+            flex-wrap: wrap;
+            width: 100%;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-primary {
+            background: var(--accent-blue);
+            color: #FFFFFF;
+        }
+
+        .btn-primary:hover {
+            background: #1D4ED8;
+        }
+
+        .btn-secondary {
+            background: #64748B;
+            color: #FFFFFF;
+        }
+
+        .btn-secondary:hover {
+            background: #475569;
+        }
+
+        .score-display {
+            font-weight: 700;
+            font-size: 1.05rem;
+            color: var(--text-dark);
+            margin-left: 12px;
+        }
+
+        .post-activity-box {
+            width: 100%;
+            background-color: var(--yellow-bg);
+            border: 2px solid var(--yellow-border);
+            border-radius: 12px;
+            padding: 22px 26px;
+            margin-top: 28px;
+        }
+
+        .post-activity-top-line {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+        }
+
+        .post-badge {
+            background-color: var(--brown-muted);
+            color: #FFFFFF;
+            font-size: 0.72rem;
+            font-weight: 800;
+            padding: 4px 10px;
+            border-radius: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .post-activity-box h3 {
+            margin: 0;
+            color: var(--brown-dark);
+            font-size: 1.15rem;
+            font-weight: 700;
+        }
+
+        .post-questions-list {
+            margin: 0 0 18px 20px;
+            padding: 0;
+            color: var(--brown-dark);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .post-questions-list li {
+            margin-bottom: 8px;
+        }
+
+        .vocab-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 16px;
+            padding-top: 14px;
+            border-top: 1px dashed #FDE047;
+        }
+
+        .vocab-label-badge {
+            background-color: #FEF08A;
+            color: var(--brown-dark);
+            font-size: 0.8rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+
+        .vocab-chip {
+            background-color: #FFFFFF;
+            color: var(--brown-dark);
+            border: 1px solid #FDE047;
+            font-size: 0.83rem;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 6px;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+        }
+
+        .results-panel-card {
+            background: #FFFFFF;
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            padding: 24px;
+            margin-top: 10px;
+            width: 100%;
+        }
+
+        .results-panel-card h3 {
+            margin-top: 0;
+            color: var(--primary-navy);
+            font-size: 1.3rem;
+        }
+
+        .scores-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 18px;
+            margin-bottom: 24px;
+            width: 100%;
+        }
+
+        .score-tile {
+            background: #F8FAFC;
+            border: 1px solid var(--card-border);
+            padding: 18px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .score-tile-name {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .score-tile-val {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--text-dark);
+        }
+
+        .status-pill {
+            display: inline-block;
+            margin-top: 8px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 10px;
+        }
+
+        .status-pill.pending { background: #E2E8F0; color: #475569; }
+        .status-pill.completed { background: #DCFCE7; color: #15803D; }
+
+        .final-summary-box {
+            background: #F0F9FF;
+            border: 1px solid #BAE6FD;
+            padding: 20px 24px;
+            border-radius: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            width: 100%;
+        }
+
+        .final-status-badge {
+            font-size: 1rem;
+            font-weight: 800;
+            padding: 8px 18px;
+            border-radius: 20px;
+        }
+
+        .final-status-badge.passed { background: #16A34A; color: #FFFFFF; }
+        .final-status-badge.not-passed { background: #DC2626; color: #FFFFFF; }
+        .final-status-badge.provisional { background: #F59E0B; color: #FFFFFF; }
+
+        /* Student Submission Receipt Card */
+        .student-receipt-box {
+            margin-top: 24px;
+            background: #F8FAFC;
+            border: 1.5px solid #CBD5E1;
+            border-radius: 12px;
+            padding: 20px 24px;
+            width: 100%;
+        }
+
+        .student-receipt-box h4 {
+            margin: 0 0 14px 0;
+            color: var(--primary-navy);
+            font-size: 1.05rem;
+            font-weight: 800;
+        }
+
+        .student-fields-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 14px;
+            margin-bottom: 16px;
+        }
+
+        .student-field-group label {
+            display: block;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 6px;
+        }
+
+        .student-field-group input {
+            width: 100%;
+            padding: 9px 12px;
+            border: 1px solid #CBD5E1;
+            border-radius: 8px;
+            font-size: 0.92rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            background: #FFFFFF;
+        }
+
+        .receipt-summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 10px 18px;
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            border-radius: 10px;
+            padding: 14px 16px;
+            font-size: 0.88rem;
+        }
+
+        .receipt-item span {
+            color: var(--text-muted);
+            display: block;
+            font-size: 0.76rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .receipt-item strong {
+            color: var(--primary-navy);
+            font-size: 0.95rem;
+        }
+
+        /* ==========================================================================
+           PRINT / PDF STYLES - ORIGINAL PROTOTYPE MARGINS & LAYOUT
+           ========================================================================== */
+        @media print {
+            @page {
+                size: A4 portrait;
+                margin: 14mm 14mm 16mm 14mm;
+            }
+
+            * {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+
+            body {
+                background: #FFFFFF !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                font-size: 10.2pt;
+                color: #1E293B;
+            }
+
+            .workshop-container {
+                max-width: 100% !important;
+                box-shadow: none !important;
+                border: none !important;
+                border-radius: 0 !important;
+                overflow: visible !important;
+            }
+
+            .header-banner {
+                border-radius: 12px !important;
+                padding: 20px 24px !important;
+                margin-bottom: 18px !important;
+                page-break-inside: avoid !important;
+                break-inside: avoid !important;
+            }
+
+            .btn-pdf-download,
+            .header-actions-area .btn-pdf-download,
+            .nav-tabs,
+            .btn-group {
+                display: none !important;
+            }
+
+            .print-only-meta {
+                display: flex !important;
+                justify-content: space-between;
+                align-items: center;
+                background: #F1F5F9;
+                border: 1px solid #CBD5E1;
+                border-radius: 8px;
+                padding: 8px 14px;
+                margin-bottom: 18px;
+                font-size: 8.5pt;
+                color: #475569;
+                font-weight: 600;
+                page-break-inside: avoid !important;
+                break-inside: avoid !important;
+            }
+
+            .content-area {
+                padding: 0 !important;
+            }
+
+            .task-pane {
+                display: block !important;
+                margin-bottom: 24px !important;
+            }
+
+            #reading-task2,
+            #reading-task3,
+            #reading-results {
+                page-break-before: always !important;
+                break-before: page !important;
+            }
+
+            p, li, .question-card, .paragraph-option-card {
+                orphans: 3;
+                widows: 3;
+            }
+
+            .task-header,
+            .post-activity-top-line {
+                display: block !important;
+            }
+
+            h1, h2, h3, h4,
+            .task-header,
+            .post-activity-top-line,
+            .vocab-label-badge,
+            .vocab-row {
+                page-break-after: avoid !important;
+                break-after: avoid !important;
+                page-break-inside: avoid !important;
+                break-inside: avoid !important;
+            }
+
+            .task-header {
+                margin-bottom: 12px !important;
+                padding: 0 0 8px 0 !important;
+                border-bottom: 2px solid #2563EB !important;
+            }
+
+            .task-header h2 {
+                font-size: 13.5pt !important;
+                color: #0F172A !important;
+            }
+
+            .instruction-box {
+                padding: 10px 14px !important;
+                margin-bottom: 14px !important;
+                font-size: 9.5pt !important;
+                border-radius: 8px !important;
+                page-break-inside: avoid !important;
+                break-inside: avoid !important;
+            }
+
+            .reading-grid {
+                display: block !important;
+                margin-bottom: 14px !important;
+            }
+
+            .reading-text-pane,
+            .questions-pane {
+                max-height: none !important;
+                overflow: visible !important;
+                margin-bottom: 16px !important;
+            }
+
+            .reading-text-pane {
+                padding: 16px 20px !important;
+                background: #F8FAFC !important;
+                border: 1px solid #CBD5E1 !important;
+                border-radius: 10px !important;
+            }
+
+            .reading-text-pane p {
+                margin-top: 0;
+                margin-bottom: 9px;
+                text-align: justify;
+            }
+
+            .questions-pane {
+                display: grid !important;
+                grid-template-columns: 1fr 1fr !important;
+                gap: 10px !important;
+                padding: 0 !important;
+            }
+
+            #reading-task1 .questions-pane {
+                display: block !important;
+            }
+
+            .question-card,
+            .paragraph-option-card,
+            .inline-gap-card,
+            .post-activity-box,
+            .results-panel-card,
+            .score-tile,
+            .final-summary-box,
+            .student-receipt-box,
+            .receipt-summary-grid {
+                page-break-inside: avoid !important;
+                break-inside: avoid !important;
+            }
+
+            .question-card {
+                padding: 11px 13px !important;
+                border: 1px solid #CBD5E1 !important;
+                border-radius: 10px !important;
+                margin-bottom: 0 !important;
+            }
+
+            .question-card p {
+                font-size: 9.5pt !important;
+                margin-bottom: 6px !important;
+            }
+
+            .paragraph-option-card {
+                padding: 9px 12px !important;
+                font-size: 9.2pt !important;
+                margin-bottom: 8px !important;
+                border-radius: 10px !important;
+            }
+
+            .inline-gap-card {
+                padding: 7px 10px !important;
+                margin: 9px 0 !important;
+            }
+
+            .inline-gap-card select {
+                border: 1px solid #94A3B8 !important;
+                padding: 4px 6px !important;
+                font-size: 9pt !important;
+                background: #FFFFFF !important;
+            }
+
+            #reading-task3 .question-card {
+                font-size: 9.8pt !important;
+                line-height: 1.85 !important;
+                padding: 16px 18px !important;
+            }
+
+            #reading-task3 input[type="text"] {
+                border: none !important;
+                border-bottom: 1.5px solid #2563EB !important;
+                border-radius: 0 !important;
+                padding: 1px 4px !important;
+                text-align: center;
+                font-size: 9.5pt !important;
+            }
+
+            .post-activity-box {
+                padding: 14px 18px !important;
+                margin-top: 14px !important;
+                border-radius: 12px !important;
+                border: 1.5px solid var(--yellow-border) !important;
+            }
+
+            .post-activity-box h3 {
+                font-size: 10.5pt !important;
+                margin-top: 6px !important;
+            }
+
+            .post-questions-list {
+                font-size: 9.2pt !important;
+                margin-bottom: 10px !important;
+            }
+
+            .vocab-row {
+                margin-top: 8px !important;
+                padding-top: 8px !important;
+            }
+
+            .results-panel-card {
+                border: 1px solid #CBD5E1 !important;
+                border-radius: 12px !important;
+                padding: 18px 20px !important;
+            }
+
+            .scores-grid {
+                grid-template-columns: repeat(3, 1fr) !important;
+                gap: 12px !important;
+            }
+
+            .student-field-group input {
+                border: none !important;
+                border-bottom: 1.5px solid #2563EB !important;
+                border-radius: 0 !important;
+                padding: 2px 4px !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="workshop-container">
+    <div class="header-banner">
+        <div class="header-title-area">
+            <span class="level-badge">LEVEL C1 ADVANCED • ARTS &amp; LEISURE</span>
+            <h1>Reading Workshop</h1>
+            <div style="margin-top:4px; font-size:0.95rem; font-weight:700; color:#E2E8F0;">Blanca Climent Domínguez</div>
+        </div>
+        <div class="header-actions-area">
+            <button type="button" class="btn-pdf-download" onclick="exportWorkshopPDF()" title="Download complete workshop and results as a styled PDF">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="7 10 12 15 17 10"></polyline>
+                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                <span>Download PDF</span>
+            </button>
+            <div class="score-banner-card">
+                <div class="score-banner-title">
+                    <span>Reading Average:</span>
+                    <strong id="header-average-text">0.0 / 10 (Provisional)</strong>
+                </div>
+                <div class="progress-bar-bg">
+                    <div class="progress-bar-fill" id="header-progress-bar"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Print-only Document Metadata Strip -->
+    <div class="print-only-meta">
+        <span>Complete C1 Advanced Reading Dossier &bull; Tasks 1&ndash;3, Discussion Prompts &amp; Performance Report</span>
+        <span id="pdf-export-date"></span>
+    </div>
+
+    <div class="nav-tabs">
+        <button type="button" class="nav-tab active" onclick="switchTab('reading-task1', this)">Reading Task 1</button>
+        <button type="button" class="nav-tab" onclick="switchTab('reading-task2', this)">Reading Task 2</button>
+        <button type="button" class="nav-tab" onclick="switchTab('reading-task3', this)">Reading Task 3</button>
+        <button type="button" class="nav-tab" onclick="switchTab('reading-results', this)">📊 Results Panel</button>
+    </div>
+
+    <div class="content-area">
+        <!-- READING TASK 1: GAPPED TEXT (BANKSY) -->
+        <div id="reading-task1" class="task-pane active">
+            <div class="task-header">
+                <h2>Reading Task 1: Gapped Text</h2>
+                <span class="task-sub">Banksy • Gaps (1–7) from Paragraphs (B–J)</span>
+            </div>
+
+            <div class="instruction-box">
+                <strong>TASK 1.</strong> You are going to read an article about Banksy, the celebrated graffiti artist. Seven paragraphs have been removed from the article. Choose from paragraphs B–J the one which best fits each gap (1–7). There are two extra paragraphs that you do not need to use. The first gap (0) is an example (A).
+            </div>
+
+            <div class="reading-grid">
+                <div class="reading-text-pane">
+                    <h3 style="margin-top:0; color:#1E3A8A;">BANKSY: UNRAVELLING THE STORY OF THE MYSTERY MAN</h3>
+                    <p><em>“Man is least himself when he talks in his own person. Give him a mask and he will tell you the truth.”</em> Oscar Wilde</p>
+                    <p><strong>(0) A</strong> A world-renowned mystery man, a man who can make you a millionaire if he chooses your wall to paint on, Banksy is arguably the most spoken about street artist of the age.</p>
+
+                    <div class="inline-gap-card" id="r1-q1-card">
+                        <div class="inline-gap-row">
+                            <span class="inline-gap-label">[ Gap 1 ]</span>
+                            <select id="r1-q1-select" style="width:100%; padding:8px; border-radius:6px; border:1px solid #CBD5E1; font-weight:600;">
+                                <option value="">-- Choose paragraph (B–J) --</option>
+                                <option value="B">Paragraph B</option><option value="C">Paragraph C</option><option value="D">Paragraph D</option><option value="E">Paragraph E</option><option value="F">Paragraph F</option><option value="G">Paragraph G</option><option value="H">Paragraph H</option><option value="I">Paragraph I</option><option value="J">Paragraph J</option>
+                            </select>
+                        </div>
+                        <div id="r1-q1-fb"></div>
+                    </div>
+
+                    <p>He could be an individual or an organisation who secretively transforms street walls into magnificent murals that shine a light on the dark side of consumerism and capitalism.</p>
+                    <p>The most remarkable of his art techniques is the use of stencils which he developed as a means of quick graffiti.</p>
+
+                    <div class="inline-gap-card" id="r1-q2-card">
+                        <div class="inline-gap-row">
+                            <span class="inline-gap-label">[ Gap 2 ]</span>
+                            <select id="r1-q2-select" style="width:100%; padding:8px; border-radius:6px; border:1px solid #CBD5E1; font-weight:600;">
+                                <option value="">-- Choose paragraph (B–J) --</option>
+                                <option value="B">Paragraph B</option><option value="C">Paragraph C</option><option value="D">Paragraph D</option><option value="E">Paragraph E</option><option value="F">Paragraph F</option><option value="G">Paragraph G</option><option value="H">Paragraph H</option><option value="I">Paragraph I</option><option value="J">Paragraph J</option>
+                            </select>
+                        </div>
+                        <div id="r1-q2-fb"></div>
+                    </div>
+
+                    <p>The story of how he came up with this idea is also an interesting one. Now, the basis of his said history relies on rumours and speculations, often with him suspiciously being quoted as the source. But, nonetheless, the story goes. Banksy left school when he was very young (some suggest that he was expelled from his school). He grew up in the Barton Hill district of Bristol, which was quite scary at the time. When he was 18, he once tried to paint a train with his mates, and they were raided by the British Transport Police.</p>
+
+                    <div class="inline-gap-card" id="r1-q3-card">
+                        <div class="inline-gap-row">
+                            <span class="inline-gap-label">[ Gap 3 ]</span>
+                            <select id="r1-q3-select" style="width:100%; padding:8px; border-radius:6px; border:1px solid #CBD5E1; font-weight:600;">
+                                <option value="">-- Choose paragraph (B–J) --</option>
+                                <option value="B">Paragraph B</option><option value="C">Paragraph C</option><option value="D">Paragraph D</option><option value="E">Paragraph E</option><option value="F">Paragraph F</option><option value="G">Paragraph G</option><option value="H">Paragraph H</option><option value="I">Paragraph I</option><option value="J">Paragraph J</option>
+                            </select>
+                        </div>
+                        <div id="r1-q3-fb"></div>
+                    </div>
+
+                    <p>He goes on to recall, “As I lay there listening to the cops on the tracks, I realised I had to cut my time in half or give it up altogether. I was staring straight up at the stencilled plate on the bottom of the fuel tank when I realized I could just copy that style and make each letter three feet high.” The masked evangelist of street art and freedom of expression has successfully kept his identity a secret, but people have certain theories of who he could be. The most popular guess has been that he is a man that goes by the name of Robin Gunningham. Nonetheless, his art, even though being controversial and satirical in nature of the society, is highly appreciated by art connoisseurs all around the world. In recent accomplishments, his latest work Devolved Parliament was auctioned in London at £9.9 million on October 3rd 2019.</p>
+                    <p>But none of these auctions are held with Banksy’s consent.</p>
+
+                    <div class="inline-gap-card" id="r1-q4-card">
+                        <div class="inline-gap-row">
+                            <span class="inline-gap-label">[ Gap 4 ]</span>
+                            <select id="r1-q4-select" style="width:100%; padding:8px; border-radius:6px; border:1px solid #CBD5E1; font-weight:600;">
+                                <option value="">-- Choose paragraph (B–J) --</option>
+                                <option value="B">Paragraph B</option><option value="C">Paragraph C</option><option value="D">Paragraph D</option><option value="E">Paragraph E</option><option value="F">Paragraph F</option><option value="G">Paragraph G</option><option value="H">Paragraph H</option><option value="I">Paragraph I</option><option value="J">Paragraph J</option>
+                            </select>
+                        </div>
+                        <div id="r1-q4-fb"></div>
+                    </div>
+
+                    <p>This movement came into light when his 2004 graffiti named Kissing Coppers, which he painted in Brighton, was sold in 2014 at $575,000 at an auction in the USA. This was also observed when his internationally reputed graffiti Slave Labor [Bunting Boy] on a public wall in London disappeared one night and was sold in the USA for around $500,000 – $700,000.</p>
+
+                    <div class="inline-gap-card" id="r1-q5-card">
+                        <div class="inline-gap-row">
+                            <span class="inline-gap-label">[ Gap 5 ]</span>
+                            <select id="r1-q5-select" style="width:100%; padding:8px; border-radius:6px; border:1px solid #CBD5E1; font-weight:600;">
+                                <option value="">-- Choose paragraph (B–J) --</option>
+                                <option value="B">Paragraph B</option><option value="C">Paragraph C</option><option value="D">Paragraph D</option><option value="E">Paragraph E</option><option value="F">Paragraph F</option><option value="G">Paragraph G</option><option value="H">Paragraph H</option><option value="I">Paragraph I</option><option value="J">Paragraph J</option>
+                            </select>
+                        </div>
+                        <div id="r1-q5-fb"></div>
+                    </div>
+
+                    <p>Unfortunately, none of this money went to Banksy. And neither does he want it. He condemns that his artwork is prey to consumerism and is sold at auctions. But he also has his way to make people aware of his disapproval of such acts. In a 2018 Sotheby’s auction of his most reputed sketch Girl with Balloon in London, the painting self-shred inside the frame as soon as it was sold. And it was sold for about $1.1 million! Nonetheless, Banksy still needs to earn his bread and butter. And he does that through Pest Control, a handling service acting on behalf of the artist.</p>
+
+                    <div class="inline-gap-card" id="r1-q6-card">
+                        <div class="inline-gap-row">
+                            <span class="inline-gap-label">[ Gap 6 ]</span>
+                            <select id="r1-q6-select" style="width:100%; padding:8px; border-radius:6px; border:1px solid #CBD5E1; font-weight:600;">
+                                <option value="">-- Choose paragraph (B–J) --</option>
+                                <option value="B">Paragraph B</option><option value="C">Paragraph C</option><option value="D">Paragraph D</option><option value="E">Paragraph E</option><option value="F">Paragraph F</option><option value="G">Paragraph G</option><option value="H">Paragraph H</option><option value="I">Paragraph I</option><option value="J">Paragraph J</option>
+                            </select>
+                        </div>
+                        <div id="r1-q6-fb"></div>
+                    </div>
+
+                    <p>A few days earlier, Banksy opened a pop-up homewares store in Croydon named ‘Gross Domestic Product’. The store was opened to tackle a lawsuit against Banksy by a greeting cards company to seize legal custody of his name. And to prevent this, he was advised to sell his own range of branded merchandise.</p>
+
+                    <div class="inline-gap-card" id="r1-q7-card">
+                        <div class="inline-gap-row">
+                            <span class="inline-gap-label">[ Gap 7 ]</span>
+                            <select id="r1-q7-select" style="width:100%; padding:8px; border-radius:6px; border:1px solid #CBD5E1; font-weight:600;">
+                                <option value="">-- Choose paragraph (B–J) --</option>
+                                <option value="B">Paragraph B</option><option value="C">Paragraph C</option><option value="D">Paragraph D</option><option value="E">Paragraph E</option><option value="F">Paragraph F</option><option value="G">Paragraph G</option><option value="H">Paragraph H</option><option value="I">Paragraph I</option><option value="J">Paragraph J</option>
+                            </select>
+                        </div>
+                        <div id="r1-q7-fb"></div>
+                    </div>
+
+                    <p>Or he shall forever be immortalised in history as the anonymous artist. And who knows, he might have a disciple who will be taking his title or at least carrying forward his legacy.</p>
+                </div>
+
+                <div class="questions-pane">
+                    <h4 style="margin:0 0 4px 0; color:#1E3A8A;">Paragraphs (B–J)</h4>
+                    <div class="paragraph-option-card">
+                        <strong>B.</strong> Everyone bolted leaving Banksy behind. He says, "The rest of my mates made it to the car and disappeared, so I spent over an hour hidden under a dumper truck with engine oil leaking all over me."
+                    </div>
+                    <div class="paragraph-option-card">
+                        <strong>C.</strong> Banksy would leave graffiti on the walls, sometimes public but also often privately owned. So once the artist gained popularity, people started stripping off the paintings from the walls and auctioned them.
+                    </div>
+                    <div class="paragraph-option-card">
+                        <strong>D.</strong> Modern art is certainly offensive on purpose. For instance Banksy's "Gross Domestic Product" store "where art irritates life." And of course it mocks Britain's flag, and Tony the Tiger. But uses recycled materials.
+                    </div>
+                    <div class="paragraph-option-card">
+                        <strong>E.</strong> Being pushed by the lawsuits and the rising curiosity of people all around the world might just make him reveal his identity very soon.
+                    </div>
+                    <div class="paragraph-option-card">
+                        <strong>F.</strong> But the residents of the area claimed it back and said that it belonged to them. It embodied the human rights issues of the UK and was returned to the UK where it was sold for $1.1 million!
+                    </div>
+                    <div class="paragraph-option-card">
+                        <strong>G.</strong> And what adds to the controversy of his work is that, in 20 years of his career, no one knows who he is. Banksy refuses to do interviews and has never been caught 'red-handed'.
+                    </div>
+                    <div class="paragraph-option-card">
+                        <strong>H.</strong> That is the sole point of sale for Banksy's new works and the source for his income. And if he makes a big sale, he often donates the excess money to charities and people in need.
+                    </div>
+                    <div class="paragraph-option-card">
+                        <strong>I.</strong> Perhaps the solemn style is part of the gag about taking politics so seriously when there's nothing to see here but some pompous apes. Regrettably one could say the same about the art world.
+                    </div>
+                    <div class="paragraph-option-card">
+                        <strong>J.</strong> It was revolutionary for street art and his career as it is nearly impossible to spend hours painting graffiti without being recognised by someone.
+                    </div>
+                </div>
+            </div>
+
+            <div class="btn-group">
+                <button type="button" class="btn btn-primary" onclick="checkReading1()">Check Answers</button>
+                <button type="button" class="btn btn-secondary" onclick="resetReading1()">Try Again</button>
+                <div id="r1-score" class="score-display"></div>
+            </div>
+
+            <div class="post-activity-box">
+                <div class="post-activity-top-line" style="flex-direction: column; align-items: flex-start;">
+                    <span class="post-badge">PAIRWORK / DISCUSSION ROOM</span>
+                    <h3 style="margin-top: 16px;">Topic Discussion</h3>
+                </div>
+                
+                <ul class="post-questions-list">
+                    <li>Do you view street art and murals as a great way to brighten up neighbourhoods and spark debate, or do you see them as vandalism?</li>
+                    <li>Does staying anonymous make an artist's message more powerful, or would you rather know who is behind the work?</li>
+                </ul>
+                <div class="vocab-row">
+                    <span class="vocab-label-badge">Useful C1 Vocab:</span>
+                    <span class="vocab-chip">red-handed</span>
+                    <span class="vocab-chip">legacy</span>
+                    <span class="vocab-chip">disapproval</span>
+                    <span class="vocab-chip">earn one's bread and butter</span>
+                    <span class="vocab-chip">controversial</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- READING TASK 2: MATCHING HEADINGS TO PARAGRAPHS (PICASSO) -->
+        <div id="reading-task2" class="task-pane">
+            <div class="task-header">
+                <h2>Reading Task 2: Matching Headings</h2>
+                <span class="task-sub">Should We Cancel Picasso? • Paragraphs (1–9) with Headings (B–L)</span>
+            </div>
+
+            <div class="instruction-box">
+                <strong>TASK 2.</strong> You are going to read an article about Picasso. Match each paragraph (1–9) with the right heading (B–L). Paragraph 0 is an example (A).
+            </div>
+
+            <div class="reading-grid">
+                <div class="reading-text-pane">
+                    <h3 style="margin-top:0; color:#1E3A8A;">‘NOTORIOUSLY CRUEL’: SHOULD WE CANCEL PICASSO?</h3>
+                    <p><strong>Collectors, artists, critics and curators decide</strong></p>
+                    <p><strong>0.</strong> <em>(Example: A)</em> Pablo Picasso was the 20th century’s most influential artist – but he was also a monstrous misogynist. On the 50th anniversary of Picasso’s death, we ask: is it time to preserve the master? Kanye West, a famous American singer and songwriter, who has made anti-Semitic statements, says in one of his songs: “I feel like Pablo when I see me on the news…” The reputation of Picasso – the Pablo in question – might not quite be as trashed as Kanye West’s, but it has been seriously damaged, nonetheless.</p>
+                    <p><strong>1.</strong> This summer, the Brooklyn Museum will mount an exhibition called It’s Pablo-matic co-curated by an Australian comedian, Hannah Gadsby, whose 2018 standup special Nanette includes a comment on how much the Aussie comic hates Picasso. Yet, can Picasso’s torrential output – 14,000 paintings and drawings; 100,000 prints; 24,000 book illustrations; 300 models and sculptures – really be cut down to size in this way? Do his offensive views outweigh masterpieces like Guernica and all the progress art has made after Picasso?</p>
+                    <p><strong>2.</strong> According to a Guardian art critic, Adrian Searle, Picasso can be viewed as a monstrous, larger-than-life character in a novel that spans almost a century. His appeal is as a picaresque who left a trail of destruction in his wake: abandonments, betrayals, suicides. We have the vampire, the Andalusian macho, the charismatic manipulator, the sociopath, the narcissist. Then there’s the minotaur who preyed on young girls and the cubist who wrecked the room and patched it back together again.</p>
+                    <p><strong>3.</strong> One of the curators of It’s Pablo-matic, Lisa Small, observes that Picasso’s “influence is so solid across the entire culture that it would be a fool’s game to say we’re not going to talk about his work anymore. It’s been interesting, in terms of the feminist artists who make up the largest part of this exhibition, to learn from their thinking around Picasso – and how he still has an effect on them, not necessarily negative. A work of art is an object that is apart from a person – it’s out in the world, open to interpretation.”</p>
+                    <p><strong>4.</strong> Difficulty, as well as pleasure, is embedded in his art. For some, this can never be enough. He paid witness to the tumult of the 20th century. Picasso was a sentimental communist, both modern and superstitious. Born in Málaga in 1881, he was a child of 19th century provincial Spain, and he brought the upbringing with him. His indisputable awfulness as a human being is part of that complexity. There is no going back on the difficulties. You can’t have Picasso without Picasso. The bond is always there, whether you like it or not.</p>
+                    <p><strong>5.</strong> Aaron Curry, an artist himself, says that Picasso still inspires young artists, because he worked through so many styles. He’s a textbook of freedom: “Hey, you can try all this stuff. Use your imagination – and push boundaries.” Which is good because, at art school, a lot of things are taught through the lens of Duchamp: this idea that anything can be art as long as you, as an artist, say it is. Whereas Picasso wears his imagination on his sleeve. It’s endless. You can see it in the work.</p>
+                    <p><strong>6.</strong> Curry further says: “I got really interested in the works from 1915 to 1917. That’s when he created assemblage: there’s a piece of wood, hang it on the wall with another piece of wood, and is that sculpture or a painting? You don’t have to take a stone and carve it or model something from clay. You can just pick up things around the studio and put them together. I don’t feel there should be rules saying: “There’s only a certain sort of material you’re allowed to use.” It’s not what artists do. They are to use culture to create culture.</p>
+                    <p><strong>7.</strong> Eliza Goodpasture, a critic, claims that Picasso’s brand of greatness is characterised by loudness, scale, grit, originality, celebrity and overall shock-and- awe value. It is also distinguished by a macho, lusty masculinity. His notorious cruelty towards women is arguably as famous as his paintings. Picasso’s life and art were made possible by the work of women: his wives and [partners/muses].</p>
+                    <p><strong>8.</strong> Even as other “great artists” are beginning to be held to account, Picasso has clung on to his status as the most important, and most famous, artist of the 20th century in spite of his terrible treatment of women. It is impossible to escape the legacy of his enormous oeuvre. But we can escape the narrow definition of “great” that limits the history of art to men like Picasso. The canon is not fixed and unchangeable: it is constantly being re-evaluated. This means that we are free to judge art from our present-day perspective.</p>
+                    <p><strong>9.</strong> A gallerist and collector of Picasso’s work, Helly Nahmad, observes that “in the pictures from the 1960s onwards, Picasso uses negative space a lot, that is to say unpainted canvas. He’ll paint – very quickly – the space under the chin, jaw and neck, then the hair, then two blobs. And yet, you look at it and think: ‘That’s a portrait’ The actual marks can be nothing really, more like abstract blobs. Yet, through them he gives you a portrait. It’s shocking. It’s awesome. A Picasso painting is a meditation so infinite you need years to discover it. All that in a work he made in 15 minutes.”</p>
+                </div>
+
+                <div class="questions-pane">
+                    <div class="question-card" id="r2-q1-card">
+                        <p>1. Paragraph 1</p>
+                        <select id="r2-q1-select" style="width:100%; padding:8px; border-radius:6px; border:1px solid #CBD5E1; font-weight:600;">
+                            <option value="">-- Choose heading (B–L) --</option>
+                            <option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option><option value="G">G</option><option value="H">H</option><option value="I">I</option><option value="J">J</option><option value="K">K</option><option value="L">L</option>
+                        </select>
+                        <div id="r2-q1-fb"></div>
+                    </div>
+
+                    <div class="question-card" id="r2-q2-card">
+                        <p>2. Paragraph 2</p>
+                        <select id="r2-q2-select" style="width:100%; padding:8px; border-radius:6px; border:1px solid #CBD5E1; font-weight:600;">
+                            <option value="">-- Choose heading (B–L) --</option>
+                            <option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option><option value="G">G</option><option value="H">H</option><option value="I">I</option><option value="J">J</option><option value="K">K</option><option value="L">L</option>
+                        </select>
+                        <div id="r2-q2-fb"></div>
+                    </div>
+
+                    <div class="question-card" id="r2-q3-card">
+                        <p>3. Paragraph 3</p>
+                        <select id="r2-q3-select" style="width:100%; padding:8px; border-radius:6px; border:1px solid #CBD5E1; font-weight:600;">
+                            <option value="">-- Choose heading (B–L) --</option>
+                            <option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option><option value="G">G</option><option value="H">H</option><option value="I">I</option><option value="J">J</option><option value="K">K</option><option value="L">L</option>
+                        </select>
+                        <div id="r2-q3-fb"></div>
+                    </div>
+
+                    <div class="question-card" id="r2-q4-card">
+                        <p>4. Paragraph 4</p>
+                        <select id="r2-q4-select" style="width:100%; padding:8px; border-radius:6px; border:1px solid #CBD5E1; font-weight:600;">
+                            <option value="">-- Choose heading (B–L) --</option>
+                            <option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option><option value="G">G</option><option value="H">H</option><option value="I">I</option><option value="J">J</option><option value="K">K</option><option value="L">L</option>
+                        </select>
+                        <div id="r2-q4-fb"></div>
+                    </div>
+
+                    <div class="question-card" id="r2-q5-card">
+                        <p>5. Paragraph 5</p>
+                        <select id="r2-q5-select" style="width:100%; padding:8px; border-radius:6px; border:1px solid #CBD5E1; font-weight:600;">
+                            <option value="">-- Choose heading (B–L) --</option>
+                            <option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option><option value="G">G</option><option value="H">H</option><option value="I">I</option><option value="J">J</option><option value="K">K</option><option value="L">L</option>
+                        </select>
+                        <div id="r2-q5-fb"></div>
+                    </div>
+
+                    <div class="question-card" id="r2-q6-card">
+                        <p>6. Paragraph 6</p>
+                        <select id="r2-q6-select" style="width:100%; padding:8px; border-radius:6px; border:1px solid #CBD5E1; font-weight:600;">
+                            <option value="">-- Choose heading (B–L) --</option>
+                            <option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option><option value="G">G</option><option value="H">H</option><option value="I">I</option><option value="J">J</option><option value="K">K</option><option value="L">L</option>
+                        </select>
+                        <div id="r2-q6-fb"></div>
+                    </div>
+
+                    <div class="question-card" id="r2-q7-card">
+                        <p>7. Paragraph 7</p>
+                        <select id="r2-q7-select" style="width:100%; padding:8px; border-radius:6px; border:1px solid #CBD5E1; font-weight:600;">
+                            <option value="">-- Choose heading (B–L) --</option>
+                            <option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option><option value="G">G</option><option value="H">H</option><option value="I">I</option><option value="J">J</option><option value="K">K</option><option value="L">L</option>
+                        </select>
+                        <div id="r2-q7-fb"></div>
+                    </div>
+
+                    <div class="question-card" id="r2-q8-card">
+                        <p>8. Paragraph 8</p>
+                        <select id="r2-q8-select" style="width:100%; padding:8px; border-radius:6px; border:1px solid #CBD5E1; font-weight:600;">
+                            <option value="">-- Choose heading (B–L) --</option>
+                            <option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option><option value="G">G</option><option value="H">H</option><option value="I">I</option><option value="J">J</option><option value="K">K</option><option value="L">L</option>
+                        </select>
+                        <div id="r2-q8-fb"></div>
+                    </div>
+
+                    <div class="question-card" id="r2-q9-card">
+                        <p>9. Paragraph 9</p>
+                        <select id="r2-q9-select" style="width:100%; padding:8px; border-radius:6px; border:1px solid #CBD5E1; font-weight:600;">
+                            <option value="">-- Choose heading (B–L) --</option>
+                            <option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option><option value="G">G</option><option value="H">H</option><option value="I">I</option><option value="J">J</option><option value="K">K</option><option value="L">L</option>
+                        </select>
+                        <div id="r2-q9-fb"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="btn-group">
+                <button type="button" class="btn btn-primary" onclick="checkReading2()">Check Answers</button>
+                <button type="button" class="btn btn-secondary" onclick="resetReading2()">Try Again</button>
+                <div id="r2-score" class="score-display"></div>
+            </div>
+
+            <div class="post-activity-box">
+                <div class="post-activity-top-line" style="flex-direction: column; align-items: flex-start;">
+                    <span class="post-badge">PAIRWORK / DISCUSSION ROOM</span>
+                    <h3 style="margin-top: 16px;">Topic Discussion</h3>
+                </div>
+                
+                <ul class="post-questions-list">
+                    <li>When you find out a musician, actor, or artist you like has behaved badly in their personal life, does that change how you enjoy their work?</li>
+                    <li>Should museums and galleries add context labels to controversial works from the past, or simply let viewers make up their own minds?</li>
+                </ul>
+                <div class="vocab-row">
+                    <span class="vocab-label-badge">Useful C1 Vocab:</span>
+                    <span class="vocab-chip">outweigh</span>
+                    <span class="vocab-chip">reputation</span>
+                    <span class="vocab-chip">push boundaries</span>
+                    <span class="vocab-chip">upbringing</span>
+                    <span class="vocab-chip">interpret</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- READING TASK 3: OPEN CLOZE (ANCIENT CARTOONS) -->
+        <div id="reading-task3" class="task-pane">
+            <div class="task-header">
+                <h2>Reading Task 3: Open Cloze</h2>
+                <span class="task-sub">Ancient Cartoons • Fill in the Gaps (1–9)</span>
+            </div>
+
+            <div class="instruction-box">
+                <strong>TASK 3.</strong> Fill in the gaps in the text below with ONE word for each gap (1–9).
+            </div>
+
+            <div class="question-card" style="line-height:2.1; font-size:1rem;">
+                <h3 style="margin-top:0; color:#1E3A8A;">Ancient cartoons</h3>
+                <p>
+                    The technique of telling a story through a sequence (1) <input type="text" id="r3-q1" style="width:110px; padding:4px 8px; border-radius:4px; border:1px solid #CBD5E1; font-weight:600;"> pictures, though associated with modern cartoons, was in fact in use about 500 years ago. The British Library in London has some wonderful examples of these early cartoons, all of (2) <input type="text" id="r3-q2" style="width:110px; padding:4px 8px; border-radius:4px; border:1px solid #CBD5E1; font-weight:600;"> were produced to order for wealthy clients. (3) <input type="text" id="r3-q3" style="width:110px; padding:4px 8px; border-radius:4px; border:1px solid #CBD5E1; font-weight:600;"> makes this art form so interesting is that it flourished in one small part of Europe – Flanders, today a region of northern Belgium – (4) <input type="text" id="r3-q4" style="width:110px; padding:4px 8px; border-radius:4px; border:1px solid #CBD5E1; font-weight:600;"> to die out as printing was developed.
+                </p>
+                <p>
+                    Many of the tiny pictures were (5) <input type="text" id="r3-q5" style="width:110px; padding:4px 8px; border-radius:4px; border:1px solid #CBD5E1; font-weight:600;"> larger than a postage stamp. They were painted by hand in books about the size of a modern paperback. The artists, (6) <input type="text" id="r3-q6" style="width:110px; padding:4px 8px; border-radius:4px; border:1px solid #CBD5E1; font-weight:600;"> skills were rewarded by high salaries, worked slowly, and the buyers sometimes had to wait years for the work to be completed. In the (7) <input type="text" id="r3-q7" style="width:110px; padding:4px 8px; border-radius:4px; border:1px solid #CBD5E1; font-weight:600;"> of one four-volume example, the buyer waited for well (8) <input type="text" id="r3-q8" style="width:110px; padding:4px 8px; border-radius:4px; border:1px solid #CBD5E1; font-weight:600;"> a decade.
+                </p>
+                <p>
+                    The cartoons show a variety of subjects, but episodes from history were popular, (9) <input type="text" id="r3-q9" style="width:110px; padding:4px 8px; border-radius:4px; border:1px solid #CBD5E1; font-weight:600;"> were fairy tales.
+                </p>
+            </div>
+            <div id="r3-feedback-container"></div>
+
+            <div class="btn-group">
+                <button type="button" class="btn btn-primary" onclick="checkReading3()">Check Answers</button>
+                <button type="button" class="btn btn-secondary" onclick="resetReading3()">Try Again</button>
+                <div id="r3-score" class="score-display"></div>
+            </div>
+
+            <div class="post-activity-box">
+                <div class="post-activity-top-line" style="flex-direction: column; align-items: flex-start;">
+                    <span class="post-badge">PAIRWORK / DISCUSSION ROOM</span>
+                    <h3 style="margin-top: 16px;">Topic Discussion</h3>
+                </div>
+                
+                <ul class="post-questions-list">
+                    <li>Do you prefer stories told through books, comics, films, or series? What makes visual storytelling so engaging?</li>
+                    <li>Do you think modern digital entertainment makes people less patient with slower art forms like books, theatre, or handmade crafts?</li>
+                </ul>
+                <div class="vocab-row">
+                    <span class="vocab-label-badge">Useful C1 Vocab:</span>
+                    <span class="vocab-chip">flourish</span>
+                    <span class="vocab-chip">die out</span>
+                    <span class="vocab-chip">to order</span>
+                    <span class="vocab-chip">well over</span>
+                    <span class="vocab-chip">sequence</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- RESULTS PANEL -->
+        <div id="reading-results" class="task-pane">
+            <div class="results-panel-card">
+                <h3>📊 Results Panel</h3>
+                <p style="color:#64748B; margin-bottom:20px;">Detailed breakdown of your performance across the three reading tasks.</p>
+
+                <div class="scores-grid">
+                    <div class="score-tile">
+                        <div class="score-tile-name">Reading Task 1 (Gapped Text)</div>
+                        <div class="score-tile-val" id="res-r1-val">-- / 10</div>
+                        <span class="status-pill pending" id="res-r1-pill">Pending</span>
+                    </div>
+                    <div class="score-tile">
+                        <div class="score-tile-name">Reading Task 2 (Matching Headings)</div>
+                        <div class="score-tile-val" id="res-r2-val">-- / 10</div>
+                        <span class="status-pill pending" id="res-r2-pill">Pending</span>
+                    </div>
+                    <div class="score-tile">
+                        <div class="score-tile-name">Reading Task 3 (Open Cloze)</div>
+                        <div class="score-tile-val" id="res-r3-val">-- / 10</div>
+                        <span class="status-pill pending" id="res-r3-pill">Pending</span>
+                    </div>
+                </div>
+
+                <div class="final-summary-box">
+                    <div>
+                        <div style="font-size:0.9rem; color:#0369A1; font-weight:700;">READING SECTION AVERAGE</div>
+                        <div style="font-size:1.8rem; font-weight:800; color:#0F172A;" id="res-average-val">0.0 / 10</div>
+                    </div>
+                    <div>
+                        <span class="final-status-badge provisional" id="res-status-badge">PROVISIONAL</span>
+                    </div>
+                </div>
+
+                <div class="student-receipt-box" id="student-receipt-panel">
+                    <h4>&#128221; Student Submission Receipt</h4>
+                    <div class="student-fields-grid">
+                        <div class="student-field-group">
+                            <label for="student-name-input">Student Full Name</label>
+                            <input type="text" id="student-name-input" placeholder="e.g. Blanca Climent Dom&iacute;nguez" oninput="updateGlobalScore()">
+                        </div>
+                        <div class="student-field-group">
+                            <label for="student-group-input">Group / Class (Optional)</label>
+                            <input type="text" id="student-group-input" placeholder="e.g. C1.2A - Evening" oninput="updateGlobalScore()">
+                        </div>
+                    </div>
+
+                    <div class="receipt-summary-grid">
+                        <div class="receipt-item">
+                            <span>Student</span>
+                            <strong id="rec-student-name">Not specified</strong>
+                        </div>
+                        <div class="receipt-item">
+                            <span>Group</span>
+                            <strong id="rec-student-group">&mdash;</strong>
+                        </div>
+                        <div class="receipt-item">
+                            <span>Task 1 / Task 2 / Task 3</span>
+                            <strong id="rec-tasks-breakdown">-- / -- / --</strong>
+                        </div>
+                        <div class="receipt-item">
+                            <span>Average &amp; Status</span>
+                            <strong id="rec-avg-status">0.0 / 10 (PROVISIONAL)</strong>
+                        </div>
+                        <div class="receipt-item">
+                            <span>Date &amp; Time</span>
+                            <strong id="rec-timestamp">&mdash;</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    window.taskScores = { r1: null, r2: null, r3: null };
+
+    function switchTab(tabId, btnEl) {
+        document.querySelectorAll('.task-pane').forEach(el => el.classList.remove('active'));
+        document.querySelectorAll('.nav-tab').forEach(el => el.classList.remove('active'));
+        
+        document.getElementById(tabId).classList.add('active');
+        if (btnEl) btnEl.classList.add('active');
+    }
+
+    function exportWorkshopPDF() {
+        updateGlobalScore();
+
+        const dateEl = document.getElementById('pdf-export-date');
+        if (dateEl) {
+            const now = new Date();
+            dateEl.textContent = 'Exported: ' + now.toLocaleDateString('en-GB', {
+                day: '2-digit',
+                month: 'short',
+                year: 'numeric'
+            });
+        }
+
+        document.querySelectorAll('input[type="text"]').forEach(inp => {
+            inp.setAttribute('value', inp.value);
+        });
+
+        window.print();
+    }
+
+    function updateGlobalScore() {
+        const scores = [window.taskScores.r1, window.taskScores.r2, window.taskScores.r3];
+        const completed = scores.filter(s => s !== null);
+
+        let average = 0;
+        let isComplete = (completed.length === 3);
+
+        if (completed.length > 0) {
+            const sum = completed.reduce((a, b) => a + b, 0);
+            average = (sum / completed.length).toFixed(1);
+        }
+
+        const headerText = document.getElementById('header-average-text');
+        const headerBar = document.getElementById('header-progress-bar');
+
+        if (headerText) {
+            headerText.textContent = `${average} / 10 ${isComplete ? '' : '(Provisional)'}`;
+        }
+        if (headerBar) {
+            headerBar.style.width = `${(average / 10) * 100}%`;
+        }
+
+        for (let i = 1; i <= 3; i++) {
+            const valEl = document.getElementById(`res-r${i}-val`);
+            const pillEl = document.getElementById(`res-r${i}-pill`);
+            const s = window.taskScores[`r${i}`];
+
+            if (s !== null) {
+                valEl.textContent = `${s.toFixed(1)} / 10`;
+                pillEl.textContent = 'Completed';
+                pillEl.className = 'status-pill completed';
+            } else {
+                valEl.textContent = '-- / 10';
+                pillEl.textContent = 'Pending';
+                pillEl.className = 'status-pill pending';
+            }
+        }
+
+        const resAvgEl = document.getElementById('res-average-val');
+        const resBadgeEl = document.getElementById('res-status-badge');
+
+        if (resAvgEl) resAvgEl.textContent = `${average} / 10`;
+
+        if (resBadgeEl) {
+            if (!isComplete) {
+                resBadgeEl.textContent = 'PROVISIONAL';
+                resBadgeEl.className = 'final-status-badge provisional';
+            } else if (parseFloat(average) >= 6.5) {
+                resBadgeEl.textContent = 'PASSED (≥ 6.5)';
+                resBadgeEl.className = 'final-status-badge passed';
+            } else {
+                resBadgeEl.textContent = 'NOT PASSED (< 6.5)';
+                resBadgeEl.className = 'final-status-badge not-passed';
+            }
+        }
+
+        const nameInput = document.getElementById('student-name-input');
+        const groupInput = document.getElementById('student-group-input');
+        const studentName = nameInput ? nameInput.value.trim() : '';
+        const studentGroup = groupInput ? groupInput.value.trim() : '';
+
+        const fmtScore = s => (s !== null ? s.toFixed(1) : '--');
+        const breakdownStr = `${fmtScore(window.taskScores.r1)} / ${fmtScore(window.taskScores.r2)} / ${fmtScore(window.taskScores.r3)}`;
+
+        let statusLabel = 'PROVISIONAL';
+        if (!isComplete) {
+            statusLabel = 'PROVISIONAL';
+        } else if (parseFloat(average) >= 6.5) {
+            statusLabel = 'PASSED (>= 6.5)';
+        } else {
+            statusLabel = 'NOT PASSED (< 6.5)';
+        }
+
+        const recNameEl = document.getElementById('rec-student-name');
+        const recGroupEl = document.getElementById('rec-student-group');
+        const recTasksEl = document.getElementById('rec-tasks-breakdown');
+        const recAvgStatusEl = document.getElementById('rec-avg-status');
+        const recTimeEl = document.getElementById('rec-timestamp');
+
+        if (recNameEl) recNameEl.textContent = studentName || 'Not specified';
+        if (recGroupEl) recGroupEl.textContent = studentGroup || '\u2014';
+        if (recTasksEl) recTasksEl.textContent = breakdownStr;
+        if (recAvgStatusEl) recAvgStatusEl.textContent = `${average} / 10 (${statusLabel})`;
+
+        if (completed.length > 0 || studentName) {
+            const now = new Date();
+            if (recTimeEl) {
+                recTimeEl.textContent = now.toLocaleString('en-GB', {
+                    day: '2-digit',
+                    month: 'short',
+                    year: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                });
+            }
+        } else {
+            if (recTimeEl) recTimeEl.textContent = '\u2014';
+        }
+    }
+
+    // Official Answer Key: TASK 1 -> 0A, 1G, 2J, 3B, 4C, 5F, 6H, 7E
+    function checkReading1() {
+        const key = {
+            'r1-q1': 'G',
+            'r1-q2': 'J',
+            'r1-q3': 'B',
+            'r1-q4': 'C',
+            'r1-q5': 'F',
+            'r1-q6': 'H',
+            'r1-q7': 'E'
+        };
+        let count = 0;
+        const total = 7;
+
+        for (let q in key) {
+            const card = document.getElementById(q + '-card');
+            const fb = document.getElementById(q + '-fb');
+            const val = document.getElementById(q + '-select').value;
+
+            card.classList.remove('correct-card', 'incorrect-card');
+
+            if (val === key[q]) {
+                count++;
+                card.classList.add('correct-card');
+                fb.className = 'feedback-msg correct';
+                fb.innerHTML = '✓ Correct! Gap solved: Paragraph ' + key[q];
+            } else {
+                card.classList.add('incorrect-card');
+                fb.className = 'feedback-msg incorrect';
+                fb.innerHTML = '✗ Incorrect. Correct paragraph: ' + key[q];
+            }
+        }
+
+        const score10 = (count / total) * 10;
+        document.getElementById('r1-score').innerHTML = `Task Score: ${count}/${total} (${score10.toFixed(1)} / 10)`;
+        window.taskScores.r1 = score10;
+        updateGlobalScore();
+    }
+
+    function resetReading1() {
+        for (let i = 1; i <= 7; i++) {
+            const sel = document.getElementById(`r1-q${i}-select`);
+            const card = document.getElementById(`r1-q${i}-card`);
+            const fb = document.getElementById(`r1-q${i}-fb`);
+            if (sel) sel.value = '';
+            if (card) card.classList.remove('correct-card', 'incorrect-card');
+            if (fb) { fb.className = ''; fb.innerHTML = ''; }
+        }
+        document.getElementById('r1-score').innerHTML = '';
+        window.taskScores.r1 = null;
+        updateGlobalScore();
+    }
+
+    // Official Answer Key: TASK 2 -> 1H, 2G, 3D, 4J, 5F, 6C, 7K, 8I, 9E
+    function checkReading2() {
+        const key = {
+            'r2-q1': 'H',
+            'r2-q2': 'G',
+            'r2-q3': 'D',
+            'r2-q4': 'J',
+            'r2-q5': 'F',
+            'r2-q6': 'C',
+            'r2-q7': 'K',
+            'r2-q8': 'I',
+            'r2-q9': 'E'
+        };
+        let count = 0;
+        const total = 9;
+
+        for (let q in key) {
+            const card = document.getElementById(q + '-card');
+            const fb = document.getElementById(q + '-fb');
+            const val = document.getElementById(q + '-select').value;
+
+            card.classList.remove('correct-card', 'incorrect-card');
+
+            if (val === key[q]) {
+                count++;
+                card.classList.add('correct-card');
+                fb.className = 'feedback-msg correct';
+                fb.innerHTML = '✓ Correct! (Key: ' + key[q] + ')';
+            } else {
+                card.classList.add('incorrect-card');
+                fb.className = 'feedback-msg incorrect';
+                fb.innerHTML = '✗ Incorrect. Correct heading: ' + key[q];
+            }
+        }
+
+        const score10 = (count / total) * 10;
+        document.getElementById('r2-score').innerHTML = `Task Score: ${count}/${total} (${score10.toFixed(1)} / 10)`;
+        window.taskScores.r2 = score10;
+        updateGlobalScore();
+    }
+
+    function resetReading2() {
+        for (let i = 1; i <= 9; i++) {
+            const sel = document.getElementById(`r2-q${i}-select`);
+            const card = document.getElementById(`r2-q${i}-card`);
+            const fb = document.getElementById(`r2-q${i}-fb`);
+            if (sel) sel.value = '';
+            if (card) card.classList.remove('correct-card', 'incorrect-card');
+            if (fb) { fb.className = ''; fb.innerHTML = ''; }
+        }
+        document.getElementById('r2-score').innerHTML = '';
+        window.taskScores.r2 = null;
+        updateGlobalScore();
+    }
+
+    // Official Answer Key: TASK 3 -> 1)of, 2)which, 3)what, 4)only, 5)no/little, 6)whose, 7)case, 8)over, 9)as
+    function checkReading3() {
+        const key = {
+            'r3-q1': ['of'],
+            'r3-q2': ['which'],
+            'r3-q3': ['what'],
+            'r3-q4': ['only'],
+            'r3-q5': ['no', 'little'],
+            'r3-q6': ['whose'],
+            'r3-q7': ['case'],
+            'r3-q8': ['over'],
+            'r3-q9': ['as']
+        };
+
+        let count = 0;
+        const total = 9;
+        let fbHtml = '<div style="background:#F1F5F9; border:1px solid #CBD5E1; padding:14px 24px; border-radius:0; margin-top:12px;"><strong>Item Breakdown:</strong><ul style="margin:6px 0 0 20px; padding:0;">';
+
+        for (let i = 1; i <= total; i++) {
+            const inputEl = document.getElementById('r3-q' + i);
+            const val = inputEl.value.trim().toLowerCase();
+            const valid = key['r3-q' + i];
+
+            if (valid.includes(val)) {
+                count++;
+                inputEl.style.borderColor = '#16A34A';
+                inputEl.style.backgroundColor = '#F0FDF4';
+                fbHtml += `<li style="color:#15803D;">Gap ${i}: ✓ Correct ("${val}")</li>`;
+            } else {
+                inputEl.style.borderColor = '#DC2626';
+                inputEl.style.backgroundColor = '#FEF2F2';
+                fbHtml += `<li style="color:#B91C1C;">Gap ${i}: ✗ Incorrect (Your answer: "${val || 'empty'}" | Correct: <strong>${valid.join(' / ')}</strong>)</li>`;
+            }
+        }
+
+        fbHtml += '</ul></div>';
+        document.getElementById('r3-feedback-container').innerHTML = fbHtml;
+
+        const score10 = (count / total) * 10;
+        document.getElementById('r3-score').innerHTML = `Task Score: ${count}/${total} (${score10.toFixed(1)} / 10)`;
+        window.taskScores.r3 = score10;
+        updateGlobalScore();
+    }
+
+    function resetReading3() {
+        for (let i = 1; i <= 9; i++) {
+            const inputEl = document.getElementById('r3-q' + i);
+            if (inputEl) {
+                inputEl.value = '';
+                inputEl.style.borderColor = '#CBD5E1';
+                inputEl.style.backgroundColor = '#FFFFFF';
+            }
+        }
+        document.getElementById('r3-feedback-container').innerHTML = '';
+        document.getElementById('r3-score').innerHTML = '';
+        window.taskScores.r3 = null;
+        updateGlobalScore();
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        updateGlobalScore();
+    });
+</script>
+
+</body>
+</html>

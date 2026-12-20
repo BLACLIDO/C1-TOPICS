@@ -1,0 +1,1485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Listening Workshop - Level C1 Advanced (Unit 2: Work & Business)</title>
+    <style>
+
+        :root {
+            --primary-navy: #0F172A;
+            --secondary-navy: #1E293B;
+            --accent-blue: #2563EB;
+            --accent-blue-dark: #1D4ED8;
+            --bg-light: #F8FAFC;
+            --card-border: #E2E8F0;
+            --text-dark: #1E293B;
+            --text-muted: #64748B;
+            --success-green: #16A34A;
+            --success-bg: #F0FDF4;
+            --error-red: #DC2626;
+            --error-bg: #FEF2F2;
+            --post-bg: #FEFCE8;
+            --post-border: #FDE047;
+            --post-dark: #78350F;
+            --post-muted: #854D0E;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            margin: 0;
+            padding: 24px 16px;
+            line-height: 1.55;
+        }
+
+        .workshop-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: #FFFFFF;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+            border: 1px solid var(--card-border);
+            overflow: hidden;
+        }
+
+        .header-banner {
+            background: linear-gradient(135deg, var(--primary-navy) 0%, var(--secondary-navy) 100%);
+            color: #FFFFFF;
+            padding: 28px 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .header-title-area h1 {
+            margin: 6px 0 4px 0;
+            font-size: 1.75rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .learner-name { color: #E2E8F0; font-size: 0.98rem; font-weight: 600; margin-top: 2px; }
+        .header-title-area p {
+            margin: 0;
+            color: #94A3B8;
+            font-size: 0.92rem;
+        }
+
+        .level-badge {
+            background: var(--accent-blue);
+            color: #FFFFFF;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 20px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: inline-block;
+        }
+
+        .header-actions-area {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .btn-pdf-download {
+            background: linear-gradient(135deg, #3B82F6 0%, #2563EB 100%);
+            color: #FFFFFF;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            padding: 12px 18px;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+            transition: all 0.2s ease;
+        }
+
+        .btn-pdf-download:hover {
+            background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 16px rgba(37, 99, 235, 0.45);
+        }
+
+        .btn-pdf-download svg {
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
+        }
+
+        .score-banner-card {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 12px;
+            padding: 14px 20px;
+            min-width: 265px;
+        }
+
+        .score-banner-title {
+            font-size: 0.85rem;
+            color: #CBD5E1;
+            font-weight: 600;
+            margin-bottom: 6px;
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .progress-bar-bg {
+            background: rgba(255, 255, 255, 0.2);
+            height: 8px;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            background: linear-gradient(90deg, #38BDF8 0%, #4ADE80 100%);
+            height: 100%;
+            width: 0%;
+            transition: width 0.35s ease;
+        }
+
+        .nav-tabs {
+            display: flex;
+            background: #F1F5F9;
+            padding: 8px 16px 0 16px;
+            border-bottom: 1px solid var(--card-border);
+            gap: 8px;
+            overflow-x: auto;
+        }
+
+        .nav-tab {
+            background: transparent;
+            border: none;
+            padding: 12px 20px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            cursor: pointer;
+            border-radius: 8px 8px 0 0;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .nav-tab.active {
+            background: #FFFFFF;
+            color: var(--accent-blue);
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.03);
+            border-top: 3px solid var(--accent-blue);
+        }
+
+        .content-area { padding: 32px; }
+
+        @media (max-width: 640px) {
+            .content-area { padding: 20px 16px; }
+            .header-banner { padding: 22px 20px; }
+        }
+
+        .task-pane { display: none; }
+        .task-pane.active { display: block; }
+
+        .task-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #F1F5F9;
+            padding-bottom: 12px;
+        }
+
+        .task-header h2 { margin: 0; font-size: 1.4rem; color: var(--text-dark); }
+        .task-sub { color: var(--text-muted); font-size: 0.9rem; }
+
+        .instruction-box {
+            background: #EFF6FF;
+            border: 1px solid #BFDBFE;
+            border-left: 4px solid var(--accent-blue);
+            padding: 14px 18px;
+            border-radius: 8px;
+            color: #1E40AF;
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+        }
+
+        .audio-box {
+            background: #F1F5F9;
+            border: 1px solid #CBD5E1;
+            border-radius: 10px;
+            padding: 16px 20px;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        .audio-label { font-size: 0.88rem; font-weight: 700; color: var(--primary-navy); }
+        .audio-player { flex: 1 1 260px; width: 100%; }
+
+        .questions-container { display: flex; flex-direction: column; gap: 14px; }
+
+        .question-card {
+            background: #FFFFFF;
+            border: 1px solid var(--card-border);
+            border-radius: 10px;
+            padding: 18px 20px;
+            transition: all 0.2s ease;
+        }
+
+        .question-card.correct-card { border-color: var(--success-green); background: var(--success-bg); }
+        .question-card.incorrect-card { border-color: var(--error-red); background: var(--error-bg); }
+
+        .question-card p.question-prompt, .question-card > p:first-child {
+            margin-top: 0;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .option-list { display: flex; flex-direction: column; gap: 8px; }
+
+        .option-label, .option-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            padding: 6px 10px;
+            border-radius: 6px;
+            transition: background 0.15s ease;
+        }
+
+        .option-label:hover, .option-item:hover { background: #F1F5F9; }
+
+        .feedback-msg {
+            margin-top: 10px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            padding: 6px 10px;
+            border-radius: 6px;
+        }
+
+        .feedback-msg.correct { color: #15803D; background: #DCFCE7; }
+        .feedback-msg.incorrect { color: #B91C1C; background: #FEE2E2; }
+
+        .reading-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 28px;
+            margin-bottom: 24px;
+        }
+
+        @media (max-width: 868px) { .reading-grid { grid-template-columns: 1fr; } }
+
+        .reading-text-pane, .headings-reference, .reference-box {
+            background: #F8FAFC;
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 12px;
+        }
+
+        .questions-pane { display: flex; flex-direction: column; gap: 14px; }
+
+        .match-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .match-select, .gap-input, .completion-input {
+            padding: 7px 10px;
+            border-radius: 6px;
+            border: 1px solid #CBD5E1;
+            font-size: 0.92rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            background: #FFFFFF;
+        }
+
+        .gap-input, .completion-input { width: 175px; max-width: 100%; }
+        .completion-line { margin: 0 0 10px 0; font-weight: 500; }
+
+        .btn-group {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 22px;
+            margin-bottom: 20px;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-primary { background: var(--accent-blue); color: #FFFFFF; }
+        .btn-primary:hover { background: var(--accent-blue-dark); }
+        .btn-secondary { background: #64748B; color: #FFFFFF; }
+        .btn-secondary:hover { background: #475569; }
+
+        .score-display {
+            font-weight: 700;
+            font-size: 1rem;
+            color: var(--primary-navy);
+            margin-left: 6px;
+        }
+
+        .post-activity-card {
+            width: 100%;
+            background-color: var(--post-bg);
+            border: 2px solid var(--post-border);
+            border-radius: 12px;
+            padding: 22px 26px;
+            box-sizing: border-box;
+            margin-top: 28px;
+            clear: both;
+        }
+
+        .pill-badge {
+            display: inline-block;
+            background-color: var(--post-muted);
+            color: #FFFFFF;
+            font-size: 0.72rem;
+            font-weight: 800;
+            padding: 4px 10px;
+            border-radius: 12px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .post-title {
+            margin: 0 0 10px 0;
+            color: var(--post-dark);
+            font-size: 1.15rem;
+            font-weight: 700;
+        }
+
+        .post-topic {
+            margin: 0 0 8px 0;
+            color: var(--post-dark);
+            font-size: 1rem;
+            font-weight: 700;
+        }
+
+        .post-intro {
+            margin: 0 0 12px 0;
+            color: var(--post-muted);
+            font-size: 0.95rem;
+            font-style: italic;
+        }
+
+        .discussion-questions {
+            margin: 0 0 16px 20px;
+            padding: 0;
+            color: var(--post-dark);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .discussion-questions li { margin-bottom: 8px; }
+
+        .vocab-section {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            padding-top: 12px;
+            border-top: 1px dashed var(--post-border);
+        }
+
+        .vocab-badge {
+            background-color: #FEF08A;
+            color: var(--post-dark);
+            font-size: 0.8rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+
+        .vocab-chips { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+        .chip {
+            background-color: #FFFFFF;
+            color: var(--post-dark);
+            border: 1px solid var(--post-border);
+            font-size: 0.83rem;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 6px;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+        }
+
+        .results-panel-card {
+            background: #FFFFFF;
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            padding: 24px;
+        }
+
+        .results-panel-card h3 {
+            margin-top: 0;
+            color: var(--primary-navy);
+            font-size: 1.35rem;
+        }
+
+        .scores-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 18px;
+            margin-bottom: 24px;
+        }
+
+        .score-tile {
+            background: #F8FAFC;
+            border: 1px solid var(--card-border);
+            padding: 18px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .score-tile-name {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .score-tile-val {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--primary-navy);
+        }
+
+        .status-pill {
+            display: inline-block;
+            margin-top: 8px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 10px;
+        }
+
+        .status-pill.pending { background: #E2E8F0; color: #475569; }
+        .status-pill.completed { background: #DCFCE7; color: #15803D; }
+
+        .final-summary-box {
+            background: #F0F9FF;
+            border: 1px solid #BAE6FD;
+            padding: 20px 24px;
+            border-radius: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .final-status-badge {
+            font-size: 1rem;
+            font-weight: 800;
+            padding: 8px 18px;
+            border-radius: 20px;
+            color: #FFFFFF;
+        }
+
+        .final-status-badge.passed { background: #16A34A; }
+        .final-status-badge.not-passed { background: #DC2626; }
+        .final-status-badge.provisional { background: #D97706; }
+
+        /* Student Submission Receipt Card */
+        .student-receipt-box {
+            margin-top: 24px;
+            background: #F8FAFC;
+            border: 1.5px solid #CBD5E1;
+            border-radius: 12px;
+            padding: 20px 24px;
+        }
+
+        .student-receipt-box h4 {
+            margin: 0 0 14px 0;
+            color: var(--primary-navy);
+            font-size: 1.05rem;
+            font-weight: 800;
+        }
+
+        .student-fields-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 14px;
+            margin-bottom: 16px;
+        }
+
+        .student-field-group label {
+            display: block;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 6px;
+        }
+
+        .student-field-group input {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 9px 12px;
+            border: 1px solid #CBD5E1;
+            border-radius: 8px;
+            font-size: 0.92rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            background: #FFFFFF;
+        }
+
+        .receipt-summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 10px 18px;
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            border-radius: 10px;
+            padding: 14px 16px;
+            font-size: 0.88rem;
+        }
+
+        .receipt-item span {
+            color: var(--text-muted);
+            display: block;
+            font-size: 0.76rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .receipt-item strong {
+            color: var(--primary-navy);
+            font-size: 0.95rem;
+        }
+
+        .print-only-meta {
+            display: none;
+        }
+
+        /* ==========================================================================
+           DEDICATED PRINT / PDF EXPORT STYLESHEET
+           ========================================================================== */
+        @media print {
+            @page {
+                size: A4 portrait;
+                margin: 14mm 14mm 16mm 14mm;
+            }
+
+            * {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+
+            body {
+                background: #FFFFFF !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                font-size: 10.2pt;
+                color: #1E293B;
+            }
+
+            .workshop-container {
+                max-width: 100% !important;
+                box-shadow: none !important;
+                border: none !important;
+                border-radius: 0 !important;
+                overflow: visible !important;
+            }
+
+            .header-banner {
+                border-radius: 12px !important;
+                padding: 20px 24px !important;
+                margin-bottom: 18px !important;
+                page-break-inside: avoid !important;
+                break-inside: avoid !important;
+            }
+
+            .header-actions-area,
+            .btn-pdf-download,
+            .nav-tabs,
+            .btn-group {
+                display: none !important;
+            }
+
+            .print-only-meta {
+                display: flex !important;
+                justify-content: space-between;
+                align-items: center;
+                background: #F1F5F9;
+                border: 1px solid #CBD5E1;
+                border-radius: 8px;
+                padding: 8px 14px;
+                margin-bottom: 18px;
+                font-size: 8.5pt;
+                color: #475569;
+                font-weight: 600;
+                page-break-inside: avoid !important;
+                break-inside: avoid !important;
+            }
+
+            .content-area {
+                padding: 0 !important;
+            }
+
+            .task-pane {
+                display: block !important;
+                margin-bottom: 24px !important;
+            }
+
+            #listening-task2,
+            #listening-task3,
+            #listening-results {
+                page-break-before: always !important;
+                break-before: page !important;
+            }
+
+            p, li, .question-card {
+                orphans: 3;
+                widows: 3;
+            }
+
+            .task-header {
+                display: block !important;
+            }
+
+            h1, h2, h3, h4,
+            .task-header,
+            .vocab-badge,
+            .vocab-section {
+                page-break-after: avoid !important;
+                break-after: avoid !important;
+                page-break-inside: avoid !important;
+                break-inside: avoid !important;
+            }
+
+            .task-header + .instruction-box,
+            .pill-badge + .post-title {
+                page-break-before: avoid !important;
+                break-before: avoid !important;
+                page-break-after: avoid !important;
+                break-after: avoid !important;
+            }
+
+            .task-header {
+                margin-bottom: 12px !important;
+                padding-bottom: 8px !important;
+                border-bottom: 2px solid #2563EB !important;
+            }
+
+            .task-header h2 {
+                font-size: 13.5pt !important;
+                color: #0F172A !important;
+            }
+
+            .instruction-box {
+                padding: 10px 14px !important;
+                margin-bottom: 14px !important;
+                font-size: 9.5pt !important;
+                page-break-inside: avoid !important;
+                break-inside: avoid !important;
+                page-break-after: avoid !important;
+                break-after: avoid !important;
+            }
+
+            .audio-box {
+                padding: 10px 14px !important;
+                margin-bottom: 14px !important;
+                page-break-inside: avoid !important;
+                break-inside: avoid !important;
+            }
+
+            .reading-grid {
+                display: block !important;
+                margin-bottom: 14px !important;
+            }
+
+            .reference-box {
+                padding: 16px 20px !important;
+                background: #F8FAFC !important;
+                border: 1px solid #CBD5E1 !important;
+                border-radius: 10px !important;
+            }
+
+            .question-card,
+            .post-activity-card,
+            .results-panel-card,
+            .score-tile,
+            .final-summary-box,
+            .student-receipt-box,
+            .receipt-summary-grid {
+                page-break-inside: avoid !important;
+                break-inside: avoid !important;
+            }
+
+            .question-card {
+                padding: 11px 13px !important;
+                border: 1px solid #CBD5E1 !important;
+            }
+
+            .question-card p.question-prompt,
+            .question-card > p:first-child {
+                font-size: 9.5pt !important;
+                margin-bottom: 6px !important;
+            }
+
+            .option-label {
+                font-size: 9pt !important;
+                padding: 2px 4px !important;
+                margin-bottom: 3px !important;
+            }
+
+            .gap-input,
+            .completion-input,
+            .student-field-group input {
+                border: none !important;
+                border-bottom: 1.5px solid #2563EB !important;
+                border-radius: 0 !important;
+                padding: 1px 4px !important;
+                background: transparent !important;
+            }
+
+            .post-activity-card {
+                padding: 14px 18px !important;
+                margin-top: 14px !important;
+                border-width: 1.5px !important;
+            }
+
+            .post-title {
+                font-size: 10.5pt !important;
+            }
+
+            .discussion-questions {
+                font-size: 9.2pt !important;
+                margin-bottom: 10px !important;
+            }
+
+            .vocab-section {
+                margin-top: 8px !important;
+                padding-top: 8px !important;
+            }
+
+            .scores-grid {
+                grid-template-columns: repeat(3, 1fr) !important;
+                gap: 12px !important;
+            }
+        }
+    </style>
+</head>
+<body>
+<main class="workshop-container">
+    <header class="header-banner">
+        <div class="header-title-area">
+            <span class="level-badge">LEVEL C1 ADVANCED • WORK & BUSINESS</span>
+            <h1>Listening Workshop</h1>
+            <div class="learner-name">Blanca Climent Domínguez</div>
+        </div>
+        <div class="header-actions-area">
+            <button type="button" class="btn-pdf-download" onclick="exportWorkshopPDF()" title="Download complete workshop and results as a styled PDF">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="7 10 12 15 17 10"></polyline>
+                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                <span>Download PDF</span>
+            </button>
+            <div class="score-banner-card">
+                <div class="score-banner-title">
+                    <span>Listening Average:</span>
+                    <strong id="header-average-text">0.0 / 10 (Provisional)</strong>
+                </div>
+                <div class="progress-bar-bg">
+                    <div class="progress-bar-fill" id="header-progress-bar"></div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Print-only Document Metadata Strip -->
+    <div class="print-only-meta">
+        <span>Complete C1 Advanced Listening Dossier (Work &amp; Business) • Tasks 1–3, Discussion Prompts &amp; Performance Report</span>
+        <span id="pdf-export-date"></span>
+    </div>
+
+    <nav class="nav-tabs" role="tablist" aria-label="Listening Workshop Navigation">
+        <button type="button" class="nav-tab active" data-tab="listening-task1" onclick="switchTab('listening-task1', this)">Listening Task 1</button>
+        <button type="button" class="nav-tab" data-tab="listening-task2" onclick="switchTab('listening-task2', this)">Listening Task 2</button>
+        <button type="button" class="nav-tab" data-tab="listening-task3" onclick="switchTab('listening-task3', this)">Listening Task 3</button>
+        <button type="button" class="nav-tab" data-tab="listening-results" onclick="switchTab('listening-results', this)">&#128202; Results Panel</button>
+    </nav>
+
+    <div class="content-area">
+        <section id="listening-task1" class="task-pane active">
+            <div class="task-header">
+                <h2>Listening Task 1: Multiple Choice</h2>
+                <span class="task-sub">Questions (1–6)</span>
+            </div>
+            <div class="instruction-box">
+                Read through questions 1–6, listen to the interview with Diana McLeod, and choose the answer (A, B, C or D) which fits best according to what you hear.
+            </div>
+            <div class="audio-box">
+                <span class="audio-label">&#127911; Audio Track 1 — Interview on Happiness at Work</span>
+                <audio controls class="audio-player" src="audio/listening1.mp3"></audio>
+            </div>
+            <div class="questions-container" id="panel-l1"></div>
+            <div class="btn-group">
+                <button type="button" class="btn btn-primary" onclick="checkTask1()">Check Answers</button>
+                <button type="button" class="btn btn-secondary" onclick="resetTask1()">Try Again</button>
+                <div id="task-score-banner-1" class="score-display"></div>
+            </div>
+            <div class="post-activity-card">
+                <span class="pill-badge">PAIR WORK / DISCUSSION ROOM</span>
+                <h3 class="post-title">Topic Discussion</h3>
+                <ol class="discussion-questions">
+                    <li>Do you agree with Diana that working for a small business often brings higher job satisfaction than working for a large corporation?</li>
+                    <li>In your view, what matters more in the long run for fulfilment at work: financial incentives or feeling that your work benefits others?</li>
+                </ol>
+                <div class="vocab-section">
+                    <span class="vocab-badge">Useful C1 Vocab:</span>
+                    <div class="vocab-chips">
+                        <span class="chip">job insecurity</span>
+                        <span class="chip">with your nose to the grindstone</span>
+                        <span class="chip">in control of your own destiny</span>
+                        <span class="chip">the carrot and stick approach</span>
+                        <span class="chip">make a positive difference</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="listening-task2" class="task-pane">
+            <div class="task-header">
+                <h2>Listening Task 2: Dual Matching (Occupation &amp; Attitude)</h2>
+                <span class="task-sub">Speakers (1–5)</span>
+            </div>
+            <div class="instruction-box">
+                Listen to five speakers talking about changes in working hours. For each speaker (1–5), choose their occupation (A–H) and the attitude/feeling they express (A–H).
+            </div>
+            <div class="audio-box">
+                <span class="audio-label">&#127911; Audio Track 2 — Five Speakers on 24-Hour Working</span>
+                <audio controls class="audio-player" src="audio/listening2.mp3"></audio>
+            </div>
+            <div class="questions-container" id="panel-l2"></div>
+            <div class="btn-group">
+                <button type="button" class="btn btn-primary" onclick="checkTask2()">Check Answers</button>
+                <button type="button" class="btn btn-secondary" onclick="resetTask2()">Try Again</button>
+                <div id="task-score-banner-2" class="score-display"></div>
+            </div>
+            <div class="post-activity-card">
+                <span class="pill-badge">PAIR WORK / DISCUSSION ROOM</span>
+                <h3 class="post-title">Topic Discussion</h3>
+                <ol class="discussion-questions">
+                    <li>How would a shift towards round-the-clock working hours affect your daily routine, family life, or commuting experience?</li>
+                    <li>When working hours become more flexible or continuous, how can employers protect workers from unfair treatment or health strain?</li>
+                </ol>
+                <div class="vocab-section">
+                    <span class="vocab-badge">Useful C1 Vocab:</span>
+                    <div class="vocab-chips">
+                        <span class="chip">24-hour working</span>
+                        <span class="chip">possible personal benefits</span>
+                        <span class="chip">impact on family life</span>
+                        <span class="chip">unfair treatment of employees</span>
+                        <span class="chip">round-the-clock schedule</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="listening-task3" class="task-pane">
+            <div class="task-header">
+                <h2>Listening Task 3: Note Completion</h2>
+                <span class="task-sub">Statements (1–12)</span>
+            </div>
+            <div class="instruction-box">
+                Listen to the report about Uber Eats and virtual restaurants. Complete statements 1–12 using information from the recording (maximum of three words or numbers per gap).
+            </div>
+            <div class="audio-box">
+                <span class="audio-label">&#127911; Audio Track 3 — Report on Uber Eats &amp; Virtual Restaurants</span>
+                <audio controls class="audio-player" src="audio/listening3.mp3"></audio>
+            </div>
+            <div class="questions-container" id="panel-l3"></div>
+            <div class="btn-group">
+                <button type="button" class="btn btn-primary" onclick="checkTask3()">Check Answers</button>
+                <button type="button" class="btn btn-secondary" onclick="resetTask3()">Try Again</button>
+                <div id="task-score-banner-3" class="score-display"></div>
+            </div>
+            <div class="post-activity-card">
+                <span class="pill-badge">PAIR WORK / DISCUSSION ROOM</span>
+                <h3 class="post-title">Topic Discussion</h3>
+                <ol class="discussion-questions">
+                    <li>Would you order food from a "virtual restaurant" operating out of an existing bakery or restaurant kitchen? Why or why not?</li>
+                    <li>How do delivery platforms like Uber Eats balance convenience for customers against profit margins for local restaurants?</li>
+                </ol>
+                <div class="vocab-section">
+                    <span class="vocab-badge">Useful C1 Vocab:</span>
+                    <div class="vocab-chips">
+                        <span class="chip">virtual restaurant</span>
+                        <span class="chip">unmet demand</span>
+                        <span class="chip">means of transport</span>
+                        <span class="chip">credit card fees</span>
+                        <span class="chip">dining in</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="listening-results" class="task-pane">
+            <div class="results-panel-card">
+                <h3>&#128202; Results Panel</h3>
+                <p style="color:#64748B; margin-bottom:20px;">Detailed breakdown of your performance across the three listening tasks.</p>
+
+                <div class="scores-grid">
+                    <div class="score-tile">
+                        <div class="score-tile-name">Listening Task 1</div>
+                        <div class="score-tile-val" id="res-l1-val">-- / 10</div>
+                        <span class="status-pill pending" id="res-l1-pill">Pending</span>
+                    </div>
+                    <div class="score-tile">
+                        <div class="score-tile-name">Listening Task 2</div>
+                        <div class="score-tile-val" id="res-l2-val">-- / 10</div>
+                        <span class="status-pill pending" id="res-l2-pill">Pending</span>
+                    </div>
+                    <div class="score-tile">
+                        <div class="score-tile-name">Listening Task 3</div>
+                        <div class="score-tile-val" id="res-l3-val">-- / 10</div>
+                        <span class="status-pill pending" id="res-l3-pill">Pending</span>
+                    </div>
+                </div>
+
+                <div class="final-summary-box">
+                    <div>
+                        <div style="font-size:0.9rem; color:#0369A1; font-weight:700;">LISTENING SECTION AVERAGE</div>
+                        <div style="font-size:1.8rem; font-weight:800; color:#0F172A;" id="res-average-val">0.0 / 10</div>
+                    </div>
+                    <div>
+                        <span class="final-status-badge provisional" id="res-status-badge">PROVISIONAL</span>
+                    </div>
+                </div>
+
+                <div class="student-receipt-box" id="student-receipt-panel">
+                    <h4>&#128221; Student Submission Receipt</h4>
+                    <div class="student-fields-grid">
+                        <div class="student-field-group">
+                            <label for="student-name-input">Student Full Name</label>
+                            <input type="text" id="student-name-input" placeholder="e.g. Ana García López" oninput="updateGlobalScore()">
+                        </div>
+                        <div class="student-field-group">
+                            <label for="student-group-input">Group / Class (Optional)</label>
+                            <input type="text" id="student-group-input" placeholder="e.g. C1.2A - Evening" oninput="updateGlobalScore()">
+                        </div>
+                    </div>
+
+                    <div class="receipt-summary-grid">
+                        <div class="receipt-item">
+                            <span>Student</span>
+                            <strong id="rec-student-name">Not specified</strong>
+                        </div>
+                        <div class="receipt-item">
+                            <span>Group</span>
+                            <strong id="rec-student-group">—</strong>
+                        </div>
+                        <div class="receipt-item">
+                            <span>Task 1 / Task 2 / Task 3</span>
+                            <strong id="rec-tasks-breakdown">-- / -- / --</strong>
+                        </div>
+                        <div class="receipt-item">
+                            <span>Average &amp; Status</span>
+                            <strong id="rec-avg-status">0.0 / 10 (PROVISIONAL)</strong>
+                        </div>
+                        <div class="receipt-item">
+                            <span>Date &amp; Time</span>
+                            <strong id="rec-timestamp">—</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+</main>
+
+<script>
+    window.taskScores = { l1: null, l2: null, l3: null };
+
+    function switchTab(tabId, triggerEl) {
+        document.querySelectorAll('.task-pane').forEach(pane => pane.classList.remove('active'));
+        document.querySelectorAll('.nav-tab').forEach(tab => tab.classList.remove('active'));
+        const target = document.getElementById(tabId);
+        if (target) target.classList.add('active');
+        const activeBtn = triggerEl || document.querySelector(`.nav-tab[data-tab="${tabId}"]`);
+        if (activeBtn) activeBtn.classList.add('active');
+    }
+
+    function syncPrintReceipt() {
+        updateGlobalScore();
+
+        const dateEl = document.getElementById('pdf-export-date');
+        if (dateEl) {
+            const now = new Date();
+            dateEl.textContent = 'Exported: ' + now.toLocaleDateString('en-GB', {
+                day: '2-digit',
+                month: 'short',
+                year: 'numeric'
+            });
+        }
+
+        // Sync live text input values into value attributes so print snapshots preserve text cleanly
+        document.querySelectorAll('input[type="text"]').forEach(inp => {
+            inp.setAttribute('value', inp.value);
+        });
+    }
+
+    function exportWorkshopPDF() {
+        syncPrintReceipt();
+        window.print();
+    }
+
+    function updateGlobalScore() {
+        const scores = [window.taskScores.l1, window.taskScores.l2, window.taskScores.l3];
+        const completed = scores.filter(s => typeof s === 'number' && !Number.isNaN(s));
+        const isComplete = completed.length === 3;
+        const avgNum = completed.length > 0 ? (completed.reduce((a, b) => a + b, 0) / completed.length) : 0;
+        const avgStr = avgNum.toFixed(1);
+
+        const headerText = document.getElementById('header-average-text');
+        const headerBar = document.getElementById('header-progress-bar');
+        if (headerText) headerText.textContent = `${avgStr} / 10 ${isComplete ? '' : '(Provisional)'}`.trim();
+        if (headerBar) headerBar.style.width = `${(avgNum / 10) * 100}%`;
+
+        for (let i = 1; i <= 3; i++) {
+            const valEl = document.getElementById(`res-l${i}-val`);
+            const pillEl = document.getElementById(`res-l${i}-pill`);
+            const s = window.taskScores[`l${i}`];
+            if (valEl && pillEl) {
+                if (typeof s === 'number' && !Number.isNaN(s)) {
+                    valEl.textContent = `${s.toFixed(1)} / 10`;
+                    pillEl.textContent = 'Completed';
+                    pillEl.className = 'status-pill completed';
+                } else {
+                    valEl.textContent = '-- / 10';
+                    pillEl.textContent = 'Pending';
+                    pillEl.className = 'status-pill pending';
+                }
+            }
+        }
+
+        const resAvgEl = document.getElementById('res-average-val');
+        const resBadgeEl = document.getElementById('res-status-badge');
+        if (resAvgEl) resAvgEl.textContent = `${avgStr} / 10`;
+
+        let statusLabel = 'PROVISIONAL';
+        if (resBadgeEl) {
+            if (!isComplete) {
+                statusLabel = 'PROVISIONAL';
+                resBadgeEl.textContent = 'PROVISIONAL';
+                resBadgeEl.className = 'final-status-badge provisional';
+            } else if (parseFloat(avgStr) >= 6.5) {
+                statusLabel = 'PASSED (>= 6.5)';
+                resBadgeEl.textContent = 'PASSED';
+                resBadgeEl.className = 'final-status-badge passed';
+            } else {
+                statusLabel = 'NOT PASSED (< 6.5)';
+                resBadgeEl.textContent = 'NOT PASSED';
+                resBadgeEl.className = 'final-status-badge not-passed';
+            }
+        }
+
+        // Update Student Submission Receipt
+        const nameInput = document.getElementById('student-name-input');
+        const groupInput = document.getElementById('student-group-input');
+        const studentName = nameInput ? nameInput.value.trim() : '';
+        const studentGroup = groupInput ? groupInput.value.trim() : '';
+
+        const fmtScore = s => (typeof s === 'number' && !Number.isNaN(s) ? s.toFixed(1) : '--');
+        const breakdownStr = `${fmtScore(window.taskScores.l1)} / ${fmtScore(window.taskScores.l2)} / ${fmtScore(window.taskScores.l3)}`;
+
+        const recNameEl = document.getElementById('rec-student-name');
+        const recGroupEl = document.getElementById('rec-student-group');
+        const recTasksEl = document.getElementById('rec-tasks-breakdown');
+        const recAvgStatusEl = document.getElementById('rec-avg-status');
+        const recTimeEl = document.getElementById('rec-timestamp');
+
+        if (recNameEl) recNameEl.textContent = studentName || 'Not specified';
+        if (recGroupEl) recGroupEl.textContent = studentGroup || '—';
+        if (recTasksEl) recTasksEl.textContent = breakdownStr;
+        if (recAvgStatusEl) recAvgStatusEl.textContent = `${avgStr} / 10 (${statusLabel})`;
+
+        if (completed.length > 0 || studentName) {
+            const now = new Date();
+            if (recTimeEl) {
+                recTimeEl.textContent = now.toLocaleString('en-GB', {
+                    day: '2-digit',
+                    month: 'short',
+                    year: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                });
+            }
+        } else {
+            if (recTimeEl) recTimeEl.textContent = '—';
+        }
+    }
+
+
+    const L1_QUESTIONS = [
+      {
+        id: 1,
+        q: '1. What does Diana say the results of the survey show about teaching as a career?',
+        options: {
+          A: 'A. Teachers find their work makes them happy.',
+          B: 'B. People working in the media are a lot less happy than teachers.',
+          C: "C. Teaching doesn't offer opportunities for creativity.",
+          D: 'D. Teachers find their work stimulating.'
+        },
+        answer: 'D'
+      },
+      {
+        id: 2,
+        q: '2. According to Diana, which cause of unhappiness at work is rising?',
+        options: {
+          A: 'A. fear of being sacked',
+          B: 'B. not having many friends at work',
+          C: 'C. having to move to an unfamiliar place',
+          D: 'D. being obliged to do overtime'
+        },
+        answer: 'A'
+      },
+      {
+        id: 3,
+        q: '3. Diana says job satisfaction is better in small and medium-sized businesses because',
+        options: {
+          A: 'A. employers are much stricter about bullying.',
+          B: 'B. employers treat staff as individuals.',
+          C: "C. employers don't demand as much from staff.",
+          D: 'D. employers run lots of staff training programmes.'
+        },
+        answer: 'B'
+      },
+      {
+        id: 4,
+        q: '4. Diana says people who are thinking of becoming self-employed should',
+        options: {
+          A: "A. make sure they've got enough money first.",
+          B: 'B. learn to take responsibility for their own decisions.',
+          C: 'C. try to keep at least one day a week free.',
+          D: 'D. be prepared to work longer hours.'
+        },
+        answer: 'D'
+      },
+      {
+        id: 5,
+        q: '5. Diana says bonus payments sometimes fail to give workers a sense of satisfaction because',
+        options: {
+          A: 'A. they only provide for the bare essentials.',
+          B: 'B. they are not always seen as a reward for good work.',
+          C: 'C. there is no element of surprise.',
+          D: 'D. employers use them to make people work harder.'
+        },
+        answer: 'B'
+      },
+      {
+        id: 6,
+        q: '6. Diana thinks the secret to success at work is',
+        options: {
+          A: 'A. making sure that your work is noticed.',
+          B: 'B. getting into a position of authority.',
+          C: 'C. benefitting others through your work.',
+          D: 'D. doing work that is creative.'
+        },
+        answer: 'C'
+      }
+    ];
+
+    const L2_OCCUPATIONS = {
+      A: 'teacher',
+      B: 'child-minder',
+      C: 'journalist',
+      D: 'dentist',
+      E: 'businessperson',
+      F: 'taxi-driver',
+      G: 'artist',
+      H: 'vet'
+    };
+
+    const L2_FEELINGS = {
+      A: 'indifference to the changes in working hours',
+      B: 'enthusiasm about the effect on traffic',
+      C: 'interest in possible personal benefits',
+      D: 'disbelief that 24-hour working will happen',
+      E: 'acceptance that 24-hour working is necessary',
+      F: "concern about people's health",
+      G: 'anger about the possible impact on family life',
+      H: 'suspicion about the possible unfair treatment of employees'
+    };
+
+    const L2_SPEAKERS = [
+      { speaker: 1, occ: 'A', feeling: 'D' },
+      { speaker: 2, occ: 'E', feeling: 'H' },
+      { speaker: 3, occ: 'H', feeling: 'A' },
+      { speaker: 4, occ: 'C', feeling: 'B' },
+      { speaker: 5, occ: 'F', feeling: 'F' }
+    ];
+
+    const L3_ITEMS = [
+      { num: 1, prefix: 'Uber Eats says it is helping restaurants', suffix: 'their businesses.', accepted: ['grow'] },
+      { num: 2, prefix: 'La Gran Via Bakery was founded in', suffix: '.', accepted: ['1978'] },
+      { num: 3, prefix: 'Behind the pastry counter, there is a little grill with', suffix: 'patties sizzling.', accepted: ['meat'] },
+      { num: 4, prefix: 'The owner, Betsy Leyva, decided to', suffix: 'a virtual restaurant.', accepted: ['set up', 'open'] },
+      { num: 5, prefix: 'At Brooklyn Burger House,', suffix: 'have increased by about 30%.', accepted: ['sales'] },
+      { num: 6, prefix: 'Elyse Propis explains that Uber Eats identifies restaurants where there is unmet', suffix: '.', accepted: ['demand'] },
+      { num: 7, prefix: 'Daniela Galarza notes that for restaurants,', suffix: 'has always been an issue.', accepted: ['delivery'] },
+      { num: 8, prefix: 'Restaurants have to figure out whether to supply employees with some kind of', suffix: '.', accepted: ['means of transport', 'vehicle'] },
+      { num: 9, prefix: 'Jay Jerrier points out that profits on any restaurant are', suffix: '.', accepted: ['thin'] },
+      { num: 10, prefix: 'Customers have to pay for delivery, service and credit card', suffix: '.', accepted: ['fees'] },
+      { num: 11, prefix: 'Jerrier says that delivery is never as', suffix: 'as dining in.', accepted: ['profitable'] },
+      { num: 12, prefix: 'He wonders whether the American tradition of', suffix: 'at weekends is disappearing.', accepted: ['dining out', 'eating out'] }
+    ];
+
+    function renderTask1() {
+      const container = document.getElementById('panel-l1');
+      container.innerHTML = L1_QUESTIONS.map(item => `
+        <div class="question-card" id="l1-box-${item.id}">
+          <p class="question-prompt">${item.q}</p>
+          <div class="option-list">
+            ${['A', 'B', 'C', 'D'].map(opt => `
+              <label class="option-label">
+                <input type="radio" name="l1-q${item.id}" value="${opt}" />
+                <span>${item.options[opt]}</span>
+              </label>
+            `).join('')}
+          </div>
+          <div id="l1-fb-${item.id}"></div>
+        </div>
+      `).join('');
+    }
+
+    function renderTask2() {
+      const occEntries = Object.entries(L2_OCCUPATIONS)
+        .map(([letter, text]) => `<li><strong>${letter}</strong> ${text}</li>`)
+        .join('');
+      const feelEntries = Object.entries(L2_FEELINGS)
+        .map(([letter, text]) => `<li><strong>${letter}</strong> ${text}</li>`)
+        .join('');
+      const occOpts = Object.keys(L2_OCCUPATIONS).map(k => `<option value="${k}">${k}</option>`).join('');
+      const feelOpts = Object.keys(L2_FEELINGS).map(k => `<option value="${k}">${k}</option>`).join('');
+
+      const rowsHtml = L2_SPEAKERS.map(sp => `
+        <div class="question-card" id="l2-row-${sp.speaker}">
+          <div class="match-row">
+            <strong>Speaker ${sp.speaker}</strong>
+            <div style="display:flex; gap:12px; flex-wrap:wrap;">
+              <label>
+                Occupation (A&ndash;H):
+                <select class="match-select" id="l2-occ-${sp.speaker}">
+                  <option value="">-- Select --</option>
+                  ${occOpts}
+                </select>
+              </label>
+              <label>
+                Attitude / Feeling (A&ndash;H):
+                <select class="match-select" id="l2-feel-${sp.speaker}">
+                  <option value="">-- Select --</option>
+                  ${feelOpts}
+                </select>
+              </label>
+            </div>
+          </div>
+          <div id="l2-fb-${sp.speaker}"></div>
+        </div>
+      `).join('');
+
+      document.getElementById('panel-l2').innerHTML = `
+        <div class="reading-grid">
+          <div class="reference-box">
+            <h4 style="margin-top:0;">Task One: Occupations (A&ndash;H)</h4>
+            <ul style="list-style:none; margin:0; padding:0; line-height:1.7;">${occEntries}</ul>
+          </div>
+          <div class="reference-box">
+            <h4 style="margin-top:0;">Task Two: Attitudes / Feelings (A&ndash;H)</h4>
+            <ul style="list-style:none; margin:0; padding:0; line-height:1.7;">${feelEntries}</ul>
+          </div>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:12px;">
+          ${rowsHtml}
+        </div>
+      `;
+    }
+
+    function renderTask3() {
+      const itemsHtml = L3_ITEMS.map(item => `
+        <div class="question-card" id="l3-item-${item.num}">
+          <p class="completion-line">
+            <strong>(${item.num})</strong> ${item.prefix}
+            <input type="text" class="gap-input" id="l3-q${item.num}" autocomplete="off" aria-label="Statement ${item.num}" />
+            ${item.suffix}
+          </p>
+          <div id="l3-fb-${item.num}"></div>
+        </div>
+      `).join('');
+
+      document.getElementById('panel-l3').innerHTML = `
+        <div class="reference-box">
+          <h4 style="margin-top:0;">Uber Eats Services &mdash; Report Notes</h4>
+          <div style="display:flex; flex-direction:column; gap:10px;">${itemsHtml}</div>
+        </div>
+      `;
+    }
+
+    function checkTask1() {
+      let correctCount = 0;
+      const total = L1_QUESTIONS.length;
+      L1_QUESTIONS.forEach(item => {
+        const checked = document.querySelector(`input[name="l1-q${item.id}"]:checked`);
+        const userAns = checked ? checked.value : '';
+        const box = document.getElementById(`l1-box-${item.id}`);
+        const fb = document.getElementById(`l1-fb-${item.id}`);
+        box.classList.remove('correct-card', 'incorrect-card');
+        if (userAns === item.answer) {
+          correctCount++;
+          box.classList.add('correct-card');
+          fb.className = 'feedback-msg correct';
+          fb.textContent = `✓ Correct! (${item.answer})`;
+        } else {
+          box.classList.add('incorrect-card');
+          fb.className = 'feedback-msg incorrect';
+          fb.textContent = `✗ Incorrect (Your answer: ${userAns || 'None'} | Correct answer: ${item.answer})`;
+        }
+      });
+      const score = (correctCount / total) * 10;
+      window.taskScores.l1 = score;
+      document.getElementById('task-score-banner-1').textContent = `Task Score: ${score.toFixed(1)} / 10 (${correctCount}/${total})`;
+      updateGlobalScore();
+    }
+
+    function resetTask1() {
+      L1_QUESTIONS.forEach(item => {
+        document.querySelectorAll(`input[name="l1-q${item.id}"]`).forEach(el => { el.checked = false; });
+        const box = document.getElementById(`l1-box-${item.id}`);
+        const fb = document.getElementById(`l1-fb-${item.id}`);
+        box.classList.remove('correct-card', 'incorrect-card');
+        fb.className = '';
+        fb.textContent = '';
+      });
+      window.taskScores.l1 = null;
+      document.getElementById('task-score-banner-1').textContent = '';
+      updateGlobalScore();
+    }
+
+    function checkTask2() {
+      let correctParts = 0;
+      const totalParts = L2_SPEAKERS.length * 2;
+      L2_SPEAKERS.forEach(sp => {
+        const occVal = document.getElementById(`l2-occ-${sp.speaker}`).value;
+        const feelVal = document.getElementById(`l2-feel-${sp.speaker}`).value;
+        const row = document.getElementById(`l2-row-${sp.speaker}`);
+        const fb = document.getElementById(`l2-fb-${sp.speaker}`);
+        const occOk = occVal === sp.occ;
+        const feelOk = feelVal === sp.feeling;
+        if (occOk) correctParts++;
+        if (feelOk) correctParts++;
+        row.classList.remove('correct-card', 'incorrect-card');
+        if (occOk && feelOk) {
+          row.classList.add('correct-card');
+          fb.className = 'feedback-msg correct';
+          fb.textContent = `✓ Correct! (Occupation: ${sp.occ}, Attitude: ${sp.feeling})`;
+        } else {
+          row.classList.add('incorrect-card');
+          fb.className = 'feedback-msg incorrect';
+          fb.textContent = `✗ Incorrect (Your choices: ${occVal || '-'}/${feelVal || '-'} | Correct: Occupation ${sp.occ}, Attitude ${sp.feeling})`;
+        }
+      });
+      const score = (correctParts / totalParts) * 10;
+      window.taskScores.l2 = score;
+      document.getElementById('task-score-banner-2').textContent = `Task Score: ${score.toFixed(1)} / 10 (${correctParts}/${totalParts} parts)`;
+      updateGlobalScore();
+    }
+
+    function resetTask2() {
+      L2_SPEAKERS.forEach(sp => {
+        document.getElementById(`l2-occ-${sp.speaker}`).value = '';
+        document.getElementById(`l2-feel-${sp.speaker}`).value = '';
+        const row = document.getElementById(`l2-row-${sp.speaker}`);
+        const fb = document.getElementById(`l2-fb-${sp.speaker}`);
+        row.classList.remove('correct-card', 'incorrect-card');
+        fb.className = '';
+        fb.textContent = '';
+      });
+      window.taskScores.l2 = null;
+      document.getElementById('task-score-banner-2').textContent = '';
+      updateGlobalScore();
+    }
+
+    function checkTask3() {
+      let correctCount = 0;
+      const total = L3_ITEMS.length;
+      L3_ITEMS.forEach(item => {
+        const input = document.getElementById(`l3-q${item.num}`);
+        const userNorm = input.value.trim().toLowerCase().replace(/\s+/g, ' ');
+        const box = document.getElementById(`l3-item-${item.num}`);
+        const fb = document.getElementById(`l3-fb-${item.num}`);
+        const isCorrect = item.accepted.includes(userNorm);
+        const displayKey = item.accepted.map(a => a.toUpperCase()).join(' / ');
+        box.classList.remove('correct-card', 'incorrect-card');
+        if (isCorrect) {
+          correctCount++;
+          box.classList.add('correct-card');
+          fb.className = 'feedback-msg correct';
+          fb.textContent = `✓ Correct! (${displayKey})`;
+        } else {
+          box.classList.add('incorrect-card');
+          fb.className = 'feedback-msg incorrect';
+          fb.textContent = `✗ Incorrect (Your answer: "${input.value.trim() || 'empty'}" | Correct answer: ${displayKey})`;
+        }
+      });
+      const score = (correctCount / total) * 10;
+      window.taskScores.l3 = score;
+      document.getElementById('task-score-banner-3').textContent = `Task Score: ${score.toFixed(1)} / 10 (${correctCount}/${total})`;
+      updateGlobalScore();
+    }
+
+    function resetTask3() {
+      L3_ITEMS.forEach(item => {
+        const input = document.getElementById(`l3-q${item.num}`);
+        input.value = '';
+        const box = document.getElementById(`l3-item-${item.num}`);
+        const fb = document.getElementById(`l3-fb-${item.num}`);
+        box.classList.remove('correct-card', 'incorrect-card');
+        fb.className = '';
+        fb.textContent = '';
+      });
+      window.taskScores.l3 = null;
+      document.getElementById('task-score-banner-3').textContent = '';
+      updateGlobalScore();
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+      renderTask1();
+      renderTask2();
+      renderTask3();
+      updateGlobalScore();
+    });
+
+</script>
+</body>
+</html>

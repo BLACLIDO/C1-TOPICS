@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#080f24">
-  <title>Reading & Listening | Course Index</title>
+  <title>Reading, Listening, Writing &amp; Speaking | Course Index</title>
   <style>
     :root {
       --navy: #101a35;
@@ -83,6 +83,16 @@
       color: #dbeafe;
       font-size: 1.05rem;
       line-height: 1.6;
+    }
+
+    .author {
+      position: relative;
+      z-index: 1;
+      margin-top: 23px;
+      color: #c5d5f1;
+      font-size: .94rem;
+      font-weight: 600;
+      letter-spacing: .035em;
     }
 
     .section-heading {
@@ -248,13 +258,14 @@
   <main class="page">
     <header class="hero">
       <div class="eyebrow">English · Advanced level</div>
-      <h1>Reading &amp; Listening</h1>
-      <p class="intro">Explore the course materials and develop your English skills, one unit at a time.</p>
+      <h1>Skills</h1>
+      
+      <div class="author">Blanca Climent Domínguez</div>
     </header>
 
     <div class="section-heading">
       <h2>Course materials</h2>
-      <span>8 units in each section</span>
+      <span>Reading, Listening, Writing &amp; Speaking</span>
     </div>
 
     <section class="accordion" aria-label="Course sections">
@@ -303,9 +314,42 @@
           </nav>
         </div>
       </div>
+
+      <div class="folder">
+        <button class="folder-toggle" type="button" aria-expanded="false" aria-controls="writing-content">
+          <span class="folder-icon" aria-hidden="true">✎</span>
+          <span class="folder-label">
+            <span class="folder-name">WRITING</span>
+            <span class="folder-description">Writing activities · 2 tasks</span>
+          </span>
+          <span class="chevron" aria-hidden="true">⌄</span>
+        </button>
+        <div class="folder-content" id="writing-content">
+          <nav class="units" aria-label="Writing activities">
+            <a class="unit-card" href="WRITING/Review.html" target="_blank" rel="noopener"><span class="unit-number">01</span><span class="unit-name">Review</span><span class="arrow">→</span></a>
+            <a class="unit-card" href="WRITING/Pros &amp; Cons Essay.html" target="_blank" rel="noopener"><span class="unit-number">02</span><span class="unit-name">Pros &amp; Cons Essay</span><span class="arrow">→</span></a>
+          </nav>
+        </div>
+      </div>
+
+      <div class="folder">
+        <button class="folder-toggle" type="button" aria-expanded="false" aria-controls="speaking-content">
+          <span class="folder-icon" aria-hidden="true">🗣</span>
+          <span class="folder-label">
+            <span class="folder-name">SPEAKING</span>
+            <span class="folder-description">Speaking activities · 1 dossier</span>
+          </span>
+          <span class="chevron" aria-hidden="true">⌄</span>
+        </button>
+        <div class="folder-content" id="speaking-content">
+          <nav class="units" aria-label="Speaking activities">
+            <a class="unit-card" href="SPEAKING/SPEAKING.html" target="_blank" rel="noopener"><span class="unit-number">01</span><span class="unit-name">SPEAKING</span><span class="arrow">→</span></a>
+          </nav>
+        </div>
+      </div>
     </section>
 
-    <footer>Reading &amp; Listening · Course index</footer>
+    <footer>Reading, Listening, Writing &amp; Speaking · Course index</footer>
   </main>
 
   <script>

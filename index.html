@@ -1,171 +1,331 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>C1-TOPICS</title>
+  <meta name="theme-color" content="#080f24">
+  <title>Reading & Listening | Course Index</title>
   <style>
+    :root {
+      --navy: #101a35;
+      --blue: #2563eb;
+      --ink: #172033;
+      --muted: #64748b;
+      --line: #e5eaf2;
+      --surface: #ffffff;
+    }
+
+    * { box-sizing: border-box; }
+
     body {
-      font-family: Arial, sans-serif;
-      background: #f9fafc;
+      min-height: 100vh;
       margin: 0;
-      padding: 20px;
-      color: #2c3e50;
+      padding: 48px 20px;
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 12% 8%, rgba(96, 165, 250, .22), transparent 28rem),
+        radial-gradient(circle at 90% 90%, rgba(129, 140, 248, .18), transparent 26rem),
+        #f3f6fb;
     }
+
+    .page { width: min(100%, 900px); margin: 0 auto; }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 42px 44px 38px;
+      border-radius: 24px;
+      color: #fff;
+      background: linear-gradient(125deg, #080f24 0%, #111d3b 58%, #1a2b50 100%);
+      box-shadow: 0 18px 45px rgba(15, 23, 42, .20);
+    }
+
+    .hero::after {
+      content: "Aa";
+      position: absolute;
+      right: 34px;
+      bottom: -42px;
+      color: rgba(255,255,255,.07);
+      font-size: clamp(8rem, 22vw, 15rem);
+      line-height: 1;
+      font-weight: 800;
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      margin-bottom: 14px;
+      padding: 6px 11px;
+      border: 1px solid rgba(255,255,255,.28);
+      border-radius: 999px;
+      color: #dbeafe;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+
     h1 {
-      text-align: center;
-      margin-bottom: 30px;
-      font-size: 2rem;
+      position: relative;
+      z-index: 1;
+      margin: 0;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      line-height: 1.08;
+      letter-spacing: -.045em;
     }
-    .tree {
-      max-width: 900px;
-      margin: auto;
-      padding: 10px;
+
+    .intro {
+      position: relative;
+      z-index: 1;
+      max-width: 520px;
+      margin: 14px 0 0;
+      color: #dbeafe;
+      font-size: 1.05rem;
+      line-height: 1.6;
     }
-    details {
-      margin: 10px 0;
-      padding: 10px 14px;
-      border-radius: 6px;
-      background: #ecf0f1;
-      box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+
+    .section-heading {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 34px 4px 16px;
     }
-    summary {
-      cursor: pointer;
-      font-weight: bold;
-      color: #2980b9;
+
+    .section-heading h2 {
+      margin: 0;
       font-size: 1.1rem;
+      letter-spacing: -.01em;
     }
-    ul {
-      list-style-type: none;
-      padding-left: 20px;
-      margin: 8px 0;
+
+    .section-heading span { color: var(--muted); font-size: .88rem; }
+
+    .accordion {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: start;
+      gap: 14px;
     }
-    li {
-      margin: 8px 0;
+
+    .folder {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--surface);
+      box-shadow: 0 4px 14px rgba(15, 23, 42, .045);
+    }
+
+    .folder-toggle {
+      display: flex;
+      width: 100%;
+      min-height: 88px;
+      align-items: center;
+      gap: 15px;
+      padding: 17px 19px;
+      border: 0;
+      color: var(--ink);
+      background: var(--surface);
+      text-align: left;
+      cursor: pointer;
+      font: inherit;
+      transition: background .18s ease;
+    }
+
+    .folder-toggle:hover { background: #f8faff; }
+    .folder-toggle:focus-visible { outline: 3px solid #93c5fd; outline-offset: -4px; }
+
+    .folder-icon {
+      display: grid;
+      flex: 0 0 46px;
+      width: 46px;
+      height: 46px;
+      place-items: center;
+      border-radius: 13px;
+      color: #1d4ed8;
+      background: #eff6ff;
+      font-size: 1.25rem;
+    }
+
+    .folder-label { flex: 1; }
+    .folder-name {
+      display: block;
       font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: .055em;
     }
-    a {
+    .folder-description {
+      display: block;
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: .84rem;
+    }
+
+    .chevron {
+      color: #94a3b8;
+      font-size: 1.4rem;
+      transition: transform .2s ease;
+    }
+    .folder-toggle[aria-expanded="true"] .chevron { transform: rotate(180deg); }
+
+    .folder-content {
+      display: none;
+      padding: 0 14px 16px;
+    }
+    .folder-content.open { display: block; }
+
+    .units {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      padding-top: 3px;
+    }
+
+    .unit-card {
+      display: flex;
+      min-height: 68px;
+      align-items: center;
+      gap: 13px;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      color: inherit;
       text-decoration: none;
-      color: #34495e;
-      word-wrap: break-word;
+      background: var(--surface);
+      box-shadow: 0 3px 10px rgba(15, 23, 42, .035);
+      transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
     }
-    a:hover {
-      color: #e74c3c;
+
+    .unit-card:hover {
+      transform: translateY(-2px);
+      border-color: #bfdbfe;
+      box-shadow: 0 10px 20px rgba(30, 64, 175, .09);
+    }
+
+    .unit-card:focus-visible { outline: 3px solid #93c5fd; outline-offset: 3px; }
+
+    .unit-number {
+      display: grid;
+      flex: 0 0 40px;
+      width: 40px;
+      height: 40px;
+      place-items: center;
+      border-radius: 11px;
+      color: #1d4ed8;
+      background: #eff6ff;
+      font-size: .84rem;
+      font-weight: 800;
+    }
+
+    .unit-name { flex: 1; font-size: .92rem; font-weight: 700; line-height: 1.35; }
+    .arrow { color: #94a3b8; font-size: 1.2rem; transition: transform .18s ease, color .18s ease; }
+    .unit-card:hover .arrow { transform: translateX(4px); color: var(--blue); }
+
+    footer {
+      margin-top: 28px;
+      color: #94a3b8;
+      text-align: center;
+      font-size: .82rem;
     }
 
     @media (max-width: 600px) {
-      body { padding: 10px; }
-      h1 { font-size: 1.6rem; }
-      summary { font-size: 1rem; }
-      li { font-size: 0.95rem; }
-      .tree { padding: 5px; }
+      body { padding: 22px 14px; }
+      .hero { padding: 31px 25px 29px; border-radius: 19px; }
+      .hero::after { right: 8px; bottom: -24px; }
+      .accordion { grid-template-columns: 1fr; gap: 11px; }
+      .folder-toggle { min-height: 78px; padding: 14px 16px; }
+      .folder-content { padding: 0 12px 14px; }
+      .unit-card { min-height: 66px; padding: 11px 12px; }
+      .section-heading { margin-top: 27px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
     }
   </style>
 </head>
 <body>
-  <h1>C1-TOPICS</h1>
+  <main class="page">
+    <header class="hero">
+      <div class="eyebrow">English · Advanced level</div>
+      <h1>Reading &amp; Listening</h1>
+      <p class="intro">Explore the course materials and develop your English skills, one unit at a time.</p>
+    </header>
 
-  <div class="tree">
-    <!-- READING -->
-    <details>
-      <summary>READING</summary>
-      <ul>
-        <!-- LANGUAGES -->
-        <details>
-          <summary>LANGUAGES</summary>
-          <ul>
-            <!-- LISTENING -->
-            <details>
-              <summary>LISTENING</summary>
-              <ul>
-                <li><a href="ACTIVITIES/LANGUAGES/LISTENING/Extracts.html" target="_blank">Extracts.html</a></li>
-                <li><a href="ACTIVITIES/LANGUAGES/LISTENING/How to enjoy better conversations.html" target="_blank">How to enjoy better conversations.html</a></li>
-                <li><a href="ACTIVITIES/LANGUAGES/LISTENING/Is English a killer language.html" target="_blank">Is English a killer language.html</a></li>
-              </ul>
-            </details>
-            <!-- READING -->
-            <details>
-              <summary>READING</summary>
-              <ul>
-                <li><a href="ACTIVITIES/LANGUAGES/READING/A product by any other name.html" target="_blank">A product by any other name.html</a></li>
-                <li><a href="ACTIVITIES/LANGUAGES/READING/Finding the right word.html" target="_blank">Finding the right word.html</a></li>
-                <li><a href="ACTIVITIES/LANGUAGES/READING/How to have a conversation.html" target="_blank">How to have a conversation.html</a></li>
-                <li><a href="ACTIVITIES/LANGUAGES/READING/Language across borders.html" target="_blank">Language across borders.html</a></li>
-              </ul>
-            </details>
-            <!-- SP AND OM -->
-            <details>
-              <summary>SP AND OM</summary>
-              <ul>
-                <li><a href="ACTIVITIES/LANGUAGES/SP AND OM/SP AND OM Languages.html" target="_blank">SP AND OM Languages.html</a></li>
-              </ul>
-            </details>
-          </ul>
-        </details>
+    <div class="section-heading">
+      <h2>Course materials</h2>
+      <span>8 units in each section</span>
+    </div>
 
-        <!-- READING -->
-        <details>
-          <summary>READING</summary>
-          <ul>
-            <details>
-              <summary>LISTENING</summary>
-              <ul></ul>
-            </details>
-            <details>
-              <summary>READING</summary>
-              <ul>
-                <li><a href="ACTIVITIES/READING/READING/Emotion in books.html" target="_blank">Emotion in books.html</a></li>
-              </ul>
-            </details>
-            <details>
-              <summary>SP AND OM</summary>
-              <ul></ul>
-            </details>
-          </ul>
-        </details>
+    <section class="accordion" aria-label="Course sections">
+      <div class="folder">
+        <button class="folder-toggle" type="button" aria-expanded="false" aria-controls="reading-content">
+          <span class="folder-icon" aria-hidden="true">▤</span>
+          <span class="folder-label">
+            <span class="folder-name">READING</span>
+            <span class="folder-description">Reading activities · 8 units</span>
+          </span>
+          <span class="chevron" aria-hidden="true">⌄</span>
+        </button>
+        <div class="folder-content" id="reading-content">
+          <nav class="units" aria-label="Reading units">
+            <a class="unit-card" href="READING/Unit 1 Languages.html" target="_blank" rel="noopener"><span class="unit-number">01</span><span class="unit-name">Languages</span><span class="arrow">→</span></a>
+            <a class="unit-card" href="READING/Unit 2 Work.html" target="_blank" rel="noopener"><span class="unit-number">02</span><span class="unit-name">Work</span><span class="arrow">→</span></a>
+            <a class="unit-card" href="READING/Unit 3 Arts &amp; Leisure.html" target="_blank" rel="noopener"><span class="unit-number">03</span><span class="unit-name">Arts &amp; Leisure</span><span class="arrow">→</span></a>
+            <a class="unit-card" href="READING/Unit 4 Relationships.html" target="_blank" rel="noopener"><span class="unit-number">04</span><span class="unit-name">Relationships</span><span class="arrow">→</span></a>
+            <a class="unit-card" href="READING/Unit 5 Education &amp; Learning.html" target="_blank" rel="noopener"><span class="unit-number">05</span><span class="unit-name">Education &amp; Learning</span><span class="arrow">→</span></a>
+            <a class="unit-card" href="READING/Unit 6 Money &amp; Consumerism.html" target="_blank" rel="noopener"><span class="unit-number">06</span><span class="unit-name">Money &amp; Consumerism</span><span class="arrow">→</span></a>
+            <a class="unit-card" href="READING/Unit 7 Behaviour &amp; Appearance.html" target="_blank" rel="noopener"><span class="unit-number">07</span><span class="unit-name">Behaviour &amp; Appearance</span><span class="arrow">→</span></a>
+            <a class="unit-card" href="READING/Unit 8 Food &amp; Drink.html" target="_blank" rel="noopener"><span class="unit-number">08</span><span class="unit-name">Food &amp; Drink</span><span class="arrow">→</span></a>
+          </nav>
+        </div>
+      </div>
 
-        <!-- WORK -->
-        <details>
-          <summary>WORK</summary>
-          <ul>
-            <!-- LISTENING -->
-            <details>
-              <summary>LISTENING</summary>
-              <ul>
-                <li><a href="ACTIVITIES/WORK/LISTENING/Diana.html" target="_blank">Diana.html</a></li>
-                <li><a href="ACTIVITIES/WORK/LISTENING/Work schedule.html" target="_blank">Work schedule.html</a></li>
-                <li><a href="ACTIVITIES/WORK/LISTENING/Uber Eats Services.html" target="_blank">Uber Eats Services.html</a></li>
-              </ul>
-            </details>
-            <!-- READING -->
-            <details>
-              <summary>READING</summary>
-              <ul>
-                <li><a href="ACTIVITIES/WORK/READING/Hustle Culture.html" target="_blank">Hustle Culture.html</a></li>
-                <li><a href="ACTIVITIES/WORK/READING/Career Power.html" target="_blank">Career Power.html</a></li>
-                <li><a href="ACTIVITIES/WORK/READING/Work.html" target="_blank">Work.html</a></li>
-              </ul>
-            </details>
-            <!-- SP AND OM -->
-            <details>
-              <summary>SP AND OM</summary>
-              <ul>
-                <li><a href="ACTIVITIES/WORK/SP AND OM/SP AND OM Work.html" target="_blank">SP AND OM Work.html</a></li>
-              </ul>
-            </details>
-          </ul>
-        </details>
-      </ul>
-    </details>
+      <div class="folder">
+        <button class="folder-toggle" type="button" aria-expanded="false" aria-controls="listening-content">
+          <span class="folder-icon" aria-hidden="true">♫</span>
+          <span class="folder-label">
+            <span class="folder-name">LISTENING</span>
+            <span class="folder-description">Listening activities · 8 units</span>
+          </span>
+          <span class="chevron" aria-hidden="true">⌄</span>
+        </button>
+        <div class="folder-content" id="listening-content">
+          <nav class="units" aria-label="Listening units">
+            <a class="unit-card" href="LISTENING/Unit 1 Languages/Unit 1 Languages.html" target="_blank" rel="noopener"><span class="unit-number">01</span><span class="unit-name">Languages</span><span class="arrow">→</span></a>
+            <a class="unit-card" href="LISTENING/Unit 2 Work/Unit 2 Work.html" target="_blank" rel="noopener"><span class="unit-number">02</span><span class="unit-name">Work</span><span class="arrow">→</span></a>
+            <a class="unit-card" href="LISTENING/Unit 3 Arts &amp; Leisure/Unit 3 Arts &amp; Leisure.html" target="_blank" rel="noopener"><span class="unit-number">03</span><span class="unit-name">Arts &amp; Leisure</span><span class="arrow">→</span></a>
+            <a class="unit-card" href="LISTENING/Unit 4 Relationships/Unit 4 Relationships.html" target="_blank" rel="noopener"><span class="unit-number">04</span><span class="unit-name">Relationships</span><span class="arrow">→</span></a>
+            <a class="unit-card" href="LISTENING/Unit 5 Education &amp; Learning/Unit 5 Education &amp; Learning.html" target="_blank" rel="noopener"><span class="unit-number">05</span><span class="unit-name">Education &amp; Learning</span><span class="arrow">→</span></a>
+            <a class="unit-card" href="LISTENING/Unit 6 Money &amp; Consumerism/Unit 6 Money &amp; Consumerism.html" target="_blank" rel="noopener"><span class="unit-number">06</span><span class="unit-name">Money &amp; Consumerism</span><span class="arrow">→</span></a>
+            <a class="unit-card" href="LISTENING/Unit 7 Behaviour &amp; Appearance/Unit 7 Behaviour &amp; Appearance.html" target="_blank" rel="noopener"><span class="unit-number">07</span><span class="unit-name">Behaviour &amp; Appearance</span><span class="arrow">→</span></a>
+            <a class="unit-card" href="LISTENING/Unit 8 Food &amp; Drink/Unit 8 Food &amp; Drink.html" target="_blank" rel="noopener"><span class="unit-number">08</span><span class="unit-name">Food &amp; Drink</span><span class="arrow">→</span></a>
+          </nav>
+        </div>
+      </div>
+    </section>
 
-    <!-- C1 TOPIC BOOKS -->
-    <details>
-      <summary>C1 TOPIC BOOKS</summary>
-      <ul>
-        <li><a href="C1 TOPIC BOOKS/Languages.html" target="_blank">Languages.html</a></li>
-        <li><a href="C1 TOPIC BOOKS/Work.html" target="_blank">Work.html</a></li>
-      </ul>
-    </details>
-  </div>
+    <footer>Reading &amp; Listening · Course index</footer>
+  </main>
+
+  <script>
+    const toggles = document.querySelectorAll('.folder-toggle');
+
+    toggles.forEach((toggle) => {
+      toggle.addEventListener('click', () => {
+        const wasOpen = toggle.getAttribute('aria-expanded') === 'true';
+
+        toggles.forEach((otherToggle) => {
+          otherToggle.setAttribute('aria-expanded', 'false');
+          document.getElementById(otherToggle.getAttribute('aria-controls')).classList.remove('open');
+        });
+
+        if (!wasOpen) {
+          toggle.setAttribute('aria-expanded', 'true');
+          document.getElementById(toggle.getAttribute('aria-controls')).classList.add('open');
+        }
+      });
+    });
+  </script>
 </body>
 </html>
